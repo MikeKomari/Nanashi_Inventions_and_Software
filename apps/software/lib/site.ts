@@ -4,7 +4,7 @@
 export const BASE_PATH = "/software";
 
 /**
- * Public origin of the whole Nanashi domain, e.g. https://nanashi.xyz (not bought yet).
+ * Public origin of the whole Nanashi domain, https://nanashiinventions.com in production.
  * Until NEXT_PUBLIC_SITE_URL is set, Vercel's production address is used, then localhost.
  */
 const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
@@ -27,5 +27,8 @@ export const CONTACT = {
 
 export const FOUNDER = { name: "Michael Kimeison", url: "https://michaelkimeison.com" } as const;
 
-/** Nanashi Inventions lives at the root of the same domain, outside this app's basePath. */
-export const INVENTIONS_HREF = "/";
+/**
+ * Nanashi Inventions lives at the root of the main domain. Absolute so the link also works on this
+ * app's own address, where "/" just redirects back to /software.
+ */
+export const INVENTIONS_HREF = `${SITE_ORIGIN}/`;

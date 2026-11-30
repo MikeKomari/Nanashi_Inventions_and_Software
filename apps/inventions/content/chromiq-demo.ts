@@ -34,7 +34,7 @@ export const EXAMPLES: { label: string; result: InspectResult }[] = [
   {
     label: "Nanashi Software",
     result: {
-      url: "https://nanashi-software.vercel.app/software",
+      url: "https://nanashiinventions.com/software",
       title: "Jasa Pembuatan Website untuk Kafe dan UMKM | Nanashi Software",
       headings: ["Website untuk kafe, warung, dan UMKM, biar pelanggan gampang menemukanmu.", "Ditemukan di Google", "Menu selalu yang terbaru"],
       colors: ["#ffffff", "#1f1a2b", "#7b768c", "#6a3bc6", "#e0dde8", "#177a55", "#8257d8", "#ffc857", "#5d5870", "#fbfafd", "#9a6206", "#f6f5f9"],
@@ -45,7 +45,7 @@ export const EXAMPLES: { label: string; result: InspectResult }[] = [
   {
     label: "Nanashi Inventions",
     result: {
-      url: "https://nanashi-inventions.vercel.app/",
+      url: "https://nanashiinventions.com/",
       title: "Nanashi Inventions: an independent product lab",
       headings: ["An independent product lab.", "Nanashi means seven stars.", "Seven stars, seven principles."],
       colors: ["#a29db2", "#2d2a3a", "#eeecf3", "#ffc857", "#18161f", "#7b768c", "#0f0d14", "#b79cf0", "#a283e6", "#ffffff", "#5729a6", "#5d5870"],
