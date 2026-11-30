@@ -55,7 +55,7 @@ export function Footer({ t }: { t: SiteCopy }) {
           </ul>
         </div>
       </div>
-      <div className="mx-auto max-w-[1200px] border-t border-border px-4 py-5 text-sm text-text-muted sm:px-8">© 2026 Nanashi</div>
+      <div className="mx-auto max-w-[1200px] border-t border-border px-4 py-5 text-sm text-text-muted sm:px-8">© 2026 Nanashi Inventions</div>
     </footer>
   );
 }
