@@ -4,7 +4,7 @@
 export const BASE_PATH = "/software";
 
 /**
- * Public origin of the whole Nanashi domain, e.g. https://nanashi.xyz (not bought yet).
+ * Public origin of the whole Nanashi domain, https://nanashiinventions.com in production.
  * Until NEXT_PUBLIC_SITE_URL is set, Vercel's production address is used, then localhost.
  */
 const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
