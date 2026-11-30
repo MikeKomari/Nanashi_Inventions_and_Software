@@ -21,8 +21,8 @@ const EASE = "cubic-bezier(.2,.7,.2,1)";
  * gather into one star in the centre, the orbit draws itself, the star shoots into the gap, and
  * the page opens in a circle from the star. About 1.95 s.
  *
- * Once per visit: the inline script in RootShell adds html.intro-on only when this session has not
- * seen it and the visitor allows motion. The page renders underneath the whole time, so nothing
+ * Every full page load: the inline script in RootShell always adds html.intro-on, including when the
+ * visitor has reduced motion on (founder's call). The page renders underneath the whole time, so nothing
  * waits for it. If this script never runs, CSS hides the overlay after 4 s.
  */
 export function Intro() {

@@ -22,11 +22,11 @@ export function RootShell({ t, children }: { t: Copy; children: React.ReactNode 
       {/* Rendered by the root layouts (app/(en), app/(id)/id), where <head> is correct. */}
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
-        {/* js: scripts run. intro-on: play the preloader, once per visit, only when motion is allowed. */}
+        {/* js: scripts run. intro-on: play the preloader on every full page load, even with reduced motion on (founder's call, 29 Nov 2026). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(d){d.classList.add('js');try{if(!sessionStorage.getItem('nanashi-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-on');sessionStorage.setItem('nanashi-intro','1')}}catch(e){}})(document.documentElement)",
+              "(function(d){d.classList.add('js','intro-on')})(document.documentElement)",
           }}
         />
       </head>
