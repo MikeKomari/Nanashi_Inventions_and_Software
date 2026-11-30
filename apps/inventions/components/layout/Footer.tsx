@@ -83,7 +83,7 @@ export function Footer({ t }: { t: Copy }) {
           </ul>
         </div>
       </div>
-      <p className="footer-legal">© {new Date().getFullYear()} Nanashi</p>
+      <p className="footer-legal">© {new Date().getFullYear()} Nanashi Inventions</p>
     </footer>
   );
 }
