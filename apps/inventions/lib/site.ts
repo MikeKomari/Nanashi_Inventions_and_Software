@@ -1,7 +1,7 @@
 // One place for site-wide facts. Pages, links and SEO read from here.
 
 /**
- * Public origin, e.g. https://nanashi.xyz (domain not bought yet).
+ * Public origin, https://nanashiinventions.com in production.
  * Until NEXT_PUBLIC_SITE_URL is set, Vercel's production address is used, then localhost.
  */
 const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
