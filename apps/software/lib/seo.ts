@@ -12,7 +12,7 @@ export function organization() {
     "@id": ORG_ID,
     name: "Nanashi Software",
     url: abs("/"),
-    logo: abs("/brand/nanashi-symbol-small-color.svg"),
+    logo: abs("/icon-512.png"),
     email: CONTACT.email,
     founder: { "@type": "Person", name: FOUNDER.name, url: FOUNDER.url },
     alternateName: "Nanashi",
