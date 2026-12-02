@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { ORBIT_D, STAR_D } from "@/components/brand/symbol-paths";
-import { sfx } from "@/lib/sound";
+import { SOUND_EVENT, sfx, soundBlocked } from "@/lib/sound";
 
 // The seven stars of the Big Dipper, placed in a 640 × 400 sky.
 const STARS: [number, number][] = [
@@ -25,7 +25,7 @@ const EASE = "cubic-bezier(.2,.7,.2,1)";
  * visitor has reduced motion on (founder's call). The page renders underneath the whole time, so nothing
  * waits for it. If this script never runs, CSS hides the overlay after 4 s.
  */
-export function Intro() {
+export function Intro({ soundHint }: { soundHint: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,6 +47,13 @@ export function Intro() {
     const dots = [...el.querySelectorAll<SVGCircleElement>(".intro-dot")];
     const lines = [...el.querySelectorAll(".intro-line")];
     const sky = el.querySelector<SVGSVGElement>(".intro-sky")!;
+    const hint = el.querySelector<HTMLParagraphElement>(".intro-hint")!;
+
+    // Sound is on by default, but the browser holds it until the first click, tap or key press.
+    // Show a hint while it is held; hide it once sound is allowed (the remaining notes then play).
+    const syncHint = () => hint.classList.toggle("is-on", soundBlocked());
+    window.addEventListener(SOUND_EVENT, syncHint);
+    later(120, syncHint); // A moment for a browser that already allows sound to say so.
 
     // Where things are on screen: the logo centre (where the stars gather) and the star (where the page opens).
     const lr = logo.getBoundingClientRect();
@@ -210,7 +217,10 @@ export function Intro() {
         }).finished.then(done, done);
       }
     });
-    return () => timers.forEach(clearTimeout);
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener(SOUND_EVENT, syncHint);
+    };
   }, []);
 
   return (
@@ -242,6 +252,7 @@ export function Intro() {
         <path className="intro-star" d={STAR_D} />
       </svg>
       <p className="intro-caption">七星 · NANA HOSHI</p>
+      <p className="intro-hint">{soundHint}</p>
     </div>
   );
 }
