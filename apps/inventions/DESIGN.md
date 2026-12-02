@@ -117,7 +117,7 @@ Libraries: **Motion** for animation, **Lenis** for smooth scrolling.
 | Header | Shrinks into the floating pill on scroll. |
 | Page transitions | Short crossfade. |
 
-**Not allowed:** custom cursors, scroll-jacking (taking control of the scroll position), autoplaying sound, animating layout properties (animate only `transform` and `opacity`).
+**Not allowed:** custom cursors, scroll-jacking (taking control of the scroll position), sound before the visitor's first click, tap or key press (sound is on by default, founder's call 2 Dec 2026; the preloader shows a "tap for sound" hint until then), animating layout properties (animate only `transform` and `opacity`).
 
 **Reduced motion:** when the visitor's device sets `prefers-reduced-motion: reduce`, turn off Lenis, parallax and reveals; show the logo's final frame without looping.
 

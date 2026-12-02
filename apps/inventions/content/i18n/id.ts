@@ -27,6 +27,7 @@ export const id: Copy = {
     skip: "Langsung ke isi",
     soundOn: "Nyalakan suara",
     soundOff: "Matikan suara",
+    soundHint: "Ketuk di mana saja untuk suara",
     home: "Nanashi, beranda",
   },
   hero: {

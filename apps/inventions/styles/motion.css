@@ -92,6 +92,22 @@ html.intro-on .intro {
   color: var(--color-text-muted);
   opacity: 0;
 }
+/* "Tap anywhere for sound": shown only while the browser is holding the sound. */
+.intro-hint {
+  position: absolute;
+  inset: clamp(20px, 4vh, 40px) 0 auto;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.intro-hint.is-on {
+  opacity: 1;
+}
 
 /* ── Page changes (components/motion/PageTransitions.tsx) ────────────────── */
 /* Orbit wipe: the new page opens in a circle from where you clicked, with a thin gold ring;
