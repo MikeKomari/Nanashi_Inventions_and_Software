@@ -11,7 +11,7 @@ export function organization() {
     name: SITE_NAME,
     alternateName: ["Nanashi", "Nanashi Lab"],
     url: abs("/"),
-    logo: abs("/brand/nanashi-symbol-color.svg"),
+    logo: abs("/icon-512.png"), // raster: Google rich results want PNG/JPG, at least 112px
     description: "An independent product lab. Its name comes from the Japanese nana hoshi, seven stars.",
     email: CONTACT.email,
     founder: { "@type": "Person", name: FOUNDER.name, url: FOUNDER.url },

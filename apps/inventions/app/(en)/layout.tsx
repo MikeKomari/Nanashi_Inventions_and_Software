@@ -10,7 +10,16 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   openGraph: { siteName: SITE_NAME },
   verification: { google: GOOGLE_SITE_VERIFICATION },
-  icons: { icon: { url: "/brand/nanashi-symbol-small-color.svg", type: "image/svg+xml" } },
+  icons: {
+    // PNG/ICO first: Google's result favicon needs a square raster that's a multiple of 48px.
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/brand/nanashi-symbol-small-color.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: COLOR.bg };
