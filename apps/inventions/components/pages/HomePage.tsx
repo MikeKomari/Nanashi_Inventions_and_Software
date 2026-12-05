@@ -5,12 +5,14 @@ import { NameStory } from "@/components/home/NameStory";
 import { SevenStars } from "@/components/home/SevenStars";
 import { InventionsSection } from "@/components/home/InventionsSection";
 import { Engineering } from "@/components/home/Engineering";
+import { BlueprintStrip } from "@/components/home/BlueprintStrip";
+import { JoinBand } from "@/components/home/JoinBand";
 import { Founder } from "@/components/home/Founder";
 
 /**
- * Home, brand first (founder, 24 Nov 2026): stage → the name → the seven principles → the
- * inventions → Engineering → founder line. The Software band and footer come from the layout.
- * "How Nanashi builds" is held back until the founder supplies its wording.
+ * Home (D-08, 3 Dec 2026): stage → the name → the seven principles → the inventions → the six-part
+ * blueprint strip → Engineering → the Join us band → founder line. The Software band and footer come
+ * from the layout.
  */
 export function HomePage({ t }: { t: Copy }) {
   return (
@@ -19,7 +21,9 @@ export function HomePage({ t }: { t: Copy }) {
       <NameStory t={t} />
       <SevenStars t={t} seen={seenIn(t.locale)} />
       <InventionsSection t={t} />
+      <BlueprintStrip t={t} />
       <Engineering t={t} />
+      <JoinBand t={t} />
       <Founder t={t} />
     </>
   );

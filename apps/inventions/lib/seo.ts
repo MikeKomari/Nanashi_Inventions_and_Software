@@ -73,3 +73,21 @@ export function blogPosting(a: { title: string; description: string; date: strin
     publisher: { "@id": ORG_ID },
   };
 }
+
+/** A blueprint page (B-12): an Article written by the founder, published by Nanashi Inventions. */
+export function article(a: { title: string; description: string; date: string; path: string; author: { name: string; url: string } }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.date,
+    inLanguage: "en",
+    mainEntityOfPage: abs(a.path),
+    url: abs(a.path),
+    image: abs(`${a.path}/opengraph-image`),
+    author: { "@type": "Person", name: a.author.name, url: a.author.url },
+    publisher: { "@id": ORG_ID },
+  };
+}
