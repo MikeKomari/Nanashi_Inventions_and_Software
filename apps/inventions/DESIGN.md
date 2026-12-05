@@ -2,6 +2,8 @@
 
 Source of truth for how nanashi-inventions looks and moves. Read this before touching any UI. The decisions behind it (and the why) live in the separate branding repository (`nanashi-branding/nanashi-inventions-website.md`); brand rules live in `nanashi-branding/nanashi-brand-decisions.md`. If this file and those disagree, ask, don't guess.
 
+**Brand update, 3 Dec 2026:** new one-liner (B-02), new seven principles (B-04), open blueprints (B-12, W-19), Join us with two doors (B-14, W-20) and a public problem board (B-15, W-21). This file was brought in line on 5 Dec 2026.
+
 Design system: "Nanashi" design system (Comet Orbit logo, Moon neutrals, Star Gold). Tokens are copied in `design-system/tokens.json`.
 
 ---
@@ -72,25 +74,50 @@ Comet Orbit: a gold star breaking out of an indigo orbit; the wordmark is lowerc
 
 ## 5. Layout and pages
 
-Pages: Home, Inventions, `/inventions/chromiq`, `/inventions/lexi`, Engineering (list + articles), About, Privacy, 404. Indonesian under `/id/` (Engineering is English only).
+Pages (W-13): Home, Inventions, `/inventions/chromiq`, `/inventions/lexi`, Blueprints (`/blueprints`, `/blueprints/chromiq`), Engineering (list + articles), Join us (`/join`), the problem board (`/join/problems`), About, Privacy, Press, 404. Indonesian under `/id/`; which new pages get an Indonesian version is listed under each page below.
+
+Every page is generated at build time. The one exception is the form route `/api/submit` (see "Forms" below), which runs on the server and stores nothing.
 
 ### Header (every page)
-Logo · Inventions · Engineering · About · EN/ID · gold "Need a website? → Nanashi Software" button. At the top of the page it is full-width and transparent; after scrolling it shrinks into a slim floating pill.
+Logo · Inventions · Blueprints · Engineering · Join us · About (D-17) · sound toggle · EN/ID · gold "Nanashi Software" pill (founder decision, 24 Nov 2026: small gold outline that fills on hover). Phones: logo and the Software pill on the first row, the five page links on a second row; if they don't fit at 360px wide, that row scrolls sideways rather than wrapping. At the top of the page it is full-width and transparent; after scrolling it shrinks into a slim floating pill.
 
 ### Home, top to bottom
-Updated 24 Nov 2026 with the founder (Chromiq-style chapters; supersedes D-08's order).
-1. **Stage.** The logo under a soft indigo light cone, with a floor glow and reflection. Above it: 七星 · nana hoshi. Below: "An independent product lab.", one supporting line, "See the inventions" (primary) and "Email Nanashi" (quiet link). Real screenshots of Chromiq and Lexi rise under the stage so the first screen shows work (phones: the two mobile captures). The logo is the 2.5D `Logo3D` by default (experimental, not yet confirmed); `<Stage logo="flat">` switches back to the flat `AnimatedLogo`.
-2. **Statement.** One large paragraph on what Nanashi is; its words wash from muted to text colour on scroll, the product names into their accents.
-3. **Inventions.** One full chapter per live product (Chromiq, then Lexi): name in accent, one line, status, "Try it" and "Read more →", a big screenshot with the phone capture in front, then 3–4 numbered points ("01 ── 04") from the README, alternating sides, each with its own parallax screenshot. Then one small "Coming soon" row for Studio and Home (no screenshots, no pages).
-4. **The seven stars.** The Big Dipper (北斗七星) stays sticky on one side; the seven principles scroll past; each gold star lights as its principle passes. Phones: constellation on top, principles below.
-5. **Engineering.** Two article teasers linking to `/engineering/<slug>`.
-6. **Closing call to action** and an **FAQ** for investors and recruiters.
-7. **Nanashi Software band** (every page). Light band: text-colour background, night text, violet (`violet-700`) button to `/software`.
-8. **Footer.** Logo + 七星 · nana hoshi, page links, email, GitHub, LinkedIn, "Founded by Michael Kimeison" (links to michaelkimeison.com), EN/ID.
+Follows D-08 (updated 3 Dec 2026). Replaces the 24 Nov order, which the code had already moved away from.
+1. **Stage.** The logo under a soft indigo light cone, with a floor glow and reflection. Above it: 七星 · nana hoshi. Below: **"A product lab where real problems become real products."** (B-02), one supporting line, "See the inventions" (primary) and "Email Nanashi" (quiet link). The logo is the 2.5D `Logo3D` by default; `<Stage logo="flat">` switches back to the flat `AnimatedLogo`.
+2. **The name.** Nanashi means seven stars (七 nana + 星 hoshi), and the note that it is not 名無し.
+3. **The seven stars.** The Big Dipper (北斗七星) stays sticky on one side; the seven principles of B-04 scroll past, word for word (title in bold, its sentence below); each gold star lights as its principle passes. Opening a star shows where an invention proves that principle ("Seen in"), from facts in the product's own docs only; a principle with no honest example shows none. Phones: constellation on top, principles below.
+4. **Inventions.** One chapter per live product (Chromiq, then Lexi), then one small "Coming soon" row for Studio and Home (no screenshots, no pages).
+5. **Blueprint strip (new).** The six parts as one horizontal line: Problem → Idea → Design → Build → Launch → Result, each with one short line (from B-12), and a "Read the blueprints →" link to `/blueprints`. Phones: the same six parts as a vertical list with a thin connecting line. No icons per step, no cards: numbers ("01"–"06") in JetBrains Mono, as in the invention points.
+6. **Engineering.** Two article teasers linking to `/engineering/<slug>`.
+7. **Join us band (new).** Headline "Bring a problem. Or help solve one." and the two doors side by side, each a short line and a link: "Send a problem →" and "Build with us →", both to `/join`. Phones: the doors stack.
+8. **Founder line.** "Founded by Michael Kimeison." with the email and About links.
+9. **Nanashi Software band** (every page, from the layout).
+10. **Footer.** Logo + 七星 · nana hoshi, the five page links, Privacy, Press, email, GitHub, LinkedIn, "Founded by Michael Kimeison" (links to michaelkimeison.com), EN/ID.
 
 ### Product page
-Hero (name in accent color, large screenshot, "Try it") → Problem → What it does → Under the hood → Result → screenshot gallery → traction block (real numbers or "Pre-launch") → link to its Engineering article. Lighter motion than Home.
+Hero (name in accent color, large screenshot, "Try it") → Problem → What it does → Under the hood → Result → screenshot gallery → traction block (real numbers or "Pre-launch") → link to its Engineering article → link to its blueprint ("Read the blueprint →"). An invention without a blueprint shows the plain label "Blueprint coming" instead, never a placeholder page. Lighter motion than Home.
 Lexi's "Try it" opens Lexi's Inbox, not its dashboard.
+
+### Blueprints list (`/blueprints`)
+A short intro (what a blueprint is, the six parts, and that from now on the blueprint comes before the code), then one card per invention: name in its accent, one line, status label, "Read the blueprint →". Only inventions with a written blueprint get a card. English first.
+
+### Blueprint page (`/blueprints/<slug>`)
+Rendered from the branding repo's `blueprints/<slug>.md`, copied in as MDX (`content/blueprints/<slug>.mdx`), word for word except approved fixes. The Engineering article layout (D-16): narrow text column, side table of contents with the six parts, almost no animation. At the top: name, one line, the status/credit line and the "written after the build" note. The six parts are the six `h2` headings; the Result table is a plain table (`surface`, 1px `border`). No role labels (designer, marketer…) on the page. The Build part links to its Engineering article. English first.
+
+### Join us (`/join`)
+Copy from W-20 and B-13. Headline "Bring a problem. Or help solve one." Two doors as two equal panels:
+- **Send a problem →** "Something annoys you every day? Tell us in two minutes. No tech knowledge needed." Opens the problem form on this page and links to the board.
+- **Build with us →** "Engineers, designers, writers, marketers. Pick a problem, own your part of the blueprint, and ship it with your name on it." Marked as a **waitlist**: the terms aren't written yet (principle 7).
+Then three numbered steps: **Pick a problem → Write your part → Ship it, named.** Then the "why join" answer from B-13 and the honest line: "Nanashi is small: one founder today, unpaid for now." Then both forms. English and Indonesian.
+
+### Problem board (`/join/problems`)
+A plain note at the top: "We read what we can and pick about one problem a month. We can't build or reply to everything." Then the list, newest first: the problem in the sender's words, the date, the status badge (read · picked · building · shipped, text plus colour, never colour alone) and "Sent by <name>" only when the sender ticked "show my name". A shipped problem links to its invention. Empty state: one honest line, no sample entries. Source: `content/problems.json`, edited by the founder; only approved problems appear. Page text in English and Indonesian; problems stay in the language they were sent in.
+
+### Forms
+Two forms, one look: labels above fields, `surface` inputs with a 1px `border`, the violet primary button, errors in text under the field (and announced to screen readers), a clear success message that says what happens next.
+- **Send a problem:** the problem, in your own words (required, up to 2,000 characters); your name, for credit (optional); your email, to hear when it ships (optional); "Show my name on the board" (checkbox, off by default).
+- **Build with us (waitlist):** name, email, role (engineer, designer, writer, marketer, other), a link to something you've built, a short note (optional, up to 500 characters).
+Each form asks only for what it uses (principle 4) and says why under the email field. Both post to `/api/submit`, which checks the fields, drops anything with the hidden honeypot field filled, limits each IP address to a few sends, and emails the submission to the founder. The site itself stores nothing. If sending fails, the form says so and offers the email address instead.
 
 ### Engineering article
 Calm reading layout inspired by Anthropic's engineering blog: a narrow text column (~65–72 characters), a sticky table of contents on the side (desktop), styled code blocks (JetBrains Mono), diagrams, almost no animation.
@@ -116,25 +143,27 @@ Libraries: **Motion** for animation, **Lenis** for smooth scrolling.
 | Sections | Fade and rise on scroll into view. |
 | Header | Shrinks into the floating pill on scroll. |
 | Page transitions | Short crossfade. |
+| Blueprint strip | The six parts fade in one after another on first view. Nothing else moves. |
 
 **Not allowed:** custom cursors, scroll-jacking (taking control of the scroll position), autoplaying sound, animating layout properties (animate only `transform` and `opacity`).
 
-**Reduced motion:** when the visitor's device sets `prefers-reduced-motion: reduce`, turn off Lenis, parallax and reveals; show the logo's final frame without looping.
+**Reduced motion (accessibility):** when the visitor's device sets `prefers-reduced-motion: reduce`, turn off Lenis, parallax and reveals; show the logo's final frame without looping.
 
 ## 7. Performance budget (hard limits)
 
 On a mid-range phone:
 - Largest Contentful Paint ≤ 2.5s
 - Cumulative Layout Shift ≤ 0.1
-- Home page JavaScript: no hard limit since 24 Nov 2026 (founder); report the size with each change. LCP and CLS limits still hold.
+- Home page JavaScript: ≤ 150 KB compressed (D-11, restated by the founder 5 Dec 2026; replaces the 24 Nov "no hard limit"). Report the size with each change.
 
-If an effect breaks a limit, simplify the effect. Every page is generated at build time (Next.js static generation).
+If an effect breaks a limit, simplify the effect. Every page is generated at build time (Next.js static generation). The forms' code loads only on `/join`, never on Home.
 
 ## 8. Accessibility
 
 - All text reaches 4.5:1 on its background (the tokens already do).
 - Visible 2px focus ring (`focus-ring`) with a 2px offset on everything clickable.
 - Status is never shown by color alone (badge text plus color).
+- Forms: every field has a visible label, errors are tied to their field and announced, and the whole of `/join` works with the keyboard alone.
 - Screenshots have real alt text describing what the screen shows.
 
 ## 9. References
@@ -145,3 +174,7 @@ In `design-references/` on your machine only: they are other designers' work and
 |---|---|---|
 | `car-showroom-dashboard.png` | One object centre stage under studio light, a floor reflection, thin light type, quiet UI at the edges | The car, the glass cards, the side index, the 360° ring, the dashboard widgets |
 | `beauty-brand-hero.png` | The product overlapping its background, confident spacing | The giant wordmark, the pink palette, the beauty theme |
+
+## 10. Analytics (W-11)
+
+Vercel Web Analytics, cookieless. Custom events: `email_click`, `try_product` (with `product`), `problem_submit` and `waitlist_join` (sent only after the server accepts the form). No form content is ever sent to analytics.
