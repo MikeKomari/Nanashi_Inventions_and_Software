@@ -1641,3 +1641,277 @@
 .art-body em {
   color: var(--color-text-muted);
 }
+
+/* ── Join us (W-20) ───────────────────────────────────────────────────────── */
+.join,
+.board {
+  padding-top: clamp(128px, 14vw, 180px);
+  padding-bottom: clamp(64px, 10vw, 128px);
+}
+.join-title {
+  max-width: 16ch;
+}
+.join-door-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: auto;
+  padding-top: 28px;
+}
+.join-block {
+  margin-top: clamp(64px, 9vw, 112px);
+}
+.join-steps {
+  display: grid;
+  gap: 28px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+@media (min-width: 900px) {
+  .join-steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+}
+.join-step-title {
+  margin-top: 6px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+.join-step-body {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+}
+.join-why-text {
+  margin-top: 20px;
+  max-width: 40ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.1rem + 1.1vw, 2rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+.join-honest {
+  margin-top: 24px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.join-terms {
+  margin-top: 8px;
+  max-width: 62ch;
+  color: var(--color-text-muted);
+}
+.join-forms {
+  display: grid;
+  gap: 32px;
+  margin-top: clamp(64px, 9vw, 112px);
+}
+@media (min-width: 1024px) {
+  .join-forms {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+.join-form-block {
+  scroll-margin-top: 110px;
+  padding: clamp(24px, 3vw, 36px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.join-form-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.15;
+}
+
+/* ── Forms ────────────────────────────────────────────────────────────────── */
+.form {
+  display: grid;
+  gap: 22px;
+  margin-top: 12px;
+}
+.form-lead {
+  color: var(--color-text-muted);
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.field-label {
+  padding: 0;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.field-optional {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+.field-hint {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+.input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-size: 16px;
+  color: var(--color-text);
+  transition: border-color 160ms ease-out;
+}
+.input:hover {
+  border-color: var(--color-text-muted);
+}
+.input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+.textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.field-error {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-danger);
+}
+.check,
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.check-box {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--color-primary);
+}
+.radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.form-actions {
+  padding-top: 4px;
+}
+.form-actions .btn-primary[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+}
+.form-alert {
+  padding: 14px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-danger) 45%, var(--color-border));
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  color: var(--color-text);
+}
+.form-done {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--color-success) 45%, var(--color-border));
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+/* The honeypot: kept out of sight and out of reach, but present for bots that fill every field. */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ── Problem board (B-15, W-21) ───────────────────────────────────────────── */
+.board-eyebrow {
+  margin-top: 24px;
+}
+.board-note {
+  margin-top: 24px;
+  max-width: 56ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  color: var(--color-text);
+}
+.board-send {
+  margin-top: 28px;
+}
+.board-empty {
+  margin-top: 56px;
+  padding: 24px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+.board-list {
+  display: grid;
+  margin-top: 56px;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+.board-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.board-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.board-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text);
+  --status: var(--color-info);
+}
+.board-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status);
+}
+.board-status[data-status="picked"] {
+  --status: var(--color-primary);
+}
+.board-status[data-status="building"] {
+  --status: var(--color-warning);
+}
+.board-status[data-status="shipped"] {
+  --status: var(--color-success);
+}
+.board-problem {
+  margin-top: 12px;
+  max-width: 68ch;
+  font-size: 17px;
+  line-height: 1.65;
+  white-space: pre-line;
+  color: var(--color-text);
+}
+.board-shipped {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+}

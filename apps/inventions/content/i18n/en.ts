@@ -234,6 +234,7 @@ export const en = {
     optional: "optional",
     required: "required",
     sending: "Sending…",
+    again: "Send another",
     problem: {
       title: "Send a problem",
       lead: "In your own words. Two minutes is enough.",

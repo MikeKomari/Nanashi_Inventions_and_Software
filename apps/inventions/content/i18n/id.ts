@@ -227,6 +227,7 @@ export const id: Copy = {
     optional: "opsional",
     required: "wajib",
     sending: "Mengirim…",
+    again: "Kirim lagi",
     problem: {
       title: "Kirim masalah",
       lead: "Dengan kata-kata Anda sendiri. Dua menit sudah cukup.",
