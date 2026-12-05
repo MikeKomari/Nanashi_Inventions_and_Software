@@ -149,11 +149,12 @@ export const INVENTIONS: Invention[] = [
     engineering: { slug: "chromiq-url-inspector", title: "How CHROMIQ's URL inspector loads other websites safely" },
     category: "DeveloperApplication",
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS v4", "Motion", "Lucide", "Postgres (optional accounts)", "Vitest"],
+    // Remapped to the revised principles (B-04, 3 Dec 2026); facts from the CHROMIQ blueprint and README.
     shows: [
-      [1, "Ships in small releases, each one written up in its public changelog."],
+      [0, "Started from the founder's own problem: no quick way to try a new look on a real site first."],
+      [1, "Its blueprint is public, and every major decision (21 so far) is written down with its reason."],
+      [2, "Says on screen when a site built only with JavaScript shows up partly empty, instead of pretending."],
       [3, "Projects save in your browser; an account is optional and only adds sync."],
-      [4, "Grades every colour pair against WCAG and offers a high-contrast reading mode."],
-      [6, "Keeps architecture decision records, a runbook, a failure-modes guide and postmortems."],
     ],
     // From CHROMIQ's own git history and CHANGELOG.md; each date is its feature commit.
     changelog: [
@@ -263,8 +264,6 @@ export const INVENTIONS: Invention[] = [
     shows: [
       [2, "Its README marks exactly which screens are real and which still show placeholder numbers."],
       [3, "Words live in IndexedDB on your device; nothing leaves until you choose to sign in."],
-      [5, "No model API: a copy and paste step does the same job, with nothing sent behind your back."],
-      [6, "Its domain, storage and screens are covered by unit tests, and decisions are logged in its spec."],
     ],
     // From LEXI's own git history; each date is its feature commit.
     changelog: [

@@ -12,7 +12,7 @@ export function organization() {
     alternateName: ["Nanashi", "Nanashi Lab"],
     url: abs("/"),
     logo: abs("/brand/nanashi-symbol-color.svg"),
-    description: "An independent product lab. Its name comes from the Japanese nana hoshi, seven stars.",
+    description: "A product lab where real problems become real products. Its name comes from the Japanese nana hoshi, seven stars.",
     email: CONTACT.email,
     founder: { "@type": "Person", name: FOUNDER.name, url: FOUNDER.url },
     sameAs: [SOCIAL.github, SOCIAL.linkedin],

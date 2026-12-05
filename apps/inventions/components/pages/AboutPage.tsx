@@ -1,9 +1,9 @@
-import { Mail } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Copy } from "@/content/i18n/en";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbs } from "@/lib/seo";
 import { lp } from "@/lib/i18n";
-import { CONTACT } from "@/lib/site";
 import { NanaHoshi } from "@/components/brand/NanaHoshi";
 import { Reveal, Words } from "@/components/scroll/Reveal";
 import { RichText } from "@/components/ui/RichText";
@@ -49,10 +49,10 @@ export function AboutPage({ t }: { t: Copy }) {
                     <p className="eyebrow">{a.openRole.tag}</p>
                     <h3 className="team-name">{a.openRole.title}</h3>
                     <p className="team-bio">{a.openRole.body}</p>
-                    <a href={`mailto:${CONTACT.email}`} className="link-arrow">
-                      <Mail size={15} strokeWidth={2} aria-hidden="true" />
+                    <Link href={lp(t.locale, "/join")} className="link-arrow">
                       {a.openRole.cta}
-                    </a>
+                      <ArrowRight size={15} strokeWidth={2} aria-hidden="true" />
+                    </Link>
                   </div>
                 </article>
               </Reveal>

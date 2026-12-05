@@ -13,15 +13,17 @@ export type Rich = string | (string | { text: string; href: string })[];
 export const en = {
   locale: "en" as "en" | "id",
   meta: {
-    homeTitle: "Nanashi Inventions: an independent product lab",
+    homeTitle: "Nanashi Inventions · Real problems become real products",
     homeDescription:
-      "Nanashi is an independent product lab founded by Michael Kimeison. Its name comes from nana hoshi, seven stars, and every invention is built by seven principles.",
+      "A product lab where real problems become real products. Every invention ships with an open blueprint, from problem to result. Founded by Michael Kimeison.",
     inventionsTitle: "Inventions · Nanashi Inventions",
     inventionsDescription: "Every product Nanashi has built, live and in the lab, each with its story, a demo and real screenshots.",
   },
   nav: {
     inventions: "Inventions",
+    blueprints: "Blueprints",
     engineering: "Engineering",
+    join: "Join us",
     about: "About",
     primary: "Main",
     switchLabel: "ID",
@@ -34,8 +36,8 @@ export const en = {
     home: "Nanashi, home",
   },
   hero: {
-    title: "An independent product lab.",
-    lead: "Nanashi designs, builds and runs its own software, starting from real problems and guided by seven principles.",
+    title: "A product lab where real problems become real products.",
+    lead: "Every invention ships with its blueprint: the problem, the plan, the decisions and the mistakes, out in the open.",
     cta: "See the inventions",
     email: "Email Nanashi",
   },
@@ -53,7 +55,7 @@ export const en = {
     kanji: "北斗七星",
     reading: "hokuto shichisei",
     title: "Seven stars, seven principles.",
-    lead: "Every invention is held to the same seven rules, one for each star of the Big Dipper, from Dubhe to Alkaid.",
+    lead: "Every invention and every blueprint is held to the same seven rules, one for each star of the Big Dipper, from Dubhe to Alkaid.",
     constellationLabel:
       "The Big Dipper drawn with seven gold stars from the Nanashi logo. Each star lights as its principle scrolls past.",
     seenIn: "Seen in",
@@ -105,7 +107,7 @@ export const en = {
   inventions: {
     label: "Inventions",
     title: "Things Nanashi has made.",
-    lead: "Each one starts from a real problem and ships small. Open one for its story, a demo and real screenshots.",
+    lead: "Each one starts from a real problem. Open one for its story, a demo and real screenshots.",
     live: "In production",
     lab: "In the lab",
     explore: "Explore",
@@ -130,6 +132,7 @@ export const en = {
     galleryTitle: "Real screenshots from the live app.",
     tractionLabel: "Traction",
     engineeringLabel: "Engineering deep dive",
+    blueprintLabel: "Blueprint",
     next: "Next invention",
     videoFallback: "Your browser can't play this video. The screenshots below show the same screens.",
     liveDemo: {
@@ -170,6 +173,127 @@ export const en = {
     inventionLabel: "The invention",
     dateLocale: "en-GB",
   },
+  blueprints: {
+    label: "Blueprints",
+    metaTitle: "Blueprints · Nanashi Inventions",
+    metaDescription:
+      "How each Nanashi invention went from a real problem to a real product, in six parts: problem, idea, design, build, launch and result. Decisions and mistakes included.",
+    title: "Every invention, from problem to result.",
+    lead: "A blueprint is an invention's story in six parts. Most labs show only the finished product; Nanashi shows the thinking too, including the mistakes. From now on, the blueprint comes before the code.",
+    // B-12: the six parts, one short line each.
+    parts: [
+      { name: "Problem", line: "Who has it and how we know." },
+      { name: "Idea", line: "What we build, and what we chose not to build." },
+      { name: "Design", line: "How it looks and feels." },
+      { name: "Build", line: "How it works and the key decisions." },
+      { name: "Launch", line: "How people will find it." },
+      { name: "Result", line: "What happened, with real numbers or “not yet”." },
+    ],
+    stripTitle: "Every invention ships with its blueprint.",
+    all: "Read the blueprints",
+    read: "Read the blueprint",
+    coming: "Blueprint coming",
+    comingLine: "This invention's blueprint is not written yet.",
+    listLabel: "All blueprints",
+    contents: "Contents",
+    back: "Blueprints",
+    invention: "The invention",
+  },
+  join: {
+    label: "Join us",
+    metaTitle: "Join us · Nanashi Inventions",
+    metaDescription:
+      "Send Nanashi a problem worth solving, or join the waitlist to build with us: pick a problem, own your part of the blueprint and ship it with your name on it.",
+    title: "Bring a problem. Or help solve one.",
+    lead: "Nanashi is growing from one founder into a home for inventors, with no fixed size. There are two ways in.",
+    problemDoor: {
+      title: "Send a problem",
+      body: "Something annoys you every day? Tell us in two minutes. No tech knowledge needed.",
+      cta: "Send a problem",
+      board: "See the problem board",
+    },
+    buildDoor: {
+      title: "Build with us",
+      tag: "Waitlist",
+      body: "Engineers, designers, writers, marketers. Pick a problem, own your part of the blueprint, and ship it with your name on it.",
+      cta: "Join the waitlist",
+    },
+    stepsLabel: "How it works",
+    steps: [
+      { title: "Pick a problem", body: "From the problem board, or bring your own." },
+      { title: "Write your part", body: "Own your named part of the invention's blueprint." },
+      { title: "Ship it, named", body: "Every person who helped is credited by name, not only the coder." },
+    ],
+    whyLabel: "Why join",
+    // B-13, word for word.
+    why: "You'll work on a real invention, not a class project. You'll own your named part of its blueprint, which shows how you think, not only a screenshot. You'll work to a clear standard, get honest feedback and leave with a reference. Pick a problem from the board, or bring your own.",
+    honest: "Nanashi is small: one founder today, unpaid for now.",
+    terms: "Build with us opens once the terms are written: who owns the work, that it is unpaid for now, and how much founder review time each builder gets. Until then it is a waitlist.",
+  },
+  forms: {
+    optional: "optional",
+    required: "required",
+    sending: "Sending…",
+    problem: {
+      title: "Send a problem",
+      lead: "In your own words. Two minutes is enough.",
+      problem: "The problem",
+      problemHint: "What happens, who it happens to, and how often. Plain words are best.",
+      name: "Your name, for credit",
+      email: "Your email, to hear when it ships",
+      emailWhy: "Used only to tell you if your problem ships. Never shown, shared or added to a list.",
+      credit: "Show my name on the board",
+      submit: "Send the problem",
+      success: "Thank you. Your problem reached Nanashi. If it is picked, you'll see it on the problem board.",
+    },
+    waitlist: {
+      title: "Join the waitlist",
+      lead: "Build with us opens once the terms are written. Leave your details and Nanashi will write to you then.",
+      name: "Your name",
+      email: "Your email",
+      emailWhy: "Used only to tell you when Build with us opens. Never shared or added to a list.",
+      role: "Your role",
+      roles: [
+        { value: "engineer", label: "Engineer" },
+        { value: "designer", label: "Designer" },
+        { value: "writer", label: "Writer" },
+        { value: "marketer", label: "Marketer" },
+        { value: "other", label: "Other" },
+      ],
+      link: "A link to something you've built",
+      linkHint: "A live site, a repository, a portfolio or an article.",
+      note: "A short note",
+      submit: "Join the waitlist",
+      success: "You're on the waitlist. Nanashi will email you once the terms are written and Build with us opens.",
+    },
+    honeypot: "Leave this field empty",
+    errors: {
+      required: "Please fill this in.",
+      tooLong: "Please keep this under {max} characters.",
+      email: "Enter an email address like name@example.com.",
+      url: "Enter a full link that starts with https://",
+      role: "Pick the role closest to yours.",
+      rate: "Too many sends from your connection. Please try again in a few minutes.",
+      failed: "This didn't send. Please email it to {email} instead.",
+    },
+  },
+  board: {
+    label: "Problem board",
+    metaTitle: "Problem board · Nanashi Inventions",
+    metaDescription:
+      "Problems people sent to Nanashi Inventions and what happened to each: read, picked, building or shipped. About one is picked each month. Send yours.",
+    title: "Problems worth solving.",
+    note: "We read what we can and pick about one problem a month. We can't build or reply to everything.",
+    status: { read: "Read", picked: "Picked", building: "Building", shipped: "Shipped" },
+    statusLabel: "Status",
+    sentBy: "Sent by",
+    received: "Received",
+    shippedAs: "Shipped as",
+    empty: "No problems on the board yet. Yours could be the first.",
+    send: "Send a problem",
+    back: "Join us",
+    dateLocale: "en-GB",
+  },
   founder: {
     label: "Founder",
     text: "Founded by Michael Kimeison.",
@@ -179,10 +303,10 @@ export const en = {
   },
   about: {
     metaTitle: "About · Nanashi Inventions",
-    metaDescription: "The team behind Nanashi, an independent product lab founded by Michael Kimeison, and the seven principles every invention is built by.",
+    metaDescription: "The people behind Nanashi Inventions, a product lab where real problems become real products, founded by Michael Kimeison, and its seven principles.",
     label: "About",
     title: "The people behind Nanashi.",
-    lead: "Nanashi is an independent product lab. It starts small and is built to grow: every invention is held to the same seven principles, whoever builds it.",
+    lead: "Nanashi Inventions is a product lab where real problems become real products. It is one founder today and a home for inventors tomorrow, with no fixed size: every invention is held to the same seven principles, whoever builds it.",
     teamLabel: "Team",
     teamTitle: "Who builds Nanashi.",
     members: [
@@ -212,8 +336,8 @@ export const en = {
     openRole: {
       tag: "Open role",
       title: "Your seat at Nanashi",
-      body: "Roles will be listed here when they open. If Nanashi's principles sound like how you work, say hello anyway.",
-      cta: "Email Nanashi",
+      body: "Engineers, designers, writers and marketers can join the waitlist to build with Nanashi. It opens once the terms are written.",
+      cta: "Join us",
     },
     openRoles: 2,
     principlesLabel: "Principles",
@@ -224,11 +348,11 @@ export const en = {
     faq: [
       {
         q: "What is Nanashi?",
-        a: "An independent product lab. It builds and runs its own software products, starting from real problems and shipping them small. The name comes from the Japanese nana hoshi, seven stars, which also gives Nanashi its seven principles.",
+        a: "A product lab where real problems become real products. Every invention ships with an open blueprint, its story from problem to result. The name comes from the Japanese nana hoshi, seven stars, which also gives Nanashi its seven principles.",
       },
       {
         q: "Who is behind it?",
-        a: "Nanashi was founded by Michael Kimeison, who leads it today. The team is meant to grow; open roles will be listed on this page.",
+        a: ["Nanashi was founded by Michael Kimeison and is one founder today, unpaid for now. It is meant to grow into a home for inventors: anyone can send a problem or join the builders' waitlist on ", { text: "Join us", href: "/join" }, "."],
       },
       {
         q: "Which inventions are live?",
@@ -262,14 +386,14 @@ export const en = {
     lead: "Logos, descriptions and the facts you need to write about Nanashi or introduce it. Use them freely; the logo rules below keep it recognisable.",
     descriptionsLabel: "Descriptions",
     descriptions: [
-      { name: "One line", text: "Nanashi is an independent product lab." },
+      { name: "One line", text: "Nanashi Inventions is a product lab where real problems become real products." },
       {
         name: "Short",
-        text: "Nanashi is an independent product lab founded by Michael Kimeison. It designs, builds and runs its own software, starting from real problems, guided by seven principles.",
+        text: "Nanashi Inventions is a product lab where real problems become real products, founded by Michael Kimeison. Every invention ships with an open blueprint, its story from problem to result, and is built by seven principles.",
       },
       {
         name: "Long",
-        text: "Nanashi is an independent product lab founded by Michael Kimeison. Its name comes from the Japanese nana hoshi, 七星, seven stars, and each star stands for one principle every invention is built by, from starting with a real problem to keeping your data yours. Two inventions are in production: CHROMIQ, a design workbench for frontend developers, and LEXI, a vocabulary workspace for Chinese, Japanese and Korean. Nanashi Studio and Nanashi Home are in the lab.",
+        text: "Nanashi Inventions is a product lab where real problems become real products, founded by Michael Kimeison. Its name comes from the Japanese nana hoshi, 七星, seven stars, and each star stands for one principle every invention is built by, from starting with a real problem to clear terms before any work. Every invention ships with an open blueprint in six parts: problem, idea, design, build, launch and result. Anyone can send a problem to its public problem board. Two inventions are in production: CHROMIQ, a design workbench for frontend developers, and LEXI, a vocabulary workspace for Chinese, Japanese and Korean. Nanashi Studio and Nanashi Home are in the lab.",
       },
     ],
     copy: "Copy",
@@ -305,19 +429,23 @@ export const en = {
   },
   privacy: {
     metaTitle: "Privacy · Nanashi Inventions",
-    metaDescription: "What the Nanashi Inventions website collects about you: very little. Cookieless visit counts, no accounts, no forms.",
+    metaDescription: "What the Nanashi Inventions website collects about you: very little. Cookieless visit counts, no accounts, and two short forms that ask only for what they use.",
     label: "Privacy",
     title: "What this site knows about you.",
     lead: "Very little, on purpose. This page covers the Nanashi Inventions website; each invention has its own rules.",
-    updated: "Last updated 25 November 2026",
+    updated: "Last updated 5 December 2026",
     sections: [
       {
         title: "Visit counts, without cookies",
-        body: "This site uses Vercel Web Analytics to count page views and two kinds of click: the “Try” button on each invention and email links. It sets no cookies and stores nothing that identifies you. Visitors are told apart only by an anonymous value that is discarded after a day, so Nanashi sees totals, never people.",
+        body: "This site uses Vercel Web Analytics to count page views, clicks on the “Try” button of each invention and on email links, and how often each form is sent (never what you wrote in it). It sets no cookies and stores nothing that identifies you. Visitors are told apart only by an anonymous value that is discarded after a day, so Nanashi sees totals, never people.",
       },
       {
-        title: "No accounts, no forms",
-        body: "There is nothing to sign up for and nothing to fill in. The site never asks for your name, email address or anything else.",
+        title: "The two forms on Join us",
+        body: [
+          "There are no accounts. The ",
+          { text: "Join us", href: "/join" },
+          " page has two forms, and each asks only for what it uses. Send a problem asks for the problem and, if you like, a name for credit and an email. Build with us asks for your name, email, role, a link to your work and an optional note. Each form is emailed to the founder through an email delivery service and is not stored on this website. To stop spam, your IP address is counted in memory for a few minutes, then forgotten. Your name appears on the public problem board only if you tick “Show my name”, and only problems the founder approves are shown. Your email is used only to tell you when your problem ships, or when Build with us opens. It is never shown, shared or added to a mailing list. Ask, and it will be deleted.",
+        ],
       },
       {
         title: "If you email Nanashi",
@@ -348,7 +476,7 @@ export const en = {
     cta: "Visit Nanashi Software",
   },
   footer: {
-    tagline: "An independent product lab.",
+    tagline: "A product lab where real problems become real products.",
     pages: "Pages",
     contact: "Contact",
     founded: "Founded by Michael Kimeison",

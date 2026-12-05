@@ -36,7 +36,14 @@ export function Footer({ t }: { t: Copy }) {
               <Link href={`${base}/inventions`} className="footer-link">{t.nav.inventions}</Link>
             </li>
             <li>
+              {/* Blueprints are English first: the same address from both languages. */}
+              <Link href="/blueprints" className="footer-link">{t.nav.blueprints}</Link>
+            </li>
+            <li>
               <Link href={`${base}/engineering`} className="footer-link">{t.nav.engineering}</Link>
+            </li>
+            <li>
+              <Link href={`${base}/join`} className="footer-link">{t.nav.join}</Link>
             </li>
             <li>
               <Link href={`${base}/about`} className="footer-link">{t.nav.about}</Link>
