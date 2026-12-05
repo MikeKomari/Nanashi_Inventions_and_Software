@@ -35,7 +35,7 @@ export function BoardPage({ t }: { t: Copy }) {
           <Words text={b.title} />
         </h1>
         <p className="board-note">{b.note}</p>
-        <Link href={`${join}#send`} className="btn-primary press board-send">
+        <Link href={`${join}#send`} className="btn-primary board-send">
           {b.send}
           <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
         </Link>

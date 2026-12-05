@@ -92,7 +92,7 @@ export function ProblemForm({ f, email }: { f: Copy["forms"]; email: string }) {
       </div>
       <Honeypot name={HONEYPOT} label={f.honeypot} />
       <div className="form-actions">
-        <button type="submit" className="btn-primary press" disabled={state === "sending"} aria-disabled={state === "sending"}>
+        <button type="submit" className="btn-primary" disabled={state === "sending"} aria-disabled={state === "sending"}>
           {state === "sending" ? f.sending : p.submit}
         </button>
       </div>

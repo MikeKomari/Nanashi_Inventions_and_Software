@@ -57,46 +57,19 @@ export const id: Copy = {
     openStar: "Tampilkan di mana prinsip ini terlihat",
     starNames: ["Dubhe", "Merak", "Phecda", "Megrez", "Alioth", "Mizar", "Alkaid"],
     principles: [
+      { title: "Mulai dari masalah nyata", proof: "Setiap penemuan menyebut masalahnya dan siapa yang mengalaminya." },
       {
-        title: "Mulai dari masalah nyata",
-        proof: "Setiap penemuan berawal dari masalah yang memang dialami orang, bukan dari teknologi yang mencari kegunaan.",
+        title: "Blueprint dulu, secara terbuka",
+        proof: "Kami merencanakan di atas kertas sebelum membangun, lalu membagikan rencananya, keputusannya, dan kesalahannya.",
       },
+      { title: "Hanya angka yang jujur", proof: "Tidak ada statistik palsu. Kalau kami belum tahu, kami bilang “belum”." },
+      { title: "Hanya yang diperlukan", proof: "Kami meminta data Anda sesedikit mungkin, dan memberi tahu alasannya." },
+      { title: "Bahasa sederhana, untuk semua orang", proof: "Setiap penemuan dan blueprint menjelaskan dirinya tanpa jargon." },
+      { title: "Kredit untuk semua yang membangun", proof: "Setiap orang yang membantu disebut namanya, bukan hanya yang menulis kode." },
       {
-        title: "Rilis kecil, lalu perbaiki",
-        proof: "Rilis pertama mengerjakan satu hal dengan baik. Setiap rilis berikutnya kecil, tercatat, dan mudah dibatalkan.",
+        title: "Syarat jelas sebelum bekerja",
+        proof: "Siapa pun yang bergabung tahu apa yang mereka berikan, apa yang mereka dapat, dan siapa memiliki apa, sebelum mulai.",
       },
-      {
-        title: "Tanpa angka karangan",
-        proof: "Tidak ada angka, rating, atau jumlah pengguna yang dibuat-buat, di mana pun. Kalau ada angka yang ditampilkan, angka itu nyata.",
-      },
-      {
-        title: "Data Anda tetap milik Anda",
-        proof: "Data tersimpan di perangkat Anda secara default. Apa pun yang keluar darinya adalah pilihan Anda, dan terlihat jelas.",
-      },
-      {
-        title: "Aksesibel sejak awal",
-        proof: "Kontras yang mudah dibaca, akses keyboard, dan menghormati pengaturan kurangi gerakan ada sejak versi pertama, bukan perbaikan belakangan.",
-      },
-      {
-        title: "Sederhana mengalahkan cerdik",
-        proof: "Desain paling sederhana yang menyelesaikan masalah yang menang. Setiap bagian tambahan harus punya alasan untuk ada.",
-      },
-      {
-        title: "Dibuat untuk bertahan: terdokumentasi dan teruji",
-        proof: "Keputusan dicatat dan perilakunya diuji, sehingga setiap penemuan bisa dipahami, diperbaiki, dan terus berjalan.",
-      },
-    ],
-  },
-  how: {
-    label: "Cara Nanashi membangun",
-    // TODO(founder): this section is held back from the home page; the founder will supply the wording.
-    title: "Cara Nanashi membangun.",
-    lead: "Cara kerjanya sama untuk setiap penemuan.",
-    steps: [
-      { title: "Temukan masalahnya", body: "Mulai dari orang yang mengalami masalahnya hari ini." },
-      { title: "Rilis yang paling kecil dan berguna", body: "Rilis satu bagian yang sudah membantu." },
-      { title: "Perbaiki secara terbuka", body: "Rilis kecil, masing-masing dicatat." },
-      { title: "Jaga tetap berjalan", body: "Tes, dokumentasi, dan rencana saat ada yang gagal." },
     ],
   },
   inventions: {

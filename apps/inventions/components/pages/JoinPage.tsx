@@ -32,7 +32,7 @@ export function JoinPage({ t }: { t: Copy }) {
           <h2 className="join-door-title">{j.problemDoor.title}</h2>
           <p className="join-door-body">{j.problemDoor.body}</p>
           <div className="join-door-actions">
-            <a href="#send" className="btn-primary press">
+            <a href="#send" className="btn-primary">
               {j.problemDoor.cta}
               <ArrowDown size={16} strokeWidth={2} aria-hidden="true" />
             </a>
@@ -49,7 +49,7 @@ export function JoinPage({ t }: { t: Copy }) {
           </h2>
           <p className="join-door-body">{j.buildDoor.body}</p>
           <div className="join-door-actions">
-            <a href="#build" className="btn-ghost press">
+            <a href="#build" className="btn-ghost">
               {j.buildDoor.cta}
               <ArrowDown size={16} strokeWidth={2} aria-hidden="true" />
             </a>

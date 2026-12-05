@@ -61,47 +61,21 @@ export const en = {
     seenIn: "Seen in",
     openStar: "Show where this principle shows up",
     starNames: ["Dubhe", "Merak", "Phecda", "Megrez", "Alioth", "Mizar", "Alkaid"],
+    // B-04, word for word (revised 3 Dec 2026).
     principles: [
+      { title: "Start from a real problem", proof: "Every invention names the problem and who had it." },
       {
-        title: "Start from a real problem",
-        proof: "Every invention begins with a problem people already have, not with a technology looking for a use.",
+        title: "Blueprint first, in the open",
+        proof: "We plan on paper before we build, and we share the plan, the decisions and the mistakes.",
       },
+      { title: "Honest numbers only", proof: "No fake stats. If we don't know yet, we say “not yet”." },
+      { title: "Only what's needed", proof: "We ask for as little of your data as we can, and tell you why." },
+      { title: "Plain words, for everyone", proof: "Every invention and blueprint explains itself without jargon." },
+      { title: "Credit everyone who built it", proof: "Every person who helped is named, not only the coder." },
       {
-        title: "Ship small, then improve",
-        proof: "The first release does one thing well. Each release after it is small, written down and easy to undo.",
+        title: "Clear terms before any work",
+        proof: "Anyone who joins knows what they give, what they get and who owns what, before they start.",
       },
-      {
-        title: "No invented numbers",
-        proof: "No made-up figures, ratings or user counts, anywhere. If a number is shown, it is real.",
-      },
-      {
-        title: "Your data stays yours",
-        proof: "Data lives on your device by default. Anything that leaves it is your choice, made in plain sight.",
-      },
-      {
-        title: "Accessible by default",
-        proof: "Readable contrast, keyboard access and respect for reduced motion are in the first version, not a later fix.",
-      },
-      {
-        title: "Simple beats clever",
-        proof: "The plainest design that solves the problem wins. Every extra part has to earn its place.",
-      },
-      {
-        title: "Built to last: documented and tested",
-        proof: "Decisions are written down and behaviour is tested, so each invention can be understood, fixed and kept running.",
-      },
-    ],
-  },
-  how: {
-    label: "How Nanashi builds",
-    // TODO(founder): this section is held back from the home page; the founder will supply the wording.
-    title: "How Nanashi builds.",
-    lead: "The way of working is the same for each invention.",
-    steps: [
-      { title: "Find the problem", body: "Start with someone who has the problem today, and write down what would make it go away." },
-      { title: "Ship the smallest useful thing", body: "Release the one part that already helps, in the browser, with no account needed where possible." },
-      { title: "Improve in the open", body: "Small releases, each written up. Decisions are recorded so the reasons outlive the moment." },
-      { title: "Keep it running", body: "Tests, documentation and a plan for when things fail, so an invention stays useful after launch." },
     ],
   },
   inventions: {
