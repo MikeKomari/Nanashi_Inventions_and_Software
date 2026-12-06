@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { SOUND_EVENT, setSoundEnabled, soundEnabled, sfx } from "@/lib/sound";
 
-/** Speaker button in the header. Off by default; the choice is remembered on this device. */
+/** Speaker button in the header. On by default; the choice is remembered on this device. */
 export function SoundToggle({
   onLabel,
   offLabel,
@@ -12,7 +12,7 @@ export function SoundToggle({
   onLabel: string;
   offLabel: string;
 }) {
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState(true);
   useEffect(() => {
     const sync = () => setOn(soundEnabled());
     sync();
