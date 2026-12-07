@@ -6,7 +6,16 @@ import "@/styles/site.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
-  icons: { icon: { url: asset("/brand/nanashi-symbol-small-color.svg"), type: "image/svg+xml" } },
+  icons: {
+    // PNG/ICO first: Google's result favicon needs a square raster that's a multiple of 48px.
+    icon: [
+      { url: asset("/favicon.ico"), sizes: "48x48" },
+      { url: asset("/icon-96.png"), type: "image/png", sizes: "96x96" },
+      { url: asset("/icon-192.png"), type: "image/png", sizes: "192x192" },
+      { url: asset("/brand/nanashi-symbol-small-color.svg"), type: "image/svg+xml" },
+    ],
+    apple: { url: asset("/apple-touch-icon.png"), sizes: "180x180" },
+  },
   openGraph: { siteName: "Nanashi Software", locale: "id_ID", type: "website" },
 };
 
