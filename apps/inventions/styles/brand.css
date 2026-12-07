@@ -1711,8 +1711,8 @@
 }
 @media (min-width: 1024px) {
   .join-forms {
+    /* Both cards share the row's height (founder, 7 Dec 2026). */
     grid-template-columns: 1fr 1fr;
-    align-items: start;
   }
 }
 .join-form-block {
@@ -1914,4 +1914,18 @@
 .board-shipped {
   margin-top: 10px;
   color: var(--color-text-muted);
+}
+/* Equal-height form cards: the form fills its card and the Send button sits at the bottom,
+   so both buttons line up. */
+.join-form-block {
+  display: flex;
+  flex-direction: column;
+}
+.join-form-block .form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.join-form-block .form-actions {
+  margin-top: auto;
 }
