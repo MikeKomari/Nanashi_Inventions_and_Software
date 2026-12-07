@@ -50,20 +50,23 @@ Use `nanashi-horizontal-color.svg` from the design system's Logos group in the h
 - Numbered cards (01–05).
 
 ### Pages
-Beranda (home) · Template (the grid) · one demo page per template · Tentang (about) · link back to Nanashi Inventions. The pricing page comes later.
+Beranda (home) · Template (the grid) · one demo page per template · Tentang (about) · Otomasi · Mulai (brief) · Karya (showcase, hidden until a real client) · Harga (pricing, hidden until `PRICING_PAGE.ready`) · link back to Nanashi Inventions.
 
 ### Home: a story told by scrolling
 Each section quietly answers the visitor's next doubt. The questions are never written as headings; the visitor should simply feel answered. Voice: Indonesian, "kamu", warm and polite, no jargon (explain any unavoidable technical word in brackets).
 
 | Order | Doubt being answered (not shown) | Section |
 |---|---|---|
-| 1 | Does my business need a website? | Hero: two-tone headline, one line, WhatsApp button, line-art street illustration |
-| 2 | Isn't Instagram enough? | Why a website: found on Google, a menu that is always up to date, looks trustworthy |
-| 3 | What would it look like? | The template grid |
-| 4 | How does it work? | Three steps: pick a template → send your details on WhatsApp → go live |
-| 5 | Can I have my own design? | Custom option teaser |
-| 6 | I'm still not sure | Short FAQ (accordion) |
-| 7 | How do I start? | WhatsApp band, then the footer |
+| 1 | What is this? | Hero: two-tone headline, one line, WhatsApp button, line-art street illustration |
+| 2 | What can you do for me? | Three numbered outcome cards: Ditemukan pelanggan · Terima pesanan · Kerja jalan sendiri |
+| 3 | Isn't Instagram enough? | Why a website (short): found on Google, info always up to date, looks trustworthy |
+| 4 | What would it look like? | The template grid |
+| 5 | How does it work? | Three steps: pick a template → send your details on WhatsApp → go live |
+| 6 | I need more than a template | Sesi Blueprint: every custom job starts with a written plan; the founder builds it himself, so custom work is limited each month |
+| 7 | I'm still not sure | Short FAQ (accordion) |
+| 8 | How do I start? | WhatsApp band, then the footer |
+
+Since 7 Dec 2026 the site speaks to entrepreneurs in general, not only cafés and UMKM, and groups services by outcome. Templates stay the fast way in. Nanashi Software is one person: never suggest a team.
 
 ### Illustration
 A thin line-art Indonesian street with five shopfronts: a café, a warung, a bakery, a small shop and a barbershop, one per template. Drawn as an inline SVG in `text-muted` lines with a little gold on lamps or signs. It sits under the hero like Pleurat's skyline.

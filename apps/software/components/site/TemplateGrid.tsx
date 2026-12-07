@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Coffee, Croissant, Scissors, Store, UserRound
 import { TEMPLATES, type TemplateEntry } from "@/templates/registry";
 import type { SiteCopy } from "@/content/site/id";
 import { asset } from "@/lib/site";
+import { PLAN_ANCHOR } from "@/lib/i18n";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 const ICONS = { Coffee, Croissant, Scissors, Store, UserRound, UtensilsCrossed } as const;
@@ -89,7 +90,7 @@ export function TemplateGrid({ t }: { t: SiteCopy }) {
       {TEMPLATES.map((entry, i) => (
         <TemplateCard key={entry.number} entry={entry} t={t} i={i} />
       ))}
-      <a href="#desain-khusus" data-reveal style={{ "--i": TEMPLATES.length } as React.CSSProperties} className="group flex flex-col justify-end gap-2 bg-surface-raised p-4 hover:bg-surface sm:p-6">
+      <a href={`#${PLAN_ANCHOR}`} data-reveal style={{ "--i": TEMPLATES.length } as React.CSSProperties} className="group flex flex-col justify-end gap-2 bg-surface-raised p-4 hover:bg-surface sm:p-6">
         <span className="font-display text-xl text-text">{t.templates.customTitle}</span>
         <span className="text-[15px] text-text-muted">{t.templates.customBody}</span>
         <span className="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold text-primary">

@@ -2,7 +2,7 @@
 // computer work for small businesses and professionals. Same voice as id.ts: "kamu", warm, no jargon.
 import type { Locale } from "@/lib/i18n";
 
-export type AutomationIcon = "orders" | "report" | "stock" | "files" | "connect" | "script";
+export type AutomationIcon = "orders" | "chat" | "report" | "stock" | "files" | "connect" | "script";
 
 type AutomationCopy = {
   meta: { title: string; description: string };
@@ -54,6 +54,12 @@ const id: AutomationCopy = {
         title: "Rekap pesanan ke spreadsheet",
         before: "Pesanan dari Google Form disalin satu per satu ke Excel setiap malam.",
         after: "Setiap pesanan baru langsung masuk ke spreadsheet (tabel seperti Excel), rapi dan tanpa salah ketik.",
+      },
+      {
+        icon: "chat",
+        title: "Asisten WhatsApp",
+        before: "Setiap hari menjawab pertanyaan yang sama di WhatsApp: buka jam berapa, harganya berapa, stoknya masih ada atau tidak.",
+        after: "Asisten WhatsApp menjawab pertanyaan umum dan mencatat pesanan kapan saja, lalu meneruskan ke kamu kalau pelanggan perlu dibalas langsung.",
       },
       {
         icon: "report",
@@ -161,6 +167,12 @@ const en: AutomationCopy = {
         title: "Orders collected in a spreadsheet",
         before: "Orders from a Google Form are copied into Excel one by one every night.",
         after: "Each new order goes straight into a spreadsheet, neat and without typos.",
+      },
+      {
+        icon: "chat",
+        title: "WhatsApp assistant",
+        before: "Every day you answer the same questions on WhatsApp: what time you open, how much it costs, whether it's still in stock.",
+        after: "A WhatsApp assistant answers common questions and records orders at any hour, then passes the chat to you when a customer needs a personal reply.",
       },
       {
         icon: "report",

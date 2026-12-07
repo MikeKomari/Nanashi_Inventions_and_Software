@@ -1,4 +1,4 @@
-import { Bell, ChartColumn, ClipboardList, FileStack, Scale, ShieldCheck, SquareTerminal, Tag, Workflow, type LucideIcon } from "lucide-react";
+import { Bell, ChartColumn, ClipboardList, FileStack, MessagesSquare, Scale, ShieldCheck, SquareTerminal, Tag, Workflow, type LucideIcon } from "lucide-react";
 import type { SiteCopy } from "@/content/site/id";
 import { AUTOMATION, type AutomationIcon } from "@/content/site/automation";
 import { abs } from "@/lib/site";
@@ -15,6 +15,7 @@ const h2 = "text-[28px] leading-[1.15] sm:text-[40px]";
 
 const ICONS: Record<AutomationIcon, LucideIcon> = {
   orders: ClipboardList,
+  chat: MessagesSquare,
   report: ChartColumn,
   stock: Bell,
   files: FileStack,

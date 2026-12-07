@@ -22,14 +22,14 @@ export function organization() {
   };
 }
 
-/** The website-making service, as described on the home page. No prices: none are published yet. */
+/** The service, as described on the home page. No prices: none are published yet. */
 export function service(t: SiteCopy, url: string) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: t.meta.homeTitle.split(" | ")[0],
     description: t.meta.homeDescription,
-    serviceType: t.locale === "id" ? "Pembuatan website" : "Website design and build",
+    serviceType: t.locale === "id" ? "Pembuatan website, sistem, dan otomasi" : "Websites, systems and automation",
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "Indonesia" },
     inLanguage: t.locale,
