@@ -1,7 +1,8 @@
 // Interface sounds, generated with the Web Audio API (no audio files to download).
-// Off by default. A visitor turns them on with the speaker button; the choice is remembered.
-// Browsers only allow sound after the visitor has clicked or tapped the page, so the preloader,
-// which plays before any click, stays silent unless the browser already allows sound.
+// On by default (founder's call, 2 Dec 2026). A visitor turns them off with the speaker button;
+// the choice is remembered. Browsers only allow sound after the visitor has clicked, tapped or
+// pressed a key, so nothing plays before that: the preloader shows a "tap for sound" hint
+// instead, and the first interaction anywhere unlocks sound for the rest of the visit.
 // A gentle compressor sits before the speakers so no sound can spike.
 
 const KEY = "nanashi-sound";
@@ -9,9 +10,9 @@ export const SOUND_EVENT = "nanashi-sound-change";
 
 export function soundEnabled(): boolean {
   try {
-    return localStorage.getItem(KEY) === "on";
+    return localStorage.getItem(KEY) !== "off";
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -24,6 +25,27 @@ export function setSoundEnabled(on: boolean) {
   if (on) audio(); // Called from the button's click, so the browser lets the sound start.
   window.dispatchEvent(new Event(SOUND_EVENT));
 }
+
+/** True when sound is on but the browser has not allowed it yet (no click, tap or key press so far). */
+export function soundBlocked(): boolean {
+  if (!soundEnabled()) return false;
+  const c = audio();
+  return !!c && c.state !== "running";
+}
+
+// The first click, tap or key press anywhere unlocks sound. Browsers count these as permission.
+const GESTURES = ["pointerdown", "keydown", "touchend"] as const;
+function unlock() {
+  GESTURES.forEach((e) => window.removeEventListener(e, unlock, true));
+  if (!soundEnabled()) return;
+  const c = audio();
+  if (c && c.state !== "running")
+    void c.resume().then(() => window.dispatchEvent(new Event(SOUND_EVENT)));
+}
+if (typeof window !== "undefined")
+  GESTURES.forEach((e) =>
+    window.addEventListener(e, unlock, { capture: true, passive: true }),
+  );
 
 type Out = { wet?: number; dry?: number };
 let ctx: AudioContext | null = null;
@@ -141,7 +163,7 @@ function air(
 }
 
 /**
- * Play only when the visitor turned sound on. `onlyIfRunning` (the preloader): skip instead of
+ * Play only when sound is on (the default). `onlyIfRunning` (the preloader): skip instead of
  * queueing when the browser has not allowed sound yet, so nothing plays late on the first click.
  */
 function play(fn: (c: AudioContext) => void, onlyIfRunning = false) {

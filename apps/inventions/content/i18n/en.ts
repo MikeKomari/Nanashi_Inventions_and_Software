@@ -31,6 +31,7 @@ export const en = {
     skip: "Skip to content",
     soundOn: "Turn sound on",
     soundOff: "Turn sound off",
+    soundHint: "Tap anywhere for sound",
     home: "Nanashi, home",
   },
   hero: {
