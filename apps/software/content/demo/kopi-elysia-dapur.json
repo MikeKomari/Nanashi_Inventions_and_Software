@@ -1,0 +1,67 @@
+{
+  "menu": "kopi-elysia",
+  "orderEverySeconds": 20,
+  "stock": [
+    { "id": "kopi", "name": "Biji kopi", "unit": "g", "start": 1500, "low": 400 },
+    { "id": "susu", "name": "Susu segar", "unit": "ml", "start": 4500, "low": 2500 },
+    { "id": "aren", "name": "Gula aren cair", "unit": "ml", "start": 900, "low": 400 },
+    { "id": "pandan", "name": "Sirup pandan", "unit": "ml", "start": 500, "low": 150 },
+    { "id": "matcha", "name": "Bubuk matcha", "unit": "g", "start": 160, "low": 100 },
+    { "id": "cokelat", "name": "Bubuk cokelat", "unit": "g", "start": 600, "low": 150 },
+    { "id": "teh", "name": "Teh", "unit": "g", "start": 250, "low": 60 },
+    { "id": "lemon", "name": "Lemon", "unit": "buah", "start": 12, "low": 5 },
+    { "id": "croissant", "name": "Croissant", "unit": "buah", "start": 8, "low": 5 },
+    { "id": "roti", "name": "Roti tawar", "unit": "lembar", "start": 24, "low": 8 },
+    { "id": "pisang", "name": "Pisang", "unit": "buah", "start": 14, "low": 6 },
+    { "id": "singkong", "name": "Singkong", "unit": "porsi", "start": 10, "low": 4 }
+  ],
+  "recipes": {
+    "es-kopi-susu-aren": [
+      { "stock": "kopi", "amount": 18 },
+      { "stock": "susu", "amount": 150 },
+      { "stock": "aren", "amount": 30 }
+    ],
+    "kopi-susu-pandan": [
+      { "stock": "kopi", "amount": 18 },
+      { "stock": "susu", "amount": 150 },
+      { "stock": "pandan", "amount": 20 }
+    ],
+    "seduh-v60": [{ "stock": "kopi", "amount": 15 }],
+    "cappuccino": [
+      { "stock": "kopi", "amount": 18 },
+      { "stock": "susu", "amount": 120 }
+    ],
+    "americano": [{ "stock": "kopi", "amount": 18 }],
+    "kopi-tubruk": [{ "stock": "kopi", "amount": 12 }],
+    "es-matcha-latte": [
+      { "stock": "matcha", "amount": 6 },
+      { "stock": "susu", "amount": 180 }
+    ],
+    "cokelat": [
+      { "stock": "cokelat", "amount": 25 },
+      { "stock": "susu", "amount": 180 }
+    ],
+    "teh-rempah": [{ "stock": "teh", "amount": 5 }],
+    "es-teh-lemon": [
+      { "stock": "teh", "amount": 4 },
+      { "stock": "lemon", "amount": 1 }
+    ],
+    "croissant-mentega": [{ "stock": "croissant", "amount": 1 }],
+    "roti-bakar-srikaya": [{ "stock": "roti", "amount": 2 }],
+    "pisang-goreng-keju": [{ "stock": "pisang", "amount": 2 }],
+    "singkong-goreng": [{ "stock": "singkong", "amount": 1 }]
+  },
+  "customers": ["Rina", "Dimas", "Wulan", "Hendra", "Nadia", "Bayu", "Sekar", "Yoga", "Laras", "Fikri", "Tari", "Andre"],
+  "start": {
+    "baru": [
+      [["es-kopi-susu-aren", 2]],
+      [["es-matcha-latte", 1], ["croissant-mentega", 1]]
+    ],
+    "diproses": [[["cappuccino", 1], ["roti-bakar-srikaya", 1]]],
+    "siap": [[["americano", 1]]],
+    "selesai": [
+      [["kopi-susu-pandan", 2]],
+      [["es-teh-lemon", 1], ["pisang-goreng-keju", 1]]
+    ]
+  }
+}
