@@ -1,0 +1,167 @@
+/* 03 Bakery template: its own Tailwind build and theme, loaded only by the bakery demo route.
+   Look: a pastry box. Strawberry-milk pink, cocoa brown and butter yellow, scalloped edges like a cake
+   doily, and sticker-like labels. Colours come from --bakery-* variables. */
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-bakery-bg: var(--bakery-background);
+  --color-bakery-text: var(--bakery-text);
+  --color-bakery-muted: var(--bakery-text-muted);
+  --color-bakery-panel: var(--bakery-panel);
+  --color-bakery-accent: var(--bakery-accent);
+  --color-bakery-on-accent: var(--bakery-on-accent);
+  --color-bakery-butter: var(--bakery-butter);
+  --color-bakery-on-butter: var(--bakery-on-butter);
+  --color-bakery-cocoa: var(--bakery-cocoa);
+  --color-bakery-on-cocoa: var(--bakery-on-cocoa);
+
+  --font-bakery-display: var(--bakery-font-display);
+  --font-bakery: var(--bakery-font);
+
+  --radius-bakery: 24px;
+}
+
+:root {
+  --bakery-font-display: var(--font-caprasimo), "Cooper Black", Georgia, serif;
+  --bakery-font: var(--font-work-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--bakery-background);
+    color: var(--bakery-text);
+    font-family: var(--bakery-font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-family: var(--bakery-font-display);
+    font-weight: 400;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  h3 {
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--bakery-accent);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+/* A scalloped top edge, like the paper doily under a cake. Put it on a band that starts a section. */
+@utility bakery-scallop-top {
+  --s: 12px;
+  -webkit-mask: radial-gradient(var(--s) at 50% 0, #0000 98%, #000) 50% 0 / calc(2 * var(--s)) 100% repeat-x;
+  mask: radial-gradient(var(--s) at 50% 0, #0000 98%, #000) 50% 0 / calc(2 * var(--s)) 100% repeat-x;
+  padding-top: calc(var(--s) + 0.5rem);
+}
+
+/* Scalloped edge on both sides of a card's photo window. */
+@utility bakery-scallop-bottom {
+  --s: 10px;
+  -webkit-mask: radial-gradient(var(--s) at 50% 100%, #0000 98%, #000) 50% 100% / calc(2 * var(--s)) 100% repeat-x;
+  mask: radial-gradient(var(--s) at 50% 100%, #0000 98%, #000) 50% 100% / calc(2 * var(--s)) 100% repeat-x;
+}
+
+/* Little dots, like sprinkles on a box lid. */
+@utility bakery-sprinkles {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.55) 1.5px, transparent 2px);
+  background-size: 22px 22px;
+}
+
+@utility bakery-scroll-x {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  html.js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: bakery-show 0s 3s forwards;
+  }
+  @keyframes bakery-show {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .bakery-rise {
+    animation: bakery-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 100ms);
+  }
+  @keyframes bakery-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .bakery-bar {
+    transition:
+      transform 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 200ms ease-out;
+  }
+  .bakery-bar[data-shown="false"] {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+  .bakery-pop {
+    animation: bakery-pop 260ms ease-out;
+  }
+  @keyframes bakery-pop {
+    50% {
+      transform: scale(1.18);
+    }
+  }
+  .bakery-press {
+    transition: transform 120ms ease-out;
+  }
+  .bakery-press:active {
+    transform: scale(0.94);
+  }
+  @media (hover: hover) {
+    .bakery-card img {
+      transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .bakery-card:hover img {
+      transform: scale(1.04);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bakery-bar[data-shown="false"] {
+    display: none;
+  }
+}

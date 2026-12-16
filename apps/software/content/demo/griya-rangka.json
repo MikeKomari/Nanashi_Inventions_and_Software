@@ -1,0 +1,367 @@
+{
+  "template": "usaha",
+  "lang": "id",
+  "business": {
+    "name": "Griya Rangka",
+    "kind": "Kontraktor renovasi",
+    "tagline": "Renovasi dapur, kamar mandi, dan rumah tinggal di Bekasi dan sekitarnya. Harga ditulis di awal, progres dilaporkan tiap minggu.",
+    "whatsapp": {
+      "number": "6282283058878",
+      "message": "Halo, saya coba tombol WhatsApp di demo Griya Rangka."
+    },
+    "address": {
+      "lines": [
+        "Jl. Siku Tegak No. 21",
+        "Bekasi, Jawa Barat"
+      ],
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bekasi"
+    },
+    "hours": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "Senin – Jumat",
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      {
+        "days": [
+          6
+        ],
+        "label": "Sabtu",
+        "opens": "08:00",
+        "closes": "13:00"
+      }
+    ]
+  },
+  "colors": {
+    "background": "#F4F6F8",
+    "text": "#0F2A3D",
+    "textMuted": "#4A5D6E",
+    "panel": "#FFFFFF",
+    "line": "#D5DEE6",
+    "accent": "#F2A900",
+    "onAccent": "#0F2A3D",
+    "band": "#0F2A3D",
+    "onBand": "#F4F6F8"
+  },
+  "seo": {
+    "title": "Griya Rangka · Kontraktor renovasi di Bekasi",
+    "description": "Renovasi dapur, kamar mandi, dan rumah di Bekasi dan sekitarnya. Lihat proyek dan cara kerja kami, lalu minta penawaran lewat WhatsApp."
+  },
+  "labels": {
+    "skipLink": "Langsung ke isi",
+    "nav": {
+      "services": "Layanan",
+      "projects": "Proyek",
+      "process": "Cara kerja",
+      "quote": "Penawaran"
+    },
+    "quote": "Minta penawaran",
+    "seeProjects": "Lihat proyek",
+    "all": "Semua",
+    "from": "mulai",
+    "optional": "boleh dikosongkan",
+    "send": "Kirim permintaan lewat WhatsApp",
+    "missing": "Ada pertanyaan wajib yang belum diisi. Cek yang bergaris bawah, ya.",
+    "hours": "Jam kerja",
+    "address": "Kantor",
+    "openMap": "Buka di Google Maps",
+    "whatsapp": "WhatsApp"
+  },
+  "hero": {
+    "tag": "Renovasi · Bekasi dan sekitarnya",
+    "title": "Renovasi rapi, biaya jelas sebelum mulai.",
+    "lead": "Ceritakan ruangan yang mau diubah. Kami survei, menulis rincian biaya, lalu mengerjakannya sesuai jadwal yang disepakati.",
+    "photo": {
+      "src": "/demo/griya-rangka/dapur-terbuka.webp",
+      "alt": "Contoh proyek: dapur terbuka dengan rak kayu"
+    },
+    "facts": [
+      "Survei dan RAB gratis",
+      "Laporan foto tiap minggu",
+      "Garansi pekerjaan 6 bulan"
+    ]
+  },
+  "services": {
+    "tag": "Layanan",
+    "title": "Yang biasa kami kerjakan.",
+    "intro": "Harga awal untuk gambaran saja. Angka pastinya ada di RAB (rincian biaya) setelah survei.",
+    "items": [
+      {
+        "title": "Renovasi dapur",
+        "body": "Kitchen set, keramik dinding, saluran air, dan instalasi listrik dapur.",
+        "price": 15000000
+      },
+      {
+        "title": "Renovasi kamar mandi",
+        "body": "Bongkar pasang keramik, kloset, shower, dan anti bocor lantai.",
+        "price": 9000000
+      },
+      {
+        "title": "Tambah ruang",
+        "body": "Kamar atau lantai dua, dari struktur sampai finishing.",
+        "price": 4500000,
+        "unit": "per m²"
+      },
+      {
+        "title": "Atap dan kanopi",
+        "body": "Ganti rangka baja ringan, genteng, talang, dan kanopi carport.",
+        "price": 350000,
+        "unit": "per m²"
+      },
+      {
+        "title": "Cat dan plafon",
+        "body": "Cat ulang dalam dan luar, plafon gypsum, dan lampu.",
+        "price": 45000,
+        "unit": "per m²"
+      },
+      {
+        "title": "Perbaikan kecil",
+        "body": "Bocor, retak dinding, pintu macet. Kami datang dalam 3 hari kerja."
+      }
+    ]
+  },
+  "projects": {
+    "tag": "Proyek",
+    "title": "Beberapa hasil kerja.",
+    "intro": "Contoh foto untuk demo. Di websitemu, isinya proyekmu sendiri.",
+    "items": [
+      {
+        "title": "Dapur kayu dan putih",
+        "category": "Dapur",
+        "place": "Bekasi Timur",
+        "year": 2025,
+        "photo": {
+          "src": "/demo/griya-rangka/dapur-kayu.webp",
+          "alt": "Dapur putih dengan meja kayu dan rak terbuka"
+        }
+      },
+      {
+        "title": "Kamar mandi tegel hijau",
+        "category": "Kamar mandi",
+        "place": "Jatiasih",
+        "year": 2025,
+        "photo": {
+          "src": "/demo/griya-rangka/kamar-mandi-hijau.webp",
+          "alt": "Kamar mandi dengan dinding tegel hijau dan cermin bulat"
+        }
+      },
+      {
+        "title": "Bongkar sekat ruang",
+        "category": "Renovasi rumah",
+        "place": "Cibubur",
+        "year": 2026,
+        "photo": {
+          "src": "/demo/griya-rangka/renovasi-dinding.webp",
+          "alt": "Ruangan dengan dinding baru yang sedang dikerjakan"
+        },
+        "note": "sedang berjalan"
+      },
+      {
+        "title": "Dapur mungil",
+        "category": "Dapur",
+        "place": "Tambun",
+        "year": 2024,
+        "photo": {
+          "src": "/demo/griya-rangka/dapur-mungil.webp",
+          "alt": "Dapur kecil dengan kabinet putih dan rak kayu"
+        }
+      },
+      {
+        "title": "Kamar mandi abu-abu",
+        "category": "Kamar mandi",
+        "place": "Bekasi Barat",
+        "year": 2024,
+        "photo": {
+          "src": "/demo/griya-rangka/kamar-mandi-abu.webp",
+          "alt": "Kamar mandi dengan keramik abu-abu dan bathtub"
+        }
+      },
+      {
+        "title": "Pintu dan jendela baru",
+        "category": "Renovasi rumah",
+        "place": "Pondok Gede",
+        "year": 2025,
+        "photo": {
+          "src": "/demo/griya-rangka/renovasi-pintu.webp",
+          "alt": "Lorong rumah dengan pintu kayu dan jendela baru"
+        }
+      },
+      {
+        "title": "Dapur lorong",
+        "category": "Dapur",
+        "place": "Bekasi Utara",
+        "year": 2026,
+        "photo": {
+          "src": "/demo/griya-rangka/dapur-lorong.webp",
+          "alt": "Dapur memanjang dengan keramik hitam putih"
+        }
+      },
+      {
+        "title": "Kamar mandi dua shower",
+        "category": "Kamar mandi",
+        "place": "Jatiasih",
+        "year": 2026,
+        "photo": {
+          "src": "/demo/griya-rangka/kamar-mandi-ganda.webp",
+          "alt": "Kamar mandi luas dengan dua shower dan dinding kaca"
+        }
+      },
+      {
+        "title": "Ruang keluarga diperluas",
+        "category": "Renovasi rumah",
+        "place": "Mustika Jaya",
+        "year": 2024,
+        "photo": {
+          "src": "/demo/griya-rangka/renovasi-ruang.webp",
+          "alt": "Ruang besar yang sedang direnovasi dengan pintu kaca"
+        }
+      }
+    ]
+  },
+  "process": {
+    "tag": "Cara kerja",
+    "title": "Empat langkah, tanpa kejutan biaya.",
+    "steps": [
+      {
+        "title": "Ceritakan kebutuhanmu",
+        "body": "Kirim lewat form di bawah. Foto ruangan sangat membantu."
+      },
+      {
+        "title": "Survei dan RAB",
+        "body": "Kami datang mengukur, lalu mengirim rincian biaya tertulis dalam 3 hari."
+      },
+      {
+        "title": "Dikerjakan sesuai jadwal",
+        "body": "Setiap Sabtu kamu dapat foto progres dan rencana minggu depan."
+      },
+      {
+        "title": "Serah terima",
+        "body": "Kita cek bersama. Garansi 6 bulan mulai dari hari itu."
+      }
+    ]
+  },
+  "areas": {
+    "tag": "Area",
+    "title": "Kami bekerja di sini.",
+    "body": "Di luar area ini tetap bisa, dengan tambahan biaya transport.",
+    "items": [
+      "Bekasi Kota",
+      "Kabupaten Bekasi",
+      "Cibubur",
+      "Jakarta Timur",
+      "Depok"
+    ]
+  },
+  "faq": {
+    "tag": "Tanya jawab",
+    "title": "Yang sering ditanyakan.",
+    "items": [
+      {
+        "q": "Apakah survei dikenakan biaya?",
+        "a": "Tidak, survei dan RAB gratis untuk area layanan kami."
+      },
+      {
+        "q": "Pembayarannya bagaimana?",
+        "a": "Bertahap sesuai progres, ditulis jelas di kontrak sebelum pekerjaan dimulai."
+      },
+      {
+        "q": "Bisa pakai material pilihan sendiri?",
+        "a": "Bisa. Kami bantu hitung kebutuhannya supaya tidak berlebih."
+      }
+    ]
+  },
+  "quote": {
+    "tag": "Penawaran",
+    "title": "Minta penawaran.",
+    "intro": "Jawab beberapa pertanyaan singkat. Jawabanmu langsung jadi pesan WhatsApp untuk kami.",
+    "next": [
+      "Kami balas di hari kerja yang sama.",
+      "Kami atur jadwal survei.",
+      "RAB tertulis kami kirim dalam 3 hari setelah survei."
+    ],
+    "fields": [
+      {
+        "type": "chips",
+        "id": "layanan",
+        "label": "Mau renovasi apa?",
+        "short": "Layanan",
+        "options": [
+          "Dapur",
+          "Kamar mandi",
+          "Tambah ruang",
+          "Atap / kanopi",
+          "Cat / plafon",
+          "Lainnya"
+        ]
+      },
+      {
+        "type": "text",
+        "id": "lokasi",
+        "label": "Lokasi proyek",
+        "short": "Lokasi",
+        "placeholder": "Contoh: Jatiasih, Bekasi"
+      },
+      {
+        "type": "number",
+        "id": "luas",
+        "label": "Luas kira-kira",
+        "short": "Luas",
+        "unit": "m²",
+        "placeholder": "Contoh: 12",
+        "required": false,
+        "hint": "Kalau belum tahu, kosongkan saja."
+      },
+      {
+        "type": "select",
+        "id": "mulai",
+        "label": "Mau mulai kapan?",
+        "short": "Mulai",
+        "options": [
+          "Secepatnya",
+          "1–3 bulan lagi",
+          "Masih lihat-lihat"
+        ]
+      },
+      {
+        "type": "select",
+        "id": "budget",
+        "label": "Kisaran budget",
+        "short": "Budget",
+        "required": false,
+        "options": [
+          "Di bawah Rp10 juta",
+          "Rp10–30 juta",
+          "Rp30–100 juta",
+          "Di atas Rp100 juta"
+        ]
+      },
+      {
+        "type": "text",
+        "id": "nama",
+        "label": "Nama kamu",
+        "short": "Nama",
+        "placeholder": "Contoh: Bu Rina"
+      },
+      {
+        "type": "textarea",
+        "id": "catatan",
+        "label": "Ceritakan sedikit",
+        "short": "Catatan",
+        "required": false,
+        "placeholder": "Contoh: keramik dapur retak dan mau ganti kitchen set."
+      }
+    ],
+    "message": {
+      "intro": "Halo Griya Rangka, saya mau minta penawaran.",
+      "outro": "Terima kasih, ditunggu kabarnya."
+    }
+  },
+  "footer": {}
+}

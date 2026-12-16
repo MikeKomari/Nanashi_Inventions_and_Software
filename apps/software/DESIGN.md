@@ -47,7 +47,7 @@ Use `nanashi-horizontal-color.svg` from the design system's Logos group in the h
 - Thin borders instead of shadows; small corner brackets on key sections.
 - Small uppercase section labels in a gold tag.
 - A two-column hero on desktop (headline left; short text and buttons right), stacked on phones.
-- Numbered cards (01–05).
+- Numbered cards (01–09).
 
 ### Pages
 Beranda (home) · Template (the grid) · one demo page per template · Tentang (about) · Otomasi · Mulai (brief) · Karya (showcase, hidden until a real client) · Harga (pricing, hidden until `PRICING_PAGE.ready`) · link back to Nanashi Inventions.
@@ -60,7 +60,7 @@ Each section quietly answers the visitor's next doubt. The questions are never w
 | 1 | What is this? | Hero: two-tone headline, one line, WhatsApp button, line-art street illustration |
 | 2 | What can you do for me? | Three numbered outcome cards: Ditemukan pelanggan · Terima pesanan · Kerja jalan sendiri |
 | 3 | Isn't Instagram enough? | Why a website (short): found on Google, info always up to date, looks trustworthy |
-| 4 | What would it look like? | The template grid |
+| 4 | What would it look like? | Three featured templates (registry `featured`) and a wide tile to all of them on the Template page |
 | 5 | How does it work? | Three steps: pick a template → send your details on WhatsApp → go live |
 | 6 | I need more than a template | Sesi Blueprint: every custom job starts with a written plan; the founder builds it himself, so custom work is limited each month |
 | 7 | I'm still not sure | Short FAQ (accordion) |
@@ -73,6 +73,7 @@ A thin line-art Indonesian street with five shopfronts: a café, a warung, a bak
 
 ### Template cards
 Real screenshot of the demo, number (01–05), business type, "Lihat demo ↗", and "Pesan via WhatsApp" (opens WhatsApp with a message that already names the template). At launch only **01 Kafe** is live; 02–05 show "Segera hadir" with a soft placeholder, no fake screenshot.
+Since Dec 2026 (nine templates): the home page shows the three `featured` ones (Kafe, Jasa, Usaha) plus a "Lihat semua 9 template" tile. The Template page groups all of them under three headings from `TEMPLATE_GROUPS` in the registry (Makanan & minuman · Toko & jasa · Usaha & profesional), with plain anchor chips at the top and the custom-design tile last. Every count on the site ("Sembilan template", meta descriptions) is computed from the registry, never typed.
 
 ### Motion
 Calmer than Nanashi Inventions. Motion library only (no Lenis).
@@ -106,8 +107,46 @@ On a mid-range phone: Largest Contentful Paint ≤ 2.5s, layout shift ≤ 0.1, �
 - **Reference:** `design-references/ridged-drink-landing.png`. Take: a big product photo as the hero, an outlined giant wordmark behind it, rounded tinted panels, a clear price block, a review quote, a simple footer. Leave: the energy-drink content, the cart and shop flow, the English copy.
 - **Sections:** hero (signature drink) → short story of the café → menu with categories and prices → atmosphere photos → reviews → location, hours and map → WhatsApp order band → footer.
 
-### 02–05 (later, one at a time)
-Restaurant/warung, bakery/dessert/catering, UMKM product shop, services (laundry, barbershop, salon). Each gets its own section in this file when it is designed.
+### Shared logic, own look (Dec 2026)
+Every template that takes an order, a booking or a request builds its WhatsApp message with `waMessage()` in `templates/shared/whatsapp.ts`. Opening hours with day numbers, free time slots and lead times live in `templates/shared/schedule.ts`; the cart in `shared/cart.ts`; forms described in the content file in `shared/form.ts`. Times use the business's own time zone from the content file. Templates share this logic only: each draws its own buttons, chips and cards.
+
+### 05 Jasa (barbershop, salon, laundry)
+- **Demo business:** Cukur Cakra, a barbershop in Yogyakarta (made up). Two unpublished example files (`content/demo/examples/`, a laundry with pick-up and a salon in WITA) are checked at build time to prove the same shape fits.
+- **Look:** an appointment ticket. Paper background, ink text, one signal colour, a drawn barber-pole stripe (accent, paper and ink at 45°) as the divider, and ticket cards with punched notches and a dashed tear line. Archivo only: extra-wide (font-stretch 125%) uppercase for headings and labels, normal width for text.
+- **Sections:** hero (title, "Buka hari ini" from the hours, photo with the stripe beside it) → price list (one ticket per category; minutes, price, "mulai", unit) → booking (dark band) → pick-up areas (optional, laundry) → gallery (optional, 3–5 photos) → sample reviews (optional, marked as samples) → location and hours → footer on the dark band.
+- **Booking:** pick a service → one of the next open days → a start time that fits the service before closing (`mode: "slot"`) or a pick-up window plus an address (`mode: "pickup"`) → name → WhatsApp with everything written out. "Jadwal dikonfirmasi lewat WhatsApp." sits under the button. Nothing is reserved on the page.
+
+### 02 Warung (restaurant, warung, rumah makan)
+- **Demo business:** Warung Mbok Mirah, a home-cooking warung in Solo (made up).
+- **Look:** a hand-painted warung sign. A turmeric-yellow signboard header with a scalloped awning edge, chili-red prices and buttons, a banana-leaf green band (with faint veins) for the packages and the footer, and the menu as white price boards. Fredoka (round) for headings, Nunito Sans for text.
+- **Sections:** signboard header with the cart button → hero with "Menu hari ini" (the item set for today's weekday in the content file) → paket hemat (optional) → menu by category with labels (pedas, favorit, baru: defined in the file, each with a colour) → delivery-app links (optional, text only, no logos) → location and hours → footer.
+- **Cart:** every item and package has Tambah, then − n +. A bar slides up from the bottom once something is in the cart ("3 item · Rp57.000 · Lihat pesanan"). The sheet (bottom sheet on phones, side panel on desktop) lists the items, the total, Ambil sendiri or Antar (area and address as text; "Ongkir dihitung lewat WhatsApp"), name and a note, then sends the whole order with the total to WhatsApp.
+
+### 03 Bakery (bakery, dessert, catering)
+- **Demo business:** Dapur Ranum, a home bakery and small caterer in Semarang (made up).
+- **Look:** a pastry box. Strawberry-milk pink, cocoa brown and butter yellow; scalloped edges like a cake doily under photos and at the top of the cocoa bands; butter-yellow tilted labels like stickers; the hero cake sits under a dome-shaped window. Caprasimo for headings and prices, Work Sans for text.
+- **Sections:** hero (signature cake, the shop's lead time "Pesan H-2") → products by category, each with its sizes and the chosen size's price → catering packages on the cocoa band (price per pax, minimum, what's included; optional) → the pre-order form on the page → how to order (optional) → location and hours → footer.
+- **Pre-order:** the earliest date follows the shop's lead time, and any item in the order can ask for more (a custom cake H-3, a buffet H-5); the longest wins and the form says why ("Paling cepat Sabtu, 19 Desember. Kue custom perlu dipesan H-3."). Closed days are skipped. Catering pax below the minimum are flagged and block sending. Pick-up or delivery, name and a note ("tulisan di kue"), then one WhatsApp message. No payment on the page.
+
+### 07 Usaha (contractor, consultant, printing, workshop, small firm)
+- **Demo business:** Griya Rangka, a small renovation contractor in Bekasi (made up).
+- **Look:** a technical drawing. Cool paper, a fine 24 px measuring grid around the hero photo (fading out behind the text), square corners and hairline borders, mono section numbers ("02 — LAYANAN") and a dimension line under the hero photo. One amber accent, used only as a button background with dark text. IBM Plex Sans with IBM Plex Mono for numbers and labels.
+- **Sections:** hero (what, where, up to three plain facts, no counts) → services (numbered cells, optional starting price and unit) → projects with category chips (optional) → how we work (numbered steps on a line) → areas served (optional) → FAQ (optional) → quote request (dark band) → footer. No team or people section, so it works for one person too.
+- **Quote request:** the questions come from the content file (text, number with a unit, select, chips, long text; each required or optional, each with a short label for the message), so a printing shop can ask "jumlah cetak" without code. The answers go to WhatsApp as one message.
+
+### 08 Properti (property agent, kos, kontrakan)
+- **Demo business:** Arunika Hunian, a small property agent covering Bekasi, Cibubur and Depok (made up). Every listing is sample data and carries a "Contoh" stamp.
+- **Look:** calm and map-like. Sand paper, deep green, faint survey-map contour lines behind the hero, prices in brass in Instrument Serif, text in Manrope. Photo-first listing cards with rounded corners; the whole card is a link.
+- **Sections:** hero (two doors: "dijual" and "disewakan", plus the areas taken from the listings) → listings with filters → about the agent (a monogram, no photo) → steps (optional) → footer.
+- **Filters:** Semua / Dijual / Disewa, area (from the listings) and price range (brackets from the content file, separate for sale and rent; yearly rents count per month). The price filter waits until a type is picked. All on the page, no server.
+- **Listing page:** `/template/properti/<code>`, built ahead of time for each listing and noindex like every demo. Photos to swipe with a counter, full price, sizes in icons and in words, certificate, description, features, map link, and "Tanya listing ini", which sends the code and title on WhatsApp. On phones the price and the ask button stay at the bottom of the screen. Then three other listings, same type first.
+
+### 09 Kelas (courses, private lessons, workshops, studio classes)
+- **Demo business:** Sanggar Lentera, drawing and painting classes for kids and adults in Bandung (made up).
+- **Look:** a sketchbook. Warm paper with a faint dot grid, deep ink, three paint swatches (tomato, cobalt, sunflower) as brushed blobs; each class wears one. Spiral binding on the hero page, strips of tape on cards, handwritten margin notes in Caveat. Space Grotesk for everything else.
+- **Sections:** hero → weekly schedule → classes (who for, level, length) → packages → teachers (initials on a paint blob, no photos) → what to bring (optional) → FAQ (optional) → sign-up → location → footer.
+- **Schedule:** day tabs on phones, a week grid from large screens. Tapping a slot fills the sign-up form with that class and time and scrolls to it.
+- **Sign-up:** class → that class's slots → package → child's age (only for kids' classes) → the questions from the content file → one WhatsApp message with class, day and time, teacher and package. No payment on the page.
 
 ### 06 Profil Pribadi (personal profile and portfolio)
 

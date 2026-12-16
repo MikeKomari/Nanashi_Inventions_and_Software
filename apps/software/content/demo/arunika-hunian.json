@@ -1,0 +1,511 @@
+{
+  "template": "properti",
+  "lang": "id",
+  "business": {
+    "name": "Arunika Hunian",
+    "monogram": "AH",
+    "kind": "Agen properti",
+    "tagline": "Rumah dijual dan disewakan di Bekasi, Cibubur, dan Depok. Semua listing dicek langsung sebelum ditampilkan.",
+    "whatsapp": {
+      "number": "6282283058878",
+      "message": "Halo, saya coba tombol WhatsApp di demo Arunika Hunian."
+    },
+    "address": {
+      "lines": [
+        "Ruko Lintang Blok B No. 8",
+        "Cibubur, Jakarta Timur"
+      ],
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cibubur"
+    },
+    "hours": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "label": "Senin – Sabtu",
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      {
+        "days": [
+          7
+        ],
+        "label": "Minggu",
+        "opens": "10:00",
+        "closes": "15:00"
+      }
+    ]
+  },
+  "colors": {
+    "background": "#F2EEE6",
+    "text": "#1E2B26",
+    "textMuted": "#56635D",
+    "panel": "#FFFFFF",
+    "accent": "#1E4D3F",
+    "onAccent": "#F2EEE6",
+    "price": "#7A5C24"
+  },
+  "seo": {
+    "title": "Arunika Hunian, rumah dijual dan disewakan di Bekasi, Cibubur, Depok",
+    "description": "Cari rumah dijual, rumah sewa, kos, dan kontrakan di Bekasi, Cibubur, dan Depok. Saring per area dan harga, lalu tanya langsung lewat WhatsApp."
+  },
+  "labels": {
+    "skipLink": "Langsung ke isi",
+    "nav": {
+      "listings": "Listing",
+      "about": "Tentang",
+      "contact": "Kontak"
+    },
+    "chat": "Chat",
+    "seeSale": "Lihat yang dijual",
+    "seeRent": "Lihat yang disewakan",
+    "sale": "Dijual",
+    "rent": "Disewa",
+    "all": "Semua",
+    "area": "Area",
+    "allAreas": "Semua area",
+    "priceRange": "Harga",
+    "allPrices": "Semua harga",
+    "pickTypeFirst": "Pilih dijual atau disewa dulu",
+    "count": "{n} listing",
+    "reset": "Hapus filter",
+    "none": "Belum ada listing yang cocok. Coba hapus salah satu filter.",
+    "sample": "Contoh",
+    "sampleNote": "Semua listing di demo ini adalah contoh.",
+    "perMonth": "/ bulan",
+    "perYear": "/ tahun",
+    "land": "Luas tanah",
+    "building": "Luas bangunan",
+    "bedrooms": "Kamar tidur",
+    "bathrooms": "Kamar mandi",
+    "certificate": "Sertifikat",
+    "code": "Kode",
+    "details": "Tentang rumah ini",
+    "features": "Yang ada",
+    "openMap": "Buka di peta",
+    "ask": "Tanya listing ini",
+    "back": "Semua listing",
+    "more": "Listing lain",
+    "prevPhoto": "Foto sebelumnya",
+    "nextPhoto": "Foto berikutnya",
+    "photoOf": "Foto {i} dari {n}",
+    "hours": "Jam kantor",
+    "address": "Kantor"
+  },
+  "askMessage": "Halo Arunika Hunian, saya tertarik dengan listing {code}: {title}. Apakah masih tersedia?",
+  "hero": {
+    "tag": "Bekasi · Cibubur · Depok",
+    "title": "Rumah yang sudah kami lihat sendiri.",
+    "lead": "Rumah dijual, rumah sewa, kos, dan kontrakan. Saring per area dan harga, lalu tanya langsung lewat WhatsApp.",
+    "photo": {
+      "src": "/demo/arunika-hunian/rumah-taman.webp",
+      "alt": "Rumah dengan taman hijau yang rimbun di depannya"
+    }
+  },
+  "listings": {
+    "tag": "Listing",
+    "title": "Pilih yang cocok",
+    "intro": "Harga sewa tahunan dihitung per bulan saat kamu menyaring harga.",
+    "priceRanges": {
+      "jual": [
+        {
+          "label": "Di bawah Rp1 M",
+          "max": 1000000000
+        },
+        {
+          "label": "Rp1 M – Rp2 M",
+          "min": 1000000000,
+          "max": 2000000000
+        },
+        {
+          "label": "Di atas Rp2 M",
+          "min": 2000000000
+        }
+      ],
+      "sewa": [
+        {
+          "label": "Di bawah Rp2 jt / bulan",
+          "max": 2000000
+        },
+        {
+          "label": "Rp2 jt – Rp4 jt / bulan",
+          "min": 2000000,
+          "max": 4000000
+        },
+        {
+          "label": "Di atas Rp4 jt / bulan",
+          "min": 4000000
+        }
+      ]
+    },
+    "items": [
+      {
+        "code": "ARH-001",
+        "type": "jual",
+        "title": "Rumah 2 lantai minimalis",
+        "area": "Cibubur",
+        "location": "10 menit ke gerbang tol Cibubur",
+        "price": 1450000000,
+        "land": 120,
+        "building": 150,
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "certificate": "SHM",
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/rumah-modern.webp",
+            "alt": "Rumah dua lantai bergaya modern dengan dinding putih dan kayu"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-terang.webp",
+            "alt": "Ruang tamu kosong yang terang dengan jendela besar"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-luas.webp",
+            "alt": "Ruang keluarga kosong yang luas dan terang"
+          }
+        ],
+        "description": [
+          "Rumah dua lantai di cluster kecil berisi 24 rumah, satu gerbang dengan satpam 24 jam. Ruang tamu dan ruang keluarga menyatu, jendela besar menghadap timur jadi pagi selalu terang.",
+          "Kamar utama di lantai atas dengan kamar mandi dalam. Dua kamar lain berbagi satu kamar mandi."
+        ],
+        "features": [
+          "Carport 1 mobil",
+          "Listrik 2.200 VA",
+          "Air PDAM dan sumur",
+          "Dapur kering dan dapur bersih",
+          "Taman kecil di belakang"
+        ],
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cibubur"
+      },
+      {
+        "code": "ARH-002",
+        "type": "jual",
+        "title": "Rumah dengan teras balkon",
+        "area": "Jatiasih",
+        "location": "Dekat Pasar Jatiasih",
+        "price": 2100000000,
+        "land": 160,
+        "building": 210,
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "certificate": "SHM",
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/rumah-teras.webp",
+            "alt": "Rumah dengan teras balkon di lantai atas"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-hijau.webp",
+            "alt": "Ruang kosong berdinding hijau dengan lantai kayu"
+          }
+        ],
+        "description": [
+          "Rumah hook dengan dua sisi terbuka, jadi udara dan cahaya masuk dari banyak arah. Balkon di lantai atas cukup untuk meja kecil dan tanaman.",
+          "Cocok untuk keluarga besar: empat kamar tidur, satu di lantai bawah untuk orang tua."
+        ],
+        "features": [
+          "Posisi hook",
+          "Kamar di lantai bawah",
+          "Carport 2 mobil",
+          "Listrik 3.500 VA"
+        ],
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jatiasih"
+      },
+      {
+        "code": "ARH-003",
+        "type": "sewa",
+        "title": "Rumah 2 lantai, siap tempati",
+        "area": "Bekasi Timur",
+        "location": "15 menit ke Stasiun Bekasi",
+        "price": 45000000,
+        "period": "tahun",
+        "land": 90,
+        "building": 120,
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/rumah-kuning.webp",
+            "alt": "Rumah dua lantai berdinding kuning dengan pagar"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-kipas.webp",
+            "alt": "Ruang tamu kosong dengan kipas angin di plafon"
+          }
+        ],
+        "description": [
+          "Rumah sewa tahunan di perumahan yang tenang. Sudah dicat ulang dan siap ditempati.",
+          "Minimal sewa satu tahun, bisa diperpanjang."
+        ],
+        "features": [
+          "Tanpa perabot",
+          "Kipas angin di ruang tamu",
+          "Carport 1 mobil"
+        ],
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bekasi+Timur"
+      },
+      {
+        "code": "ARH-004",
+        "type": "jual",
+        "title": "Rumah putih kontemporer",
+        "area": "Depok",
+        "location": "Dekat jalan Margonda",
+        "price": 1800000000,
+        "land": 140,
+        "building": 170,
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "certificate": "HGB",
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/rumah-putih.webp",
+            "alt": "Rumah putih dua lantai di antara pepohonan"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-luas.webp",
+            "alt": "Ruang keluarga kosong yang luas dan terang"
+          }
+        ],
+        "description": [
+          "Rumah dengan garis bangunan sederhana dan halaman berpohon. Ruang keluarga tinggi dengan jendela besar.",
+          "Sertifikat HGB, bisa ditingkatkan ke SHM."
+        ],
+        "features": [
+          "Plafon tinggi",
+          "Halaman berpohon",
+          "Listrik 3.500 VA",
+          "Dekat kampus dan stasiun"
+        ],
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Depok"
+      },
+      {
+        "code": "ARH-005",
+        "type": "jual",
+        "title": "Rumah keluarga dekat sekolah",
+        "area": "Bekasi Timur",
+        "location": "5 menit jalan kaki ke SD negeri",
+        "price": 980000000,
+        "land": 98,
+        "building": 110,
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "certificate": "SHM",
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/rumah-abu.webp",
+            "alt": "Rumah satu lantai berdinding abu-abu"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-kipas.webp",
+            "alt": "Ruang tamu kosong dengan kipas angin di plafon"
+          }
+        ],
+        "description": [
+          "Rumah satu lantai, jadi tidak ada tangga untuk anak kecil atau orang tua. Lingkungan ramai anak, dekat sekolah dan masjid."
+        ],
+        "features": [
+          "Satu lantai",
+          "Dekat sekolah",
+          "Carport 1 mobil"
+        ]
+      },
+      {
+        "code": "ARH-006",
+        "type": "sewa",
+        "title": "Rumah taman hijau",
+        "area": "Cibubur",
+        "location": "Dekat taman kota",
+        "price": 60000000,
+        "period": "tahun",
+        "land": 200,
+        "building": 160,
+        "bedrooms": 4,
+        "bathrooms": 3,
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/rumah-taman.webp",
+            "alt": "Rumah dengan taman hijau yang rimbun di depannya"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-hijau.webp",
+            "alt": "Ruang kosong berdinding hijau dengan lantai kayu"
+          }
+        ],
+        "description": [
+          "Halaman depan penuh tanaman yang sudah besar, jadi rumah terasa teduh sepanjang hari.",
+          "Sewa minimal dua tahun. Perawatan taman bisa diatur dengan tukang kebun langganan pemilik."
+        ],
+        "features": [
+          "Halaman luas",
+          "4 kamar tidur",
+          "Carport 2 mobil"
+        ],
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cibubur"
+      },
+      {
+        "code": "ARH-007",
+        "type": "jual",
+        "title": "Rumah dengan kolam renang",
+        "area": "Cibubur",
+        "location": "Cluster dengan satu gerbang",
+        "price": 4200000000,
+        "land": 350,
+        "building": 300,
+        "bedrooms": 5,
+        "bathrooms": 4,
+        "certificate": "SHM",
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/rumah-kolam.webp",
+            "alt": "Rumah dengan kolam renang di halaman belakang"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-terang.webp",
+            "alt": "Ruang tamu kosong yang terang dengan jendela besar"
+          }
+        ],
+        "description": [
+          "Rumah besar dengan kolam renang pribadi di halaman belakang. Ruang keluarga terbuka langsung ke kolam.",
+          "Lima kamar tidur, termasuk satu kamar tamu dengan kamar mandi sendiri."
+        ],
+        "features": [
+          "Kolam renang pribadi",
+          "Kamar asisten",
+          "Carport 3 mobil",
+          "Listrik 7.700 VA"
+        ],
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cibubur"
+      },
+      {
+        "code": "ARH-008",
+        "type": "jual",
+        "title": "Rumah siap huni, carport 2 mobil",
+        "area": "Jatiasih",
+        "location": "Dekat gerbang tol Jatiasih",
+        "price": 1150000000,
+        "land": 110,
+        "building": 125,
+        "bedrooms": 3,
+        "bathrooms": 2,
+        "certificate": "AJB",
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/rumah-garasi.webp",
+            "alt": "Tampak depan rumah dengan carport"
+          },
+          {
+            "src": "/demo/arunika-hunian/ruang-luas.webp",
+            "alt": "Ruang keluarga kosong yang luas dan terang"
+          }
+        ],
+        "description": [
+          "Rumah yang baru direnovasi: atap, keramik, dan kamar mandi sudah baru. Tinggal bawa barang.",
+          "Surat masih AJB. Biaya balik nama ke SHM bisa dibicarakan."
+        ],
+        "features": [
+          "Baru direnovasi",
+          "Carport 2 mobil",
+          "Listrik 2.200 VA"
+        ]
+      },
+      {
+        "code": "ARH-009",
+        "type": "sewa",
+        "title": "Kamar kos putri",
+        "area": "Depok",
+        "location": "5 menit jalan kaki ke kampus",
+        "price": 1300000,
+        "period": "bulan",
+        "building": 12,
+        "bedrooms": 1,
+        "bathrooms": 1,
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/kamar-kosong.webp",
+            "alt": "Kamar kosong dengan jendela"
+          }
+        ],
+        "description": [
+          "Kamar kos khusus putri dengan kamar mandi dalam. Bangunan berisi 12 kamar, pemilik tinggal di lantai bawah.",
+          "Harga sudah termasuk listrik, air, dan wifi."
+        ],
+        "features": [
+          "Kamar mandi dalam",
+          "Wifi",
+          "Listrik dan air termasuk",
+          "Khusus putri"
+        ]
+      },
+      {
+        "code": "ARH-010",
+        "type": "sewa",
+        "title": "Kontrakan 2 kamar",
+        "area": "Bekasi Timur",
+        "location": "Dekat pasar dan angkot",
+        "price": 2500000,
+        "period": "bulan",
+        "building": 45,
+        "bedrooms": 2,
+        "bathrooms": 1,
+        "photos": [
+          {
+            "src": "/demo/arunika-hunian/ruang-kipas.webp",
+            "alt": "Ruang tamu kosong dengan kipas angin di plafon"
+          },
+          {
+            "src": "/demo/arunika-hunian/kamar-kosong.webp",
+            "alt": "Kamar kosong dengan jendela"
+          }
+        ],
+        "description": [
+          "Kontrakan petak dua kamar di deretan empat pintu. Cocok untuk pasangan muda atau keluarga kecil.",
+          "Bayar per bulan, deposit satu bulan."
+        ],
+        "features": [
+          "Listrik token",
+          "Air PDAM",
+          "Motor bisa masuk"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "tag": "Tentang kami",
+    "title": "Kantor kecil, area yang kami kenal betul.",
+    "body": [
+      "Arunika Hunian membantu orang membeli dan menyewa rumah di sekitar Bekasi, Cibubur, dan Depok. Setiap rumah kami datangi dulu sebelum masuk listing, jadi foto dan ukurannya sesuai.",
+      "Kalau rumah yang kamu cari belum ada di sini, kirim saja kebutuhanmu lewat WhatsApp. Kami kabari kalau ada yang cocok."
+    ],
+    "areas": [
+      "Bekasi Timur",
+      "Jatiasih",
+      "Cibubur",
+      "Depok"
+    ]
+  },
+  "steps": {
+    "tag": "Cara kerja",
+    "title": "Dari chat sampai serah kunci",
+    "items": [
+      {
+        "title": "Tanya lewat WhatsApp",
+        "body": "Sebut kode listing. Kami jawab soal harga, surat, dan jadwal lihat rumah."
+      },
+      {
+        "title": "Lihat langsung",
+        "body": "Kami temani ke lokasi di jam yang kamu pilih, termasuk akhir pekan."
+      },
+      {
+        "title": "Urus surat",
+        "body": "Kami bantu cek sertifikat dan siapkan janji dengan notaris."
+      }
+    ]
+  },
+  "footer": {}
+}

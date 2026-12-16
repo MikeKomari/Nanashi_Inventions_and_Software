@@ -7,7 +7,7 @@ import { PRICING_PAGE } from "@/content/site/pricing";
 import { href, PLAN_ANCHOR } from "@/lib/i18n";
 import { Corners, SectionLabel, TwoTone } from "../SectionLabel";
 import { StreetIllustration } from "../StreetIllustration";
-import { TemplateGrid } from "../TemplateGrid";
+import { FeaturedTemplates } from "../TemplateGrid";
 import { WhatsAppButton } from "../WhatsAppButton";
 
 const wrap = "mx-auto max-w-[1200px] px-4 sm:px-8";
@@ -116,7 +116,7 @@ export function Templates({ t }: { t: SiteCopy }) {
           <p className="text-text-muted lg:pb-1">{t.templates.intro}</p>
         </div>
         <div className="mt-10">
-          <TemplateGrid t={t} />
+          <FeaturedTemplates t={t} />
         </div>
       </div>
     </section>

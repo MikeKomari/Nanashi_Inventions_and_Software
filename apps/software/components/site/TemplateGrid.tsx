@@ -1,13 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Coffee, Croissant, Scissors, Store, UserRound, UtensilsCrossed } from "lucide-react";
-import { TEMPLATES, type TemplateEntry } from "@/templates/registry";
+import { ArrowRight, ArrowUpRight, Coffee, Croissant, House, Palette, Scissors, Store, UserRound, UtensilsCrossed, Wrench } from "lucide-react";
+import { TEMPLATE_GROUPS, TEMPLATES, type TemplateEntry } from "@/templates/registry";
 import type { SiteCopy } from "@/content/site/id";
 import { asset } from "@/lib/site";
-import { PLAN_ANCHOR } from "@/lib/i18n";
+import { href, PLAN_ANCHOR } from "@/lib/i18n";
 import { WhatsAppButton } from "./WhatsAppButton";
 
-const ICONS = { Coffee, Croissant, Scissors, Store, UserRound, UtensilsCrossed } as const;
+const ICONS = { Coffee, Croissant, House, Palette, Scissors, Store, UserRound, UtensilsCrossed, Wrench } as const;
 
 /** Real screenshot of the live demo (made by `npm run screens`). */
 function Screenshot({ src, alt }: { src: string; alt: string }) {
@@ -83,21 +83,76 @@ function TemplateCard({ entry, t, i }: { entry: TemplateEntry; t: SiteCopy; i: n
   );
 }
 
-/** Numbered grid of the templates, cells divided by hairlines (Pleurat "Themes"). */
-export function TemplateGrid({ t }: { t: SiteCopy }) {
+function CustomTile({ t, i, className = "" }: { t: SiteCopy; i: number; className?: string }) {
   return (
-    <div className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
-      {TEMPLATES.map((entry, i) => (
+    <a href={`#${PLAN_ANCHOR}`} data-reveal style={{ "--i": i } as React.CSSProperties} className={`group flex flex-col justify-end gap-2 bg-surface-raised p-4 hover:bg-surface sm:p-6 ${className}`}>
+      <span className="font-display text-xl text-text">{t.templates.customTitle}</span>
+      <span className="text-[15px] text-text-muted">{t.templates.customBody}</span>
+      <span className="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold text-primary">
+        {t.templates.customLink}
+        <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+      </span>
+    </a>
+  );
+}
+
+const grid = "grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-3";
+
+/** Home page: the featured templates (registry `featured`), then a tile to the Template page with all of them. */
+export function FeaturedTemplates({ t }: { t: SiteCopy }) {
+  const featured = TEMPLATES.filter((e) => e.featured);
+  return (
+    <div className={grid}>
+      {featured.map((entry, i) => (
         <TemplateCard key={entry.number} entry={entry} t={t} i={i} />
       ))}
-      <a href={`#${PLAN_ANCHOR}`} data-reveal style={{ "--i": TEMPLATES.length } as React.CSSProperties} className="group flex flex-col justify-end gap-2 bg-surface-raised p-4 hover:bg-surface sm:p-6">
-        <span className="font-display text-xl text-text">{t.templates.customTitle}</span>
-        <span className="text-[15px] text-text-muted">{t.templates.customBody}</span>
-        <span className="mt-2 inline-flex min-h-11 items-center gap-1 font-semibold text-primary">
-          {t.templates.customLink}
-          <ArrowRight size={18} strokeWidth={2} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+      <Link
+        href={href("templates", t.locale)}
+        data-reveal
+        style={{ "--i": featured.length } as React.CSSProperties}
+        className="group flex flex-col gap-2 bg-surface-raised p-4 hover:bg-surface sm:col-span-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6 lg:col-span-3"
+      >
+        <span>
+          <span className="block font-display text-xl text-text">{t.templates.seeAll}</span>
+          <span className="block text-[15px] text-text-muted">{t.templates.seeAllBody}</span>
         </span>
-      </a>
+        <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full border border-border text-primary transition-transform group-hover:translate-x-0.5">
+          <ArrowRight size={20} strokeWidth={2} />
+        </span>
+      </Link>
     </div>
+  );
+}
+
+/** Template page: every template, grouped under three headings with jump links at the top (no JavaScript). */
+export function TemplateGroups({ t }: { t: SiteCopy }) {
+  const loc = t.locale;
+  const groups = TEMPLATE_GROUPS.map((g) => ({ ...g, entries: TEMPLATES.filter((e) => e.group === g.id) })).filter((g) => g.entries.length > 0);
+  return (
+    <>
+      <nav aria-label={t.templates.jumpTo} className="flex flex-wrap gap-2">
+        {groups.map((g) => (
+          <a key={g.id} href={`#${g.anchor}`} className="press inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface-raised px-4 text-[15px] font-semibold hover:border-text-muted">
+            {g.title[loc]}
+            <span className="text-text-muted tabular-nums">{g.entries.length}</span>
+          </a>
+        ))}
+      </nav>
+      {groups.map((g) => (
+        <section key={g.id} id={g.anchor} aria-labelledby={`${g.anchor}-title`} className="mt-12 scroll-mt-24 first-of-type:mt-10">
+          <h2 id={`${g.anchor}-title`} className="mb-5 font-display text-2xl sm:text-3xl">
+            {g.title[loc]}
+          </h2>
+          <div className={grid}>
+            {g.entries.map((entry, i) => (
+              <TemplateCard key={entry.number} entry={entry} t={t} i={i} />
+            ))}
+          </div>
+        </section>
+      ))}
+      <div className="mt-12 grid border border-border">
+        <CustomTile t={t} i={0} />
+      </div>
+    </>
   );
 }

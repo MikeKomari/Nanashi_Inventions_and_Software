@@ -1,6 +1,7 @@
 // English copy for the Nanashi Software site. Mirrors id.ts exactly (same shape, checked by SiteCopy).
 // Voice: "you" and "we", warm and plain, no jargon. Template demos stay Indonesian (they are Indonesian businesses).
 import type { FaqItem, ServiceLink, SiteCopy } from "./id";
+import { TEMPLATES, templateCountWord, templateKinds } from "@/templates/registry";
 
 export const en: SiteCopy = {
   locale: "en",
@@ -10,7 +11,7 @@ export const en: SiteCopy = {
       "Websites, ordering systems and automation for small and growing businesses in Indonesia. Start with a ready template, or with a written plan for something made just for you.",
     templatesTitle: "Website Templates for Small Businesses | Nanashi Software",
     templatesDescription:
-      "Six website templates for cafés, restaurants, bakeries, small shops, service businesses and personal profiles. Try the demos, then order on WhatsApp.",
+      `${templateCountWord("en")} website templates for ${templateKinds("en")}. Try a demo, order on WhatsApp.`,
     aboutTitle: "About Nanashi Software",
     aboutDescription:
       "Nanashi Software makes websites, ordering systems and automation for businesses in Indonesia. Part of Nanashi, founded by Michael Kimeison.",
@@ -91,6 +92,9 @@ export const en: SiteCopy = {
     ask: "Ask about this template",
     previewPending: "Preview coming",
     previewAlt: (name: string) => `The ${name} template's demo page`,
+    seeAll: `See all ${TEMPLATES.length} templates`,
+    seeAllBody: "There are more for restaurants, bakeries, shops, property, classes and personal profiles.",
+    jumpTo: "Jump to",
     customTitle: "Need your own design?",
     customBody: "We start with a written plan, then build it from scratch for your business.",
     customLink: "See how it starts",
@@ -99,10 +103,10 @@ export const en: SiteCopy = {
       `Hi Nanashi Software, I'm interested in the ${name} template. Please let me know when it's ready.`,
   },
   templatePage: {
-    titleA: "Six templates,",
+    titleA: `${templateCountWord("en")} templates,`,
     titleB: "one for each kind of business.",
     intro:
-      "Open a demo and try it the way your customers will. The ones marked “Coming soon” are being made; ask on WhatsApp if you'd like one early.",
+      "Open a demo and try it the way your customers will. Text, colours and photos are changed to fit your business.",
   },
   about: {
     label: "About",

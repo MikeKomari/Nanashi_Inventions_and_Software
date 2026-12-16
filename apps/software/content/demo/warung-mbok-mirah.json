@@ -1,0 +1,169 @@
+{
+  "template": "warung",
+  "lang": "id",
+  "business": {
+    "name": "Warung Mbok Mirah",
+    "kind": "Masakan rumahan Jawa",
+    "tagline": "Warung makan rumahan di Solo. Sambal diulek tiap pagi, nasi selalu hangat.",
+    "whatsapp": { "number": "6282283058878", "message": "Halo, saya coba tombol WhatsApp di demo Warung Mbok Mirah." },
+    "address": { "lines": ["Jl. Sambal Ulek No. 3", "Surakarta, Jawa Tengah"], "mapUrl": "https://www.google.com/maps/search/?api=1&query=Surakarta" },
+    "timeZone": "Asia/Jakarta",
+    "hours": [
+      { "days": [1, 2, 3, 4, 5, 6], "label": "Senin – Sabtu", "opens": "08:00", "closes": "21:00" },
+      { "days": [7], "label": "Minggu", "opens": "09:00", "closes": "20:00" }
+    ]
+  },
+  "colors": {
+    "background": "#FFF8EC",
+    "text": "#2B1B12",
+    "textMuted": "#6B5444",
+    "panel": "#FFFFFF",
+    "accent": "#B42318",
+    "onAccent": "#FFFFFF",
+    "sign": "#F4B400",
+    "onSign": "#2B1B12",
+    "leaf": "#2E6B3A",
+    "onLeaf": "#FFF8EC"
+  },
+  "seo": {
+    "title": "Warung Mbok Mirah · Masakan rumahan di Solo",
+    "description": "Nasi, ayam geprek, rendang, dan soto rumahan di Solo. Pilih menu, ambil sendiri atau diantar, lalu kirim pesanan lewat WhatsApp."
+  },
+  "labels": {
+    "skipLink": "Langsung ke isi",
+    "nav": { "menu": "Menu", "packages": "Paket hemat", "location": "Lokasi" },
+    "order": "Pesan lewat WhatsApp",
+    "seeMenu": "Lihat menu",
+    "add": "Tambah",
+    "itemCount": "{n} item",
+    "viewCart": "Lihat pesanan",
+    "cartTitle": "Pesananmu",
+    "close": "Tutup",
+    "empty": "Belum ada menu yang dipilih. Tekan Tambah di menu yang kamu mau.",
+    "total": "Total",
+    "pickup": "Ambil sendiri",
+    "delivery": "Antar",
+    "deliveryArea": "Area antar",
+    "deliveryAreaPlaceholder": "Contoh: Laweyan, dekat pasar",
+    "address": "Alamat lengkap",
+    "addressPlaceholder": "Jalan, nomor rumah, patokan",
+    "name": "Nama kamu",
+    "namePlaceholder": "Contoh: Sari",
+    "note": "Catatan (boleh dikosongkan)",
+    "notePlaceholder": "Contoh: sambal dipisah",
+    "deliveryNote": "Ongkir dihitung lewat WhatsApp sesuai jarak.",
+    "send": "Kirim pesanan lewat WhatsApp",
+    "missing": "Isi namamu dulu, ya. Kalau diantar, isi juga area dan alamatnya.",
+    "decrease": "Kurangi",
+    "increase": "Tambah satu",
+    "hours": "Jam buka",
+    "openMap": "Buka di Google Maps",
+    "whatsapp": "Tanya lewat WhatsApp"
+  },
+  "message": {
+    "intro": "Halo Warung Mbok Mirah, saya mau pesan:",
+    "total": "Total",
+    "method": "Cara ambil",
+    "area": "Area",
+    "address": "Alamat",
+    "name": "Nama",
+    "note": "Catatan",
+    "outro": "Mohon dikonfirmasi, ya. Terima kasih."
+  },
+  "tags": [
+    { "id": "pedas", "name": "Pedas", "tone": "accent" },
+    { "id": "favorit", "name": "Favorit", "tone": "sign" },
+    { "id": "baru", "name": "Baru", "tone": "leaf" }
+  ],
+  "hero": {
+    "tag": "Buka tiap hari",
+    "title": "Masakan rumah, sambal ulek tiap pagi.",
+    "lead": "Pilih menunya di sini, mau ambil sendiri atau diantar, lalu kirim pesanan lewat WhatsApp. Totalnya langsung kelihatan.",
+    "photo": { "src": "/demo/warung-mbok-mirah/nasi-sambal-tempe.webp", "alt": "Nasi, ayam goreng, tempe, dan sambal di atas piring beralas daun pisang" }
+  },
+  "today": {
+    "tag": "Menu hari ini",
+    "days": [
+      { "days": [1, 4], "item": "soto-ayam", "note": "hangat sejak pagi" },
+      { "days": [2, 5], "item": "rendang-sapi", "note": "masak 6 jam" },
+      { "days": [3, 6], "item": "nasi-campur", "note": "lauknya ganti tiap hari" },
+      { "days": [7], "item": "paket-keluarga", "note": "cukup untuk 4 orang" }
+    ]
+  },
+  "packages": {
+    "tag": "Paket hemat",
+    "title": "Makan kenyang, harga pas.",
+    "intro": "Sudah termasuk nasi dan es teh. Cocok untuk makan siang kantor atau kumpul keluarga.",
+    "items": [
+      { "id": "paket-hemat-1", "name": "Paket Hemat 1", "includes": ["Nasi putih", "Ayam goreng", "Tempe dan sambal", "Es teh manis"], "price": 22000 },
+      { "id": "paket-geprek", "name": "Paket Geprek", "includes": ["Nasi putih", "Ayam geprek level 1–5", "Lalapan", "Es teh manis"], "price": 25000 },
+      {
+        "id": "paket-keluarga",
+        "name": "Paket Keluarga",
+        "includes": ["Nasi satu bakul", "Gurame goreng", "4 ayam goreng", "Sayur asem dan sambal", "4 es teh"],
+        "price": 145000,
+        "photo": { "src": "/demo/warung-mbok-mirah/paket-tampah.webp", "alt": "Nampan berisi nasi, lauk, kerupuk, dan sambal" }
+      }
+    ]
+  },
+  "menu": {
+    "tag": "Menu",
+    "title": "Pilih yang bikin lapar.",
+    "intro": "Harga per porsi. Tekan Tambah untuk memasukkan ke pesanan.",
+    "categories": [
+      {
+        "id": "nasi",
+        "name": "Nasi & lauk",
+        "items": [
+          { "id": "ayam-geprek", "name": "Ayam Geprek", "description": "Ayam goreng tepung, digeprek dengan sambal bawang.", "price": 18000, "tags": ["pedas", "favorit"], "photo": { "src": "/demo/warung-mbok-mirah/ayam-geprek.webp", "alt": "Ayam geprek dengan nasi, tempe, dan sayur" } },
+          { "id": "nasi-goreng", "name": "Nasi Goreng Kampung", "description": "Dengan telur ceplok, ayam, dan kerupuk.", "price": 20000, "tags": ["favorit"], "photo": { "src": "/demo/warung-mbok-mirah/nasi-goreng.webp", "alt": "Nasi goreng dengan telur ceplok, ayam, dan kerupuk" } },
+          { "id": "rendang-sapi", "name": "Rendang Sapi", "description": "Dengan nasi putih dan daun singkong.", "price": 32000, "tags": [], "photo": { "src": "/demo/warung-mbok-mirah/rendang.webp", "alt": "Potongan rendang sapi dengan irisan cabai" } },
+          { "id": "gurame-goreng", "name": "Gurame Goreng", "description": "Gurame utuh, sambal terasi, dan lalapan.", "price": 45000, "tags": ["baru"], "photo": { "src": "/demo/warung-mbok-mirah/gurame-goreng.webp", "alt": "Gurame goreng utuh dengan tempe goreng di sebelahnya" } },
+          { "id": "nasi-campur", "name": "Nasi Campur Mbok", "description": "Nasi dengan empat lauk pilihan hari itu.", "price": 24000, "tags": [], "photo": { "src": "/demo/warung-mbok-mirah/nasi-campur.webp", "alt": "Nasi campur dengan telur, tempe, dan sambal di piring tanah liat" } }
+        ]
+      },
+      {
+        "id": "kuah",
+        "name": "Berkuah",
+        "items": [
+          { "id": "soto-ayam", "name": "Soto Ayam", "description": "Kuah bening, suwiran ayam, dan perkedel.", "price": 15000, "tags": ["favorit"], "photo": { "src": "/demo/warung-mbok-mirah/soto.webp", "alt": "Semangkuk soto dengan irisan tempe dan daun bawang" } },
+          { "id": "sayur-asem", "name": "Sayur Asem", "price": 8000, "tags": [] },
+          { "id": "sop-buntut", "name": "Sop Buntut", "description": "Porsi besar, dengan nasi.", "price": 38000, "tags": ["baru"] }
+        ]
+      },
+      {
+        "id": "tambahan",
+        "name": "Tambahan",
+        "items": [
+          { "id": "tempe-goreng", "name": "Tempe Goreng (3 potong)", "price": 5000, "tags": [] },
+          { "id": "sambal-extra", "name": "Sambal Bawang Extra", "price": 3000, "tags": ["pedas"] },
+          { "id": "nasi-putih", "name": "Nasi Putih", "price": 5000, "tags": [] },
+          { "id": "kerupuk", "name": "Kerupuk", "price": 2000, "tags": [] }
+        ]
+      },
+      {
+        "id": "minum",
+        "name": "Minum",
+        "items": [
+          { "id": "es-teh", "name": "Es Teh Manis", "price": 5000, "tags": ["favorit"] },
+          { "id": "es-jeruk", "name": "Es Jeruk", "price": 7000, "tags": [] },
+          { "id": "wedang-jahe", "name": "Wedang Jahe", "price": 8000, "tags": [] }
+        ]
+      }
+    ]
+  },
+  "delivery": { "enabled": true },
+  "apps": {
+    "title": "Juga ada di aplikasi ojek online",
+    "links": [
+      { "name": "GoFood", "url": "https://gofood.co.id/" },
+      { "name": "GrabFood", "url": "https://food.grab.com/id/id/" }
+    ]
+  },
+  "location": {
+    "tag": "Lokasi",
+    "title": "Makan di tempat juga bisa.",
+    "notes": ["Ada 20 kursi dan meja lesehan.", "Parkir motor dan mobil di depan warung."]
+  },
+  "footer": {}
+}

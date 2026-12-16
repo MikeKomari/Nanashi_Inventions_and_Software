@@ -1,5 +1,6 @@
 // All Indonesian copy for the Nanashi Software site. Voice: "kamu", warm, polite, no jargon.
 // Any unavoidable technical word is explained in brackets. English (en.ts) mirrors this shape.
+import { TEMPLATES, templateCountWord, templateKinds } from "@/templates/registry";
 
 export type FaqItem = { q: string; a: string; /** Answer waits on a parked business decision. */ todo?: string };
 
@@ -14,7 +15,7 @@ export const id = {
       "Jasa pembuatan website, sistem pesanan, dan otomasi untuk UMKM dan usaha di Indonesia. Mulai dari template siap pakai, atau dari rencana tertulis untuk kebutuhan khusus.",
     templatesTitle: "Template Website untuk UMKM dan Usaha | Nanashi Software",
     templatesDescription:
-      "Enam template website untuk kafe, restoran, bakery, toko UMKM, usaha jasa, dan profil pribadi. Coba demonya, lalu pesan lewat WhatsApp.",
+      `${templateCountWord("id")} template website untuk ${templateKinds("id")}. Coba demonya, pesan lewat WhatsApp.`,
     aboutTitle: "Tentang Nanashi Software",
     aboutDescription:
       "Nanashi Software membuat website, sistem pesanan, dan otomasi untuk usaha di Indonesia. Bagian dari Nanashi, didirikan oleh Michael Kimeison.",
@@ -96,6 +97,9 @@ export const id = {
     ask: "Tanya template ini",
     previewPending: "Pratinjau menyusul",
     previewAlt: (name: string) => `Tampilan halaman demo template ${name}`,
+    seeAll: `Lihat semua ${TEMPLATES.length} template`,
+    seeAllBody: "Ada juga untuk restoran, bakery, toko, properti, kelas, dan profil pribadi.",
+    jumpTo: "Lompat ke",
     customTitle: "Butuh desain sendiri?",
     customBody: "Kita mulai dari rencana tertulis, lalu kami buat dari awal untuk usahamu.",
     customLink: "Lihat caranya",
@@ -104,10 +108,10 @@ export const id = {
       `Halo Nanashi Software, saya tertarik dengan template ${name}. Tolong kabari saya kalau sudah siap, ya.`,
   },
   templatePage: {
-    titleA: "Enam template,",
+    titleA: `${templateCountWord("id")} template,`,
     titleB: "satu untuk setiap jenis usaha.",
     intro:
-      "Buka demonya dan coba seperti pelangganmu nanti. Yang bertanda “Segera hadir” sedang kami buat; tanya lewat WhatsApp kalau kamu tertarik lebih dulu.",
+      "Buka demonya dan coba seperti pelangganmu nanti. Isi, warna, dan foto bisa disesuaikan dengan usahamu.",
   },
   about: {
     label: "Tentang",
