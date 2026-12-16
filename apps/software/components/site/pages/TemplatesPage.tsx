@@ -4,7 +4,7 @@ import { href } from "@/lib/i18n";
 import { breadcrumbs } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { TemplateGrid } from "../TemplateGrid";
-import { Band, Plan, Steps } from "../home/Sections";
+import { Band, LaunchOfferLine, Plan, Steps } from "../home/Sections";
 import { PageIntro } from "./PageIntro";
 
 /** All templates, then how ordering works and the custom-design option (the grid's last tile links to it). */
@@ -15,6 +15,7 @@ export function TemplatesPage({ t }: { t: SiteCopy }) {
       <section className="pb-16 sm:pb-24" aria-label={t.nav.templates}>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
           <TemplateGrid t={t} />
+          <LaunchOfferLine t={t} />
         </div>
       </section>
       <Steps t={t} />

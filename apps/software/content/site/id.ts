@@ -1,7 +1,16 @@
 // All Indonesian copy for the Nanashi Software site. Voice: "kamu", warm, polite, no jargon.
 // Any unavoidable technical word is explained in brackets. English (en.ts) mirrors this shape.
 
-export type FaqItem = { q: string; a: string; /** Answer waits on a parked business decision. */ todo?: string };
+import { PRICES, TERMS, rupiah } from "./prices";
+
+export type FaqItem = {
+  q: string;
+  a: string;
+  /** Answer waits on a parked business decision. */
+  todo?: string;
+  /** Replaces `a` once prices are public (PRICES_VISIBLE in content/site/pricing.ts). */
+  priced?: string;
+};
 
 /** Where a service card links to: a page, or the planning section further down the home page. */
 export type ServiceLink = "templates" | "automation" | "plan";
@@ -177,11 +186,13 @@ export const id = {
         q: "Berapa biayanya?",
         a: "Daftar harga sedang kami siapkan. Untuk sekarang, tanyakan langsung lewat WhatsApp dan kami jelaskan biayanya untuk usahamu.",
         todo: "Pricing is parked (BP-04). Founder to confirm the answer.",
+        priced: `Website Siap Pakai ${rupiah(PRICES.siapPakai)}, sudah termasuk domain .com (alamat website kamu) dan hosting (tempat website disimpan) untuk tahun pertama. Website custom mulai ${rupiah(PRICES.custom)}, sistem web mulai ${rupiah(PRICES.sistemWeb)}, dan otomasi mulai ${rupiah(PRICES.otomasi)}. Pekerjaan custom selalu dimulai dengan Sesi Blueprint ${rupiah(PRICES.blueprint)}. Semua harga ada di halaman Harga.`,
       },
       {
         q: "Berapa lama sampai website-ku jadi?",
         a: "Tergantung template dan kelengkapan info usahamu. Tanyakan lewat WhatsApp, dan kami beri perkiraan setelah melihat kebutuhanmu.",
         todo: "No turnaround time decided. Founder to confirm.",
+        priced: `Website Siap Pakai tayang dalam ${TERMS.siapPakaiDays} hari kerja setelah semua info usahamu lengkap. Untuk pekerjaan custom, jadwal pastinya ditulis di Sesi Blueprint.`,
       },
       {
         q: "Apa saja yang perlu aku siapkan?",
@@ -195,6 +206,7 @@ export const id = {
         q: "Apakah sudah termasuk domain dan hosting?",
         a: "Domain (alamat website kamu) dan hosting (tempat website disimpan) sedang kami rapikan bersama daftar harga. Tanyakan lewat WhatsApp untuk kondisi saat ini.",
         todo: "Hosting and domain terms are parked (BP-04). Founder to confirm.",
+        priced: `Sudah, untuk Website Siap Pakai. Tahun pertama sudah termasuk domain .com dan hosting. Mulai tahun kedua biayanya ${rupiah(PRICES.siapPakaiRenewalYear)} per tahun, sudah termasuk domain, hosting, SSL (gembok keamanan), dan 1 perubahan isi kecil per bulan.`,
       },
       {
         q: "Bisakah menu atau harga diubah nanti?",

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, Plus } from "lucide-react";
+import { ArrowRight, Plus, Tag } from "lucide-react";
 import { CONTACT } from "@/lib/site";
 import { BRIEF } from "@/content/site/brief";
 import type { ServiceLink, SiteCopy } from "@/content/site/id";
-import { PRICING_PAGE } from "@/content/site/pricing";
+import { faqAnswer, OFFER_VISIBLE, PRICES_VISIBLE, PRICING } from "@/content/site/pricing";
 import { href, PLAN_ANCHOR } from "@/lib/i18n";
 import { Corners, SectionLabel, TwoTone } from "../SectionLabel";
 import { StreetIllustration } from "../StreetIllustration";
@@ -27,10 +27,10 @@ export function Hero({ t }: { t: SiteCopy }) {
             </WhatsAppButton>
             {/* "Lihat harga" once the pricing page is public; until then the templates are the next step. */}
             <Link
-              href={href(PRICING_PAGE.ready ? "pricing" : "templates", t.locale)}
+              href={href(PRICES_VISIBLE ? "pricing" : "templates", t.locale)}
               className="ulink inline-flex min-h-11 items-center font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:text-primary-hover"
             >
-              {PRICING_PAGE.ready ? t.hero.secondaryPricing : t.hero.secondary}
+              {PRICES_VISIBLE ? t.hero.secondaryPricing : t.hero.secondary}
             </Link>
           </div>
         </div>
@@ -118,8 +118,24 @@ export function Templates({ t }: { t: SiteCopy }) {
         <div className="mt-10">
           <TemplateGrid t={t} />
         </div>
+        <LaunchOfferLine t={t} />
       </div>
     </section>
+  );
+}
+
+/** Launch offer: a slim line under the template grid while the offer is on. No old price, no counter. */
+export function LaunchOfferLine({ t }: { t: SiteCopy }) {
+  if (!OFFER_VISIBLE) return null;
+  const o = PRICING[t.locale].offer;
+  return (
+    <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-sm bg-star/15 px-4 py-3 font-medium" data-reveal>
+      <Tag size={18} strokeWidth={2} aria-hidden="true" className="shrink-0 text-star-text" />
+      <span>{o.line}</span>
+      <Link href={href("pricing", t.locale)} className="ulink font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:text-primary-hover">
+        {o.link}
+      </Link>
+    </p>
   );
 }
 
@@ -187,7 +203,7 @@ export function Faq({ t }: { t: SiteCopy }) {
                 <Plus size={20} strokeWidth={2} aria-hidden="true" className="faq-icon shrink-0 text-text-muted" />
               </summary>
               {/* TODO(founder): answers with item.todo wait on a parked business decision. */}
-              <p className="pb-5 text-text-muted">{item.a}</p>
+              <p className="pb-5 text-text-muted">{faqAnswer(item)}</p>
             </details>
           ))}
         </div>

@@ -1,28 +1,59 @@
-// Copy for the Harga / Pricing page (/harga, /en/pricing).
-// Prices, turnaround and hosting/domain terms are not decided yet (BP-04, BP-05).
-// Every "[ISI]" ("fill in") shows on the page with a dashed outline so nothing unfinished goes unnoticed.
-// When everything is filled in, set PRICING_PAGE.ready to true: the draft banner goes away, the page becomes
-// indexable, joins the sitemap, and gets linked from the header and footer.
+// Copy for the Harga / Pricing page (/harga, /en/pricing). The numbers come from content/site/prices.ts.
+//
+// Two switches:
+// - PRICING_PAGE.ready: false keeps every price off the public site. The page answers 404 in production,
+//   and the header, footer, hero link, home FAQ and launch-offer band stay as they were. Vercel previews and
+//   local dev still show everything, with a draft banner, so it can be reviewed before it goes live.
+//   true publishes it: the page becomes indexable, joins the sitemap and is linked from the header and footer.
+// - LAUNCH_OFFER.active (prices.ts): the opening offer. Only shows where prices show.
 import type { Locale } from "@/lib/i18n";
+import { LAUNCH_OFFER, PRICES, TERMS, rupiah } from "./prices";
 
 export const PRICING_PAGE = {
-  // TODO(founder): set ready to true once every [ISI] below is filled in (both languages).
+  // Mike, 16 Dec 2026: build the prices and the offer, but do not show them on the web yet.
   ready: false as boolean,
 };
 
+/** Fails closed: outside a Vercel preview or local dev, prices show only once PRICING_PAGE.ready is true. */
+const isPreview = process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV === "development";
+
+/** Whether prices (the Harga page, price lines, the launch offer) are visible in this build. */
+export const PRICES_VISIBLE = PRICING_PAGE.ready || isPreview;
+
+/** Whether the opening offer shows in this build. */
+export const OFFER_VISIBLE = PRICES_VISIBLE && LAUNCH_OFFER.active;
+
+/** A home FAQ answer: the priced version once prices are visible, otherwise the current one. */
+export const faqAnswer = (item: { a: string; priced?: string }) => (PRICES_VISIBLE && item.priced) || item.a;
+
+export type PackageSlug = "siap_pakai" | "custom" | "sistem_web" | "aplikasi" | "otomasi_alur" | "asisten_wa";
+
 export type PricingPackage = {
-  slug: "template" | "template_plus" | "custom";
+  slug: PackageSlug;
   name: string;
   /** One line: who this package suits. */
   forWho: string;
   price: string;
   priceNote: string;
-  turnaround: string;
+  /** Only where a fixed turnaround exists (Website Siap Pakai). */
+  turnaround?: string;
   /** Small tag on the card, only where it is true by nature. */
   tag?: string;
+  /** Corner brackets, and the launch-offer line while the offer is on. */
+  featured?: boolean;
   included: string[];
+  /** A muted line under the list. */
+  note?: string;
   cta: string;
   ctaMessage: string;
+};
+
+export type PricingGroup = {
+  slug: "website" | "sistem" | "otomasi";
+  label: string;
+  titleA: string;
+  titleB: string;
+  packages: PricingPackage[];
 };
 
 export type PricingCopy = {
@@ -32,13 +63,20 @@ export type PricingCopy = {
   titleA: string;
   titleB: string;
   intro: string;
-  packagesLabel: string;
-  packagesTitleA: string;
-  packagesTitleB: string;
   priceLabel: string;
   turnaroundLabel: string;
   includedLabel: string;
-  packages: PricingPackage[];
+  groups: PricingGroup[];
+  offer: { label: string; line: string; link: string; faqQ: string; faqA: string };
+  blueprint: {
+    label: string;
+    titleA: string;
+    titleB: string;
+    points: string[];
+    body: string;
+    cta: string;
+    ctaMessage: string;
+  };
   alwaysLabel: string;
   alwaysTitle: string;
   always: string[];
@@ -48,83 +86,167 @@ export type PricingCopy = {
   extrasIntro: string;
   extrasCols: { item: string; price: string };
   extras: { name: string; explain: string; price: string }[];
+  extrasNote: string;
   faqLabel: string;
   faqTitleA: string;
   faqTitleB: string;
   faq: { q: string; a: string }[];
 };
 
+const P = PRICES;
+const careId = `${TERMS.careRate * 100}%`;
+const offerLineId = `Promo peluncuran: ${rupiah(LAUNCH_OFFER.price)} untuk ${LAUNCH_OFFER.places} klien pertama, dengan izin kami menampilkan website-nya di halaman Karya.`;
+const offerLineEn = `Launch offer: ${rupiah(LAUNCH_OFFER.price)} for the first ${LAUNCH_OFFER.places} clients, if we may show their website on our Work page.`;
+
 const id: PricingCopy = {
   meta: {
-    title: "Harga Website untuk Kafe dan UMKM | Nanashi Software",
-    description:
-      "Tiga paket website: template siap pakai, template dengan penyesuaian, atau desain khusus. Lihat apa saja yang termasuk, lalu pesan lewat WhatsApp.",
+    title: "Harga Jasa Pembuatan Website, Sistem, dan Otomasi | Nanashi Software",
+    description: `Website Siap Pakai ${rupiah(P.siapPakai)}, website custom, sistem web, aplikasi, dan otomasi. Semua harga tertulis, pekerjaan custom dimulai dengan Sesi Blueprint.`,
   },
   navLabel: "Harga",
-  draftBanner: "Draf: harga belum final. Isi content/site/pricing.ts lalu ubah ready ke true.",
+  draftBanner: "Draf: halaman ini belum tampil di website. Ubah PRICING_PAGE.ready ke true di content/site/pricing.ts untuk menayangkannya.",
   titleA: "Harga yang jelas,",
   titleB: "sebelum kamu mulai.",
   intro:
-    "Pilih paket yang paling pas dengan usahamu. Semua paket sudah termasuk tombol pesan WhatsApp dan tampilan yang nyaman dibuka di HP.",
-  packagesLabel: "Paket",
-  packagesTitleA: "Tiga cara",
-  packagesTitleB: "untuk punya website.",
+    "Semua harga tertulis di sini. Pekerjaan custom selalu dimulai dengan Sesi Blueprint, jadi kamu tahu harga pastinya sebelum kami mulai membuat.",
   priceLabel: "Harga",
   turnaroundLabel: "Waktu pengerjaan",
   includedLabel: "Termasuk",
-  packages: [
+  groups: [
     {
-      slug: "template",
-      name: "Template",
-      forWho: "Untuk usaha yang ingin cepat online dengan tampilan yang sudah jadi.",
-      price: "Rp [ISI]", // TODO(founder): price of the Template package
-      priceNote: "sekali bayar", // TODO(founder): confirm one-off payment (or change)
-      turnaround: "[ISI] hari kerja", // TODO(founder): turnaround after all details are received
-      tag: "Paling cepat",
-      included: [
-        "Satu template pilihanmu dari halaman Template",
-        "Diisi dengan nama, logo, foto, menu, dan harga usahamu",
-        "Tombol pesan lewat WhatsApp dengan pesan yang sudah terisi",
-        "Jam buka, alamat, dan peta lokasi",
-        "Nyaman dibuka di HP, rapi juga di laptop",
-        "Siap ditemukan di Google (judul, deskripsi, dan info usaha)",
+      slug: "website",
+      label: "Website",
+      titleA: "Ditemukan pelanggan,",
+      titleB: "dengan website sendiri.",
+      packages: [
+        {
+          slug: "siap_pakai",
+          name: "Website Siap Pakai",
+          forWho: "Untuk usaha yang ingin cepat online dengan tampilan yang sudah jadi.",
+          price: rupiah(P.siapPakai),
+          priceNote: `sekali bayar, lalu ${rupiah(P.siapPakaiRenewalYear)}/tahun mulai tahun kedua`,
+          turnaround: `${TERMS.siapPakaiDays} hari kerja setelah semua info lengkap`,
+          tag: "Paling cepat",
+          featured: true,
+          included: [
+            "Satu template pilihanmu",
+            "Diisi dengan nama, logo, foto, menu atau layanan, dan harga usahamu",
+            "Tombol pesan WhatsApp dengan pesan yang sudah terisi",
+            "Jam buka, alamat, dan peta lokasi",
+            "Siap ditemukan di Google",
+            "Domain .com dan hosting untuk tahun pertama",
+          ],
+          cta: "Pesan Website Siap Pakai",
+          ctaMessage: "Halo Nanashi Software, saya mau pesan Website Siap Pakai. Boleh dijelaskan langkahnya?",
+        },
+        {
+          slug: "custom",
+          name: "Website Custom",
+          forWho: "Untuk usaha yang punya bayangan sendiri dan ingin desain yang dibuat dari awal.",
+          price: `mulai ${rupiah(P.custom)}`,
+          priceNote: "harga dan jadwal pasti ditulis di Sesi Blueprint",
+          included: [
+            "Desain baru khusus untuk usahamu",
+            `Sampai ${TERMS.customPages} halaman`,
+            `${TERMS.customRevisions} kali revisi sebelum tayang`,
+            "Tombol pesan WhatsApp, nyaman di HP, siap ditemukan di Google",
+          ],
+          cta: "Mulai dari Sesi Blueprint",
+          ctaMessage: "Halo Nanashi Software, saya tertarik dengan Website Custom. Boleh mulai dengan Sesi Blueprint?",
+        },
       ],
-      cta: "Pesan paket Template",
-      ctaMessage: "Halo Nanashi Software, saya tertarik dengan paket Template. Boleh dijelaskan langkahnya?",
     },
     {
-      slug: "template_plus",
-      name: "Template + penyesuaian",
-      forWho: "Untuk usaha yang suka salah satu template, tapi ingin beberapa bagian dibuat berbeda.",
-      price: "Rp [ISI]", // TODO(founder): price of the Template + penyesuaian package (or "mulai dari Rp …")
-      priceNote: "sekali bayar", // TODO(founder): confirm one-off payment (or change)
-      turnaround: "[ISI] hari kerja", // TODO(founder): turnaround
-      included: [
-        "Semua yang ada di paket Template",
-        "Warna disesuaikan dengan logo atau merek usahamu",
-        "Bagian yang diubah, ditambah, atau dihapus sesuai kebutuhan",
-        "Halaman tambahan, misalnya katalog atau info acara", // TODO(founder): how many extra pages are included?
+      slug: "sistem",
+      label: "Sistem & Aplikasi",
+      titleA: "Untuk usaha yang mulai kewalahan,",
+      titleB: "sistem yang bekerja bersamamu.",
+      packages: [
+        {
+          slug: "sistem_web",
+          name: "Sistem Web",
+          forWho: "Untuk usaha yang mulai kewalahan mencatat pesanan, booking, atau stok secara manual.",
+          price: `mulai ${rupiah(P.sistemWeb)}`,
+          priceNote: "harga dan jadwal pasti ditulis di Sesi Blueprint",
+          included: [
+            "Pesanan, booking, stok, atau dashboard (halaman ringkasan usahamu)",
+            "Nyaman dipakai di HP seperti aplikasi, tanpa perlu diunduh",
+            "Dibuat sesuai cara kerja usahamu",
+          ],
+          cta: "Mulai dari Sesi Blueprint",
+          ctaMessage: "Halo Nanashi Software, saya tertarik dengan Sistem Web. Boleh mulai dengan Sesi Blueprint?",
+        },
+        {
+          slug: "aplikasi",
+          name: "Aplikasi Mobile",
+          forWho: "Untuk usaha yang memang perlu aplikasi di Play Store dan App Store.",
+          price: `mulai ${rupiah(P.aplikasi)}`,
+          priceNote: "Android dan iOS",
+          included: [
+            "Satu aplikasi untuk Android dan iOS",
+            "Bisa dipakai tanpa internet, kamera, atau notifikasi, kalau usahamu butuh",
+            "Kami bantu sampai terbit di Play Store dan App Store",
+          ],
+          note: "Kebanyakan usaha cukup dengan sistem web yang nyaman di HP. Kami sarankan itu dulu.",
+          cta: "Mulai dari Sesi Blueprint",
+          ctaMessage: "Halo Nanashi Software, saya tertarik dengan Aplikasi Mobile. Boleh mulai dengan Sesi Blueprint?",
+        },
       ],
-      cta: "Pesan paket ini",
-      ctaMessage: "Halo Nanashi Software, saya tertarik dengan paket Template + penyesuaian. Boleh saya ceritakan yang ingin diubah?",
     },
     {
-      slug: "custom",
-      name: "Desain khusus",
-      forWho: "Untuk usaha yang punya bayangan sendiri dan ingin website yang dibuat dari awal.",
-      price: "Mulai dari Rp [ISI]", // TODO(founder): starting price of Desain khusus
-      priceNote: "tergantung kebutuhan",
-      turnaround: "[ISI] hari kerja", // TODO(founder): typical turnaround range
-      included: [
-        "Desain baru yang dibuat khusus untuk usahamu",
-        "Kami diskusikan dulu isi dan tampilannya bersamamu",
-        "Tombol pesan WhatsApp, nyaman di HP, dan siap ditemukan di Google",
-        "Jumlah halaman sesuai kebutuhan",
+      slug: "otomasi",
+      label: "Otomasi",
+      titleA: "Pekerjaan berulang,",
+      titleB: "biar jalan sendiri.",
+      packages: [
+        {
+          slug: "otomasi_alur",
+          name: "Otomasi Satu Alur",
+          forWho: "Untuk satu pekerjaan berulang yang ingin kamu lepas.",
+          price: `mulai ${rupiah(P.otomasi)}`,
+          priceNote: "harga pasti kami tulis sebelum mulai",
+          included: [
+            "Satu alur kerja, misalnya pesanan dari WhatsApp atau Google Form masuk ke Google Sheets, lalu kamu dapat notifikasi",
+            "Diuji dengan datamu sendiri",
+            "Kami ajari cara memakainya",
+          ],
+          cta: "Ceritakan pekerjaannya",
+          ctaMessage: "Halo Nanashi Software, ada satu pekerjaan berulang di usaha saya yang ingin saya otomasi. Boleh saya ceritakan?",
+        },
+        {
+          slug: "asisten_wa",
+          name: "Asisten WhatsApp",
+          forWho: "Untuk usaha yang kewalahan menjawab pertanyaan dan pesanan yang sama di WhatsApp.",
+          price: `mulai ${rupiah(P.asistenWa)}`,
+          priceNote: `+ ${rupiah(P.asistenWaMonth)}/bulan`,
+          included: [
+            "Menjawab pertanyaan yang sering ditanyakan",
+            "Mencatat pesanan",
+            "Meneruskan ke kamu kalau pelanggan perlu dibalas langsung",
+          ],
+          note: "Biaya pesan WhatsApp dari Meta kamu bayar langsung ke Meta.",
+          cta: "Mulai dari Sesi Blueprint",
+          ctaMessage: "Halo Nanashi Software, saya tertarik dengan Asisten WhatsApp. Boleh mulai dengan Sesi Blueprint?",
+        },
       ],
-      cta: "Ceritakan kebutuhanmu",
-      ctaMessage: "Halo Nanashi Software, saya tertarik dengan paket Desain khusus. Boleh saya ceritakan usaha dan keinginan saya?",
     },
   ],
+  offer: {
+    label: "Promo peluncuran",
+    line: offerLineId,
+    link: "Lihat syaratnya",
+    faqQ: "Ada promo?",
+    faqA: `Ada. ${LAUNCH_OFFER.places} klien pertama mendapat Website Siap Pakai seharga ${rupiah(LAUNCH_OFFER.price)}, dengan izin kami menampilkan website-nya di halaman Karya. Promo selesai setelah ${LAUNCH_OFFER.places} klien.`,
+  },
+  blueprint: {
+    label: "Sesi Blueprint",
+    titleA: `${rupiah(P.blueprint)},`,
+    titleB: "rencana tertulis sebelum mulai.",
+    points: ["Apa saja yang dibuat", "Harga pasti", "Jadwal"],
+    body: `Dipotong dari harga proyek kalau kamu lanjut dalam ${TERMS.blueprintCreditDays} hari. Setiap pekerjaan custom dimulai dari sini, jadi kita sepakat dulu sebelum ada yang dibuat.`,
+    cta: "Pesan Sesi Blueprint",
+    ctaMessage: "Halo Nanashi Software, saya mau pesan Sesi Blueprint untuk kebutuhan usaha saya.",
+  },
   alwaysLabel: "Selalu termasuk",
   alwaysTitle: "Di paket mana pun, kamu selalu dapat:",
   always: [
@@ -132,119 +254,201 @@ const id: PricingCopy = {
     "Tampilan yang nyaman di HP",
     "Dasar-dasar agar ditemukan di Google",
     "Kami yang mengurus semua urusan teknis",
+    "Harga dan jadwal tertulis sebelum mulai",
+    "Kode jadi milikmu setelah lunas",
   ],
-  extrasLabel: "Biaya lain",
+  extrasLabel: "Biaya rutin",
   extrasTitleA: "Biaya rutin",
   extrasTitleB: "yang perlu kamu tahu.",
-  extrasIntro: "Supaya tidak ada kejutan, ini biaya yang berjalan setelah website-mu tayang.",
+  extrasIntro: "Supaya tidak ada kejutan, ini biaya yang berjalan setelah website atau sistemmu tayang.",
   extrasCols: { item: "Yang dibayar", price: "Biaya" },
   extras: [
     {
-      name: "Domain",
-      explain: "Alamat website-mu, misalnya namausaha.com.",
-      price: "Rp [ISI] per tahun", // TODO(founder): domain cost, and whether the first year is included
+      name: "Perpanjangan Website Siap Pakai",
+      explain: "Domain, hosting, SSL (gembok keamanan), dan 1 perubahan isi kecil per bulan lewat WhatsApp.",
+      price: `${rupiah(P.siapPakaiRenewalYear)} per tahun, mulai tahun kedua`,
     },
     {
-      name: "Hosting",
-      explain: "Tempat website-mu disimpan supaya bisa dibuka kapan saja.",
-      price: "Rp [ISI] per [ISI: bulan/tahun]", // TODO(founder): hosting cost and billing period
+      name: "Perawatan pekerjaan custom",
+      explain: "Perbaikan kalau ada yang rusak, pembaruan keamanan, dan perubahan kecil.",
+      price: `${careId} dari harga pembuatan per tahun`,
     },
     {
-      name: "Perubahan isi",
-      explain: "Mengubah menu, harga, foto, atau jam buka setelah website tayang.",
-      price: "[ISI]", // TODO(founder): free up to N times? per change? monthly plan? (BP-05)
+      name: "Asisten WhatsApp",
+      explain: "Server, pemantauan, dan penyesuaian jawaban.",
+      price: `${rupiah(P.asistenWaMonth)} per bulan`,
     },
   ],
+  extrasNote:
+    "Biaya pihak ketiga, seperti biaya pesan WhatsApp dari Meta atau akun developer Google Play dan App Store, kamu bayar langsung ke penyedianya.",
   faqLabel: "Pertanyaan",
   faqTitleA: "Soal pembayaran",
   faqTitleB: "dan revisi.",
   faq: [
     {
       q: "Bagaimana cara bayarnya?",
-      a: "[ISI] Misalnya: DP sekian persen di awal, sisanya setelah website tayang. Transfer bank atau QRIS.", // TODO(founder): payment terms
+      a: `DP 50% di awal, 50% sebelum website atau sistemmu tayang. Untuk proyek Rp${TERMS.milestoneFrom / 1_000_000} juta ke atas: 40%, 30%, dan 30% sesuai tahapan yang disepakati. Bisa transfer bank atau QRIS.`,
     },
     {
       q: "Berapa kali aku bisa minta revisi?",
-      a: "[ISI] Misalnya: dua kali revisi gratis sebelum website tayang.", // TODO(founder): revisions included
+      a: `Website Custom termasuk ${TERMS.customRevisions} kali revisi sebelum tayang. Revisi setelah itu kami beri harganya dulu sebelum dikerjakan.`,
     },
     {
-      q: "Kalau aku kurang puas, bagaimana?",
-      a: "[ISI] Jelaskan apa yang terjadi kalau hasilnya belum sesuai harapan.", // TODO(founder): what if the client is not happy (refund? extra revision?)
+      q: "Siapa pemilik kodenya?",
+      a: "Kamu, setelah pembayaran lunas.",
     },
   ],
 };
 
 const en: PricingCopy = {
   meta: {
-    title: "Website Pricing for Cafés and Small Businesses | Nanashi Software",
-    description:
-      "Three website packages: a ready template, a template with changes, or a custom design. See what is included, then order on WhatsApp.",
+    title: "Website, System and Automation Pricing | Nanashi Software",
+    description: `Ready-made website ${rupiah(P.siapPakai)}, custom websites, web systems, apps and automation. Every price is written down; custom work starts with a Blueprint Session.`,
   },
   navLabel: "Pricing",
-  draftBanner: "Draft: prices are not final. Fill in content/site/pricing.ts, then set ready to true.",
+  draftBanner: "Draft: this page is not on the public site yet. Set PRICING_PAGE.ready to true in content/site/pricing.ts to publish it.",
   titleA: "Clear prices,",
   titleB: "before you start.",
   intro:
-    "Pick the package that suits your business. Every package comes with a WhatsApp order button and a site that is easy to use on a phone.",
-  packagesLabel: "Packages",
-  packagesTitleA: "Three ways",
-  packagesTitleB: "to get your website.",
+    "Every price is written here. Custom work always starts with a Blueprint Session, so you know the exact price before we start building.",
   priceLabel: "Price",
   turnaroundLabel: "Turnaround",
   includedLabel: "Included",
-  packages: [
+  groups: [
     {
-      slug: "template",
-      name: "Template",
-      forWho: "For businesses that want to go online quickly with a finished design.",
-      price: "Rp [ISI]", // TODO(founder): price of the Template package
-      priceNote: "one-off payment", // TODO(founder): confirm one-off payment (or change)
-      turnaround: "[ISI] working days", // TODO(founder): turnaround after all details are received
-      tag: "Fastest",
-      included: [
-        "One template of your choice from the Templates page",
-        "Filled in with your business name, logo, photos, menu and prices",
-        "A WhatsApp order button with the message already written",
-        "Opening hours, address and a location map",
-        "Easy to use on a phone, tidy on a laptop too",
-        "Ready for Google (title, description and business details)",
+      slug: "website",
+      label: "Websites",
+      titleA: "Get found by customers,",
+      titleB: "with a website of your own.",
+      packages: [
+        {
+          slug: "siap_pakai",
+          name: "Ready-made Website",
+          forWho: "For businesses that want to go online quickly with a finished design.",
+          price: rupiah(P.siapPakai),
+          priceNote: `one-off, then ${rupiah(P.siapPakaiRenewalYear)}/year from the second year`,
+          turnaround: `${TERMS.siapPakaiDays} working days once we have all your details`,
+          tag: "Fastest",
+          featured: true,
+          included: [
+            "One template of your choice",
+            "Filled in with your business name, logo, photos, menu or services, and prices",
+            "A WhatsApp order button with the message already written",
+            "Opening hours, address and a location map",
+            "Ready to be found on Google",
+            "A .com domain and hosting for the first year",
+          ],
+          cta: "Order a Ready-made Website",
+          ctaMessage: "Hello Nanashi Software, I would like to order a Ready-made Website. Could you explain the steps?",
+        },
+        {
+          slug: "custom",
+          name: "Custom Website",
+          forWho: "For businesses with their own idea who want a design made from scratch.",
+          price: `from ${rupiah(P.custom)}`,
+          priceNote: "exact price and schedule written in the Blueprint Session",
+          included: [
+            "A new design made just for your business",
+            `Up to ${TERMS.customPages} pages`,
+            `${TERMS.customRevisions} rounds of changes before launch`,
+            "WhatsApp order button, easy on phones, ready for Google",
+          ],
+          cta: "Start with a Blueprint Session",
+          ctaMessage: "Hello Nanashi Software, I am interested in a Custom Website. Can we start with a Blueprint Session?",
+        },
       ],
-      cta: "Order the Template package",
-      ctaMessage: "Hello Nanashi Software, I am interested in the Template package. Could you explain the steps?",
     },
     {
-      slug: "template_plus",
-      name: "Template + changes",
-      forWho: "For businesses that like one of the templates but want some parts done differently.",
-      price: "Rp [ISI]", // TODO(founder): price of the Template + changes package
-      priceNote: "one-off payment", // TODO(founder): confirm one-off payment (or change)
-      turnaround: "[ISI] working days", // TODO(founder): turnaround
-      included: [
-        "Everything in the Template package",
-        "Colours matched to your logo or brand",
-        "Sections changed, added or removed as you need",
-        "Extra pages, for example a catalogue or event info", // TODO(founder): how many extra pages are included?
+      slug: "sistem",
+      label: "Systems & Apps",
+      titleA: "When the business gets too busy,",
+      titleB: "a system that works with you.",
+      packages: [
+        {
+          slug: "sistem_web",
+          name: "Web System",
+          forWho: "For businesses struggling to track orders, bookings or stock by hand.",
+          price: `from ${rupiah(P.sistemWeb)}`,
+          priceNote: "exact price and schedule written in the Blueprint Session",
+          included: [
+            "Orders, bookings, stock or a dashboard (a summary page for your business)",
+            "Works on phones like an app, nothing to download",
+            "Built around how your business works",
+          ],
+          cta: "Start with a Blueprint Session",
+          ctaMessage: "Hello Nanashi Software, I am interested in a Web System. Can we start with a Blueprint Session?",
+        },
+        {
+          slug: "aplikasi",
+          name: "Mobile App",
+          forWho: "For businesses that truly need an app on the Play Store and App Store.",
+          price: `from ${rupiah(P.aplikasi)}`,
+          priceNote: "Android and iOS",
+          included: [
+            "One app for Android and iOS",
+            "Offline use, camera or notifications, if your business needs them",
+            "We help until it is published on the Play Store and App Store",
+          ],
+          note: "Most businesses do fine with a web system that works well on phones. We suggest that first.",
+          cta: "Start with a Blueprint Session",
+          ctaMessage: "Hello Nanashi Software, I am interested in a Mobile App. Can we start with a Blueprint Session?",
+        },
       ],
-      cta: "Order this package",
-      ctaMessage: "Hello Nanashi Software, I am interested in the Template + changes package. Can I tell you what I would like changed?",
     },
     {
-      slug: "custom",
-      name: "Custom design",
-      forWho: "For businesses with their own idea who want a website built from scratch.",
-      price: "From Rp [ISI]", // TODO(founder): starting price of Custom design
-      priceNote: "depends on your needs",
-      turnaround: "[ISI] working days", // TODO(founder): typical turnaround range
-      included: [
-        "A new design made just for your business",
-        "We plan the content and look together with you first",
-        "WhatsApp order button, easy on phones and ready for Google",
-        "As many pages as you need",
+      slug: "otomasi",
+      label: "Automation",
+      titleA: "Repetitive work,",
+      titleB: "running by itself.",
+      packages: [
+        {
+          slug: "otomasi_alur",
+          name: "One-Workflow Automation",
+          forWho: "For one repetitive task you want off your plate.",
+          price: `from ${rupiah(P.otomasi)}`,
+          priceNote: "exact price written before we start",
+          included: [
+            "One workflow, for example orders from WhatsApp or Google Forms going into Google Sheets, then a notification to you",
+            "Tested with your own data",
+            "We show you how to use it",
+          ],
+          cta: "Tell us about the task",
+          ctaMessage: "Hello Nanashi Software, there is a repetitive task in my business I would like to automate. Can I tell you about it?",
+        },
+        {
+          slug: "asisten_wa",
+          name: "WhatsApp Assistant",
+          forWho: "For businesses swamped by the same questions and orders on WhatsApp.",
+          price: `from ${rupiah(P.asistenWa)}`,
+          priceNote: `+ ${rupiah(P.asistenWaMonth)}/month`,
+          included: [
+            "Answers frequently asked questions",
+            "Takes down orders",
+            "Hands the chat to you when a customer needs a personal reply",
+          ],
+          note: "You pay Meta's WhatsApp message fees directly to Meta.",
+          cta: "Start with a Blueprint Session",
+          ctaMessage: "Hello Nanashi Software, I am interested in a WhatsApp Assistant. Can we start with a Blueprint Session?",
+        },
       ],
-      cta: "Tell us what you need",
-      ctaMessage: "Hello Nanashi Software, I am interested in the Custom design package. Can I tell you about my business and what I have in mind?",
     },
   ],
+  offer: {
+    label: "Launch offer",
+    line: offerLineEn,
+    link: "See the terms",
+    faqQ: "Is there an offer?",
+    faqA: `Yes. Our first ${LAUNCH_OFFER.places} clients get a Ready-made Website for ${rupiah(LAUNCH_OFFER.price)}, if we may show their website on our Work page. The offer ends after ${LAUNCH_OFFER.places} clients.`,
+  },
+  blueprint: {
+    label: "Blueprint Session",
+    titleA: `${rupiah(P.blueprint)},`,
+    titleB: "a written plan before we start.",
+    points: ["What gets built", "The exact price", "The schedule"],
+    body: `Deducted from the project price if you go ahead within ${TERMS.blueprintCreditDays} days. Every custom job starts here, so we agree first before anything is built.`,
+    cta: "Book a Blueprint Session",
+    ctaMessage: "Hello Nanashi Software, I would like to book a Blueprint Session for my business.",
+  },
   alwaysLabel: "Always included",
   alwaysTitle: "Whichever package you pick, you always get:",
   always: [
@@ -252,46 +456,55 @@ const en: PricingCopy = {
     "A site that is easy to use on a phone",
     "The basics for being found on Google",
     "We handle everything technical",
+    "Price and schedule in writing before we start",
+    "The code is yours once paid in full",
   ],
-  extrasLabel: "Other costs",
+  extrasLabel: "Ongoing costs",
   extrasTitleA: "Ongoing costs",
   extrasTitleB: "you should know about.",
-  extrasIntro: "So there are no surprises, these are the costs that continue after your website goes live.",
+  extrasIntro: "So there are no surprises, these are the costs that continue after your website or system goes live.",
   extrasCols: { item: "What you pay for", price: "Cost" },
   extras: [
     {
-      name: "Domain",
-      explain: "Your website's address, for example yourbusiness.com.",
-      price: "Rp [ISI] per year", // TODO(founder): domain cost, and whether the first year is included
+      name: "Ready-made Website renewal",
+      explain: "Domain, hosting, SSL (the security padlock) and 1 small content change a month via WhatsApp.",
+      price: `${rupiah(P.siapPakaiRenewalYear)} per year, from the second year`,
     },
     {
-      name: "Hosting",
-      explain: "Where your website is kept so it can be opened any time.",
-      price: "Rp [ISI] per [ISI: month/year]", // TODO(founder): hosting cost and billing period
+      name: "Care for custom work",
+      explain: "Fixes if something breaks, security updates and small changes.",
+      price: `${TERMS.careRate * 100}% of the build price per year`,
     },
     {
-      name: "Content updates",
-      explain: "Changing your menu, prices, photos or opening hours after the site is live.",
-      price: "[ISI]", // TODO(founder): free up to N times? per change? monthly plan? (BP-05)
+      name: "WhatsApp Assistant",
+      explain: "Server, monitoring and tuning the answers.",
+      price: `${rupiah(P.asistenWaMonth)} per month`,
     },
   ],
+  extrasNote:
+    "Third-party fees, such as Meta's WhatsApp message fees or Google Play and App Store developer accounts, you pay directly to the provider.",
   faqLabel: "Questions",
   faqTitleA: "About payment",
   faqTitleB: "and revisions.",
   faq: [
     {
       q: "How do I pay?",
-      a: "[ISI] For example: a deposit up front and the rest once the site is live. Bank transfer or QRIS.", // TODO(founder): payment terms
+      a: `50% up front, 50% before your website or system goes live. For projects of Rp${TERMS.milestoneFrom / 1_000_000} million and up: 40%, 30% and 30% at agreed milestones. Bank transfer or QRIS.`,
     },
     {
-      q: "How many revisions can I ask for?",
-      a: "[ISI] For example: two free revisions before the site goes live.", // TODO(founder): revisions included
+      q: "How many rounds of changes can I ask for?",
+      a: `A Custom Website includes ${TERMS.customRevisions} rounds of changes before launch. After that, we quote the price before doing the work.`,
     },
     {
-      q: "What if I am not happy with it?",
-      a: "[ISI] Explain what happens if the result is not what the client hoped for.", // TODO(founder): what if the client is not happy
+      q: "Who owns the code?",
+      a: "You do, once the payment is complete.",
     },
   ],
 };
 
 export const PRICING: Record<Locale, PricingCopy> = { id, en };
+
+// Cheap insurance: a published page must never show a placeholder. Fails the build, not the visitor.
+if (PRICING_PAGE.ready && JSON.stringify(PRICING).includes("[ISI")) {
+  throw new Error("content/site/pricing.ts: PRICING_PAGE.ready is true but an [ISI] placeholder is left.");
+}

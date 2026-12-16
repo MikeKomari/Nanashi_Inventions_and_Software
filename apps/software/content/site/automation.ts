@@ -1,6 +1,7 @@
 // Copy for the automation (otomasi) service page: scripts and small tools that take over repetitive
 // computer work for small businesses and professionals. Same voice as id.ts: "kamu", warm, no jargon.
 import type { Locale } from "@/lib/i18n";
+import { PRICES, rupiah } from "./prices";
 
 export type AutomationIcon = "orders" | "chat" | "report" | "stock" | "files" | "connect" | "script";
 
@@ -24,7 +25,13 @@ type AutomationCopy = {
     items: { icon: AutomationIcon; title: string; before: string; after: string }[];
   };
   steps: { label: string; titleA: string; titleB: string; items: { title: string; body: string }[] };
-  notes: { label: string; titleA: string; titleB: string; items: { title: string; body: string }[] };
+  notes: {
+    label: string;
+    titleA: string;
+    titleB: string;
+    /** `priced` replaces `body` once prices are public (PRICES_VISIBLE in content/site/pricing.ts). */
+    items: { title: string; body: string; priced?: string }[];
+  };
   cta: { label: string; titleA: string; titleB: string; body: string; button: string; message: string };
 };
 
@@ -128,6 +135,7 @@ const id: AutomationCopy = {
       {
         title: "Soal harga",
         body: "Harga per proyek, tergantung kebutuhan. Tanya lewat WhatsApp.",
+        priced: `Otomasi Satu Alur mulai ${rupiah(PRICES.otomasi)}. Asisten WhatsApp mulai ${rupiah(PRICES.asistenWa)} + ${rupiah(PRICES.asistenWaMonth)}/bulan. Biaya pesan WhatsApp dari Meta kamu bayar langsung ke Meta.`,
       },
     ],
   },
@@ -241,6 +249,7 @@ const en: AutomationCopy = {
       {
         title: "About price",
         body: "Priced per project, depending on what you need. Ask us on WhatsApp.",
+        priced: `One-Workflow Automation from ${rupiah(PRICES.otomasi)}. WhatsApp Assistant from ${rupiah(PRICES.asistenWa)} + ${rupiah(PRICES.asistenWaMonth)}/month. You pay Meta's WhatsApp message fees directly to Meta.`,
       },
     ],
   },
