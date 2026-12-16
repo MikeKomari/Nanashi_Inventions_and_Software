@@ -2,6 +2,7 @@
 // Voice: "you" and "we", warm and plain, no jargon. Template demos stay Indonesian (they are Indonesian businesses).
 import type { FaqItem, ServiceLink, SiteCopy } from "./id";
 import { TEMPLATES, templateCountWord, templateKinds } from "@/templates/registry";
+import { PRICES, TERMS, rupiah } from "./prices";
 
 export const en: SiteCopy = {
   locale: "en",
@@ -174,11 +175,13 @@ export const en: SiteCopy = {
         q: "How much does it cost?",
         a: "We're preparing a price list. For now, ask us on WhatsApp and we'll explain the cost for your business.",
         todo: "Pricing is parked (BP-04). Founder to confirm the answer.",
+        priced: `A Ready-made Website is ${rupiah(PRICES.siapPakai)}, including a .com domain (your website's address) and hosting (where the website is stored) for the first year. Custom websites start at ${rupiah(PRICES.custom)}, web systems at ${rupiah(PRICES.sistemWeb)} and automation at ${rupiah(PRICES.otomasi)}. Custom work always starts with a ${rupiah(PRICES.blueprint)} Blueprint Session. Every price is on the Pricing page.`,
       },
       {
         q: "How long until my website is ready?",
         a: "It depends on the template and how complete your business details are. Ask on WhatsApp and we'll give an estimate once we see what you need.",
         todo: "No turnaround time decided. Founder to confirm.",
+        priced: `A Ready-made Website goes live within ${TERMS.siapPakaiDays} working days once we have all your business details. For custom work, the exact schedule is written in the Blueprint Session.`,
       },
       {
         q: "What do I need to prepare?",
@@ -192,6 +195,7 @@ export const en: SiteCopy = {
         q: "Are the domain and hosting included?",
         a: "The domain (your website's address) and hosting (where the website is stored) are being finalised together with the price list. Ask on WhatsApp for the current terms.",
         todo: "Hosting and domain terms are parked (BP-04). Founder to confirm.",
+        priced: `Yes, for a Ready-made Website. The first year includes a .com domain and hosting. From the second year it is ${rupiah(PRICES.siapPakaiRenewalYear)} a year, covering the domain, hosting, SSL (the security padlock) and 1 small content change a month.`,
       },
       {
         q: "Can I change the menu or prices later?",

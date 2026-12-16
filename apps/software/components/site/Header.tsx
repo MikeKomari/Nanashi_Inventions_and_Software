@@ -3,15 +3,15 @@ import Image from "next/image";
 import { asset } from "@/lib/site";
 import type { SiteCopy } from "@/content/site/id";
 import { href } from "@/lib/i18n";
-import { PRICING, PRICING_PAGE } from "@/content/site/pricing";
+import { PRICES_VISIBLE, PRICING } from "@/content/site/pricing";
 import { LangSwitch } from "./LangSwitch";
 
 /** Logo, page links and the language switch. Fits a 375px phone without a menu button.
- *  The pricing link appears only once the pricing page is ready (PRICING_PAGE.ready). */
+ *  The pricing link appears only where prices are visible (PRICES_VISIBLE: public once PRICING_PAGE.ready). */
 export function Header({ t }: { t: SiteCopy }) {
   const link = "inline-flex min-h-11 items-center px-1 text-[14px] sm:text-[15px] font-medium text-text-muted hover:text-text";
   // A fourth link (pricing) only fits a 375px phone with tighter gaps and a slightly smaller logo.
-  const four = PRICING_PAGE.ready;
+  const four = PRICES_VISIBLE;
   return (
     <header className="border-b border-border">
       <div className={`mx-auto flex max-w-[1200px] items-center justify-between ${four ? "gap-2" : "gap-3"} px-4 py-2 sm:px-8`}>

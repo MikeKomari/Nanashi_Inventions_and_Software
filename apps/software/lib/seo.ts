@@ -1,6 +1,7 @@
 // Structured data (JSON-LD) for search engines. Only facts that are visible on the page.
 import type { SiteCopy } from "@/content/site/id";
 import { abs, CONTACT, FOUNDER, SITE_ORIGIN } from "./site";
+import { faqAnswer } from "@/content/site/pricing";
 
 export const ORG_ID = `${abs("/")}#organization`;
 
@@ -43,7 +44,7 @@ export function faqPage(t: SiteCopy) {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     inLanguage: t.locale,
-    mainEntity: t.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+    mainEntity: t.faq.items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: faqAnswer(i) } })),
   };
 }
 

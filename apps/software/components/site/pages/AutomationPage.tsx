@@ -9,6 +9,7 @@ import { Corners, SectionLabel, TwoTone } from "../SectionLabel";
 import { Band } from "../home/Sections";
 import { WhatsAppButton } from "../WhatsAppButton";
 import { PageIntro } from "./PageIntro";
+import { PRICES_VISIBLE } from "@/content/site/pricing";
 
 const wrap = "mx-auto max-w-[1200px] px-4 sm:px-8";
 const h2 = "text-[28px] leading-[1.15] sm:text-[40px]";
@@ -99,7 +100,7 @@ export function AutomationPage({ t }: { t: SiteCopy }) {
                   <Icon size={22} strokeWidth={1.75} aria-hidden="true" className="mt-0.5 text-text-muted" />
                   <div>
                     <h3 className="text-lg">{n.title}</h3>
-                    <p className="mt-1 text-text-muted">{n.body}</p>
+                    <p className="mt-1 text-text-muted">{(PRICES_VISIBLE && n.priced) || n.body}</p>
                   </div>
                 </li>
               );
