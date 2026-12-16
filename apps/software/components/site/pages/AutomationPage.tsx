@@ -1,7 +1,7 @@
-import { Bell, ChartColumn, ClipboardList, FileStack, MessagesSquare, Scale, ShieldCheck, SquareTerminal, Tag, Workflow, type LucideIcon } from "lucide-react";
+import { ArrowRight, Bell, ChartColumn, ClipboardList, FileStack, MessagesSquare, Scale, ShieldCheck, SquareTerminal, Tag, Workflow, type LucideIcon } from "lucide-react";
 import type { SiteCopy } from "@/content/site/id";
 import { AUTOMATION, type AutomationIcon } from "@/content/site/automation";
-import { abs } from "@/lib/site";
+import { abs, asset } from "@/lib/site";
 import { href } from "@/lib/i18n";
 import { breadcrumbs, ORG_ID } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -10,6 +10,7 @@ import { Band } from "../home/Sections";
 import { WhatsAppButton } from "../WhatsAppButton";
 import { PageIntro } from "./PageIntro";
 import { PRICES_VISIBLE } from "@/content/site/pricing";
+import { TryIt } from "../automation/TryIt";
 
 const wrap = "mx-auto max-w-[1200px] px-4 sm:px-8";
 const h2 = "text-[28px] leading-[1.15] sm:text-[40px]";
@@ -62,6 +63,16 @@ export function AutomationPage({ t }: { t: SiteCopy }) {
                         <dd className="text-text">{ex.after}</dd>
                       </div>
                     </dl>
+                    {ex.demo && (
+                      // Plain <a>: "#coba-…" opens that card in "Coba sendiri"; the dashboard demo is its own root layout.
+                      <a
+                        href={ex.demo.startsWith("#") ? ex.demo : asset(ex.demo)}
+                        className="nudge mt-3 inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:text-primary-hover"
+                      >
+                        {c.examples.tryLabel}
+                        <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </li>
               );
@@ -69,6 +80,8 @@ export function AutomationPage({ t }: { t: SiteCopy }) {
           </ol>
         </div>
       </section>
+
+      <TryIt c={c.tryIt} locale={t.locale} />
 
       {/* How it works: same three-column layout as the home page steps. */}
       <section className="relative border-t border-border py-16 sm:py-24" aria-labelledby="auto-steps-title">

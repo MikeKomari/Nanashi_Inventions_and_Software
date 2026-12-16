@@ -1,6 +1,6 @@
 // English copy for the Nanashi Software site. Mirrors id.ts exactly (same shape, checked by SiteCopy).
 // Voice: "you" and "we", warm and plain, no jargon. Template demos stay Indonesian (they are Indonesian businesses).
-import type { FaqItem, ServiceLink, SiteCopy } from "./id";
+import type { FaqItem, ServiceDemo, ServiceLink, SiteCopy } from "./id";
 import { TEMPLATES, templateCountWord, templateKinds } from "@/templates/registry";
 import { PRICES, TERMS, rupiah } from "./prices";
 
@@ -38,6 +38,7 @@ export const en: SiteCopy = {
     illustration: "Line drawing of a street with five shops: a café, a warung, a bakery, a small shop and a barbershop.",
   },
   services: {
+    tryDemo: "Try the demo",
     label: "Services",
     titleA: "Choose by the result you want,",
     titleB: "not by the technical terms.",
@@ -53,14 +54,16 @@ export const en: SiteCopy = {
         body: "Ordering, booking, stock or a dashboard (a summary of your business) that is comfortable on a phone, plus an app if you really need one.",
         link: "See how it starts",
         to: "plan",
+        demo: "system",
       },
       {
         title: "Work that runs itself",
         body: "Automation and a WhatsApp assistant that take over repetitive tasks, like recording orders and answering the same questions.",
         link: "See automation",
         to: "automation",
+        demo: "automation",
       },
-    ] satisfies { title: string; body: string; link: string; to: ServiceLink }[] as { title: string; body: string; link: string; to: ServiceLink }[],
+    ] satisfies { title: string; body: string; link: string; to: ServiceLink; demo?: ServiceDemo }[] as { title: string; body: string; link: string; to: ServiceLink; demo?: ServiceDemo }[],
   },
   why: {
     label: "Why a website",

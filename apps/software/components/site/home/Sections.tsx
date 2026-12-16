@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Plus, Tag } from "lucide-react";
-import { CONTACT } from "@/lib/site";
+import { asset, CONTACT } from "@/lib/site";
 import { BRIEF } from "@/content/site/brief";
 import type { ServiceLink, SiteCopy } from "@/content/site/id";
 import { faqAnswer, OFFER_VISIBLE, PRICES_VISIBLE, PRICING } from "@/content/site/pricing";
@@ -62,13 +62,26 @@ export function Services({ t }: { t: SiteCopy }) {
               <span className="font-display text-[40px] leading-none text-border-strong tabular-nums">0{i + 1}</span>
               <h3 className="mt-4 text-xl">{s.title}</h3>
               <p className="mt-2 text-text-muted">{s.body}</p>
-              <Link
-                href={serviceHref(s.to, t)}
-                className="nudge mt-auto inline-flex min-h-11 items-center gap-1 pt-3 font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:text-primary-hover"
-              >
-                {s.link}
-                <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
-              </Link>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-3">
+                <Link
+                  href={serviceHref(s.to, t)}
+                  className="nudge inline-flex min-h-11 items-center gap-1 font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:text-primary-hover"
+                >
+                  {s.link}
+                  <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+                </Link>
+                {s.demo === "system" && (
+                  // Plain <a>: the dashboard demo has its own root layout, so this is a full page load anyway.
+                  <a href={asset("/demo/sistem-pesanan")} className="inline-flex min-h-11 items-center text-sm font-semibold text-text-muted underline underline-offset-4 hover:text-text">
+                    {t.services.tryDemo}
+                  </a>
+                )}
+                {s.demo === "automation" && (
+                  <Link href={`${href("automation", t.locale)}#coba`} className="inline-flex min-h-11 items-center text-sm font-semibold text-text-muted underline underline-offset-4 hover:text-text">
+                    {t.services.tryDemo}
+                  </Link>
+                )}
+              </div>
             </li>
           ))}
         </ol>

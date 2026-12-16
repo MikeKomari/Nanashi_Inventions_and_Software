@@ -79,6 +79,8 @@ export const kafeContentSchema = z
       whatsapp: z.strictObject({ number: whatsappNumber, message: text }),
       address: z.strictObject({ lines: z.array(text).min(1), mapUrl: httpsUrl }),
       hours: z.array(opening).min(1),
+      /** A current offer. Not shown by the template; the Otomasi WhatsApp assistant demo answers with it. */
+      promo: text.optional(),
     }),
     colors,
     seo: z.strictObject({ title: text, description: text.max(170, "keep under 170 characters for search results") }),

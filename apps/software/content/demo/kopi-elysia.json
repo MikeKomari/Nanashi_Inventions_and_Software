@@ -16,7 +16,8 @@
     "hours": [
       { "days": "Senin – Jumat", "opens": "07:00", "closes": "22:00" },
       { "days": "Sabtu – Minggu", "opens": "08:00", "closes": "23:00" }
-    ]
+    ],
+    "promo": "Senin sampai Kamis pukul 14.00–17.00: beli 2 Es Kopi Susu Aren cukup bayar Rp50.000."
   },
   "colors": {
     "background": "#F7F0E6",

@@ -83,6 +83,11 @@ Calmer than Nanashi Inventions. Motion library only (no Lenis).
 - Respect `prefers-reduced-motion` (no animation at all).
 - Animate only `transform` and `opacity`.
 
+### Otomasi demos (Dec 2026)
+The Otomasi page has a "Coba sendiri" section after the examples: three cards (orders into a spreadsheet for Kriuk Kiana, the Kopi Elysia WhatsApp assistant, a weekly sales report from a CSV). Each card opens its demo in place, and only then downloads its code. Each starts with a "Sebelum" line and ends with the WhatsApp ask, plus the price when prices are visible. The examples and the home outcome cards link to the demos with "Coba demonya"; a link to `#coba-<demo>` opens that card.
+- Everything runs in the browser with sample data and resets on reload. No backend, no keys, no AI: the assistant matches keywords against answers built from `kopi-elysia.json` at build time, and the report reads a visitor's CSV on their device only.
+- `/demo/sistem-pesanan` is a kitchen order board in Kopi Elysia's colours and fonts, with the slim demo bar, noindex and out of the sitemap. Phones get status tabs, tablets and up four columns. Stock and recipes come from `content/demo/kopi-elysia-dapur.json`, checked against the menu when the site is built.
+
 ### Performance budget (same as Inventions)
 On a mid-range phone: Largest Contentful Paint ≤ 2.5s, layout shift ≤ 0.1, ≤ 150 KB compressed JavaScript per page. Every page is generated at build time.
 

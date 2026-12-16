@@ -14,6 +14,8 @@ export type FaqItem = {
 
 /** Where a service card links to: a page, or the planning section further down the home page. */
 export type ServiceLink = "templates" | "automation" | "plan";
+/** A second, small link on a service card: the order dashboard demo or the Otomasi "Coba sendiri" demos. */
+export type ServiceDemo = "system" | "automation";
 
 export const id = {
   locale: "id" as "id" | "en",
@@ -50,6 +52,7 @@ export const id = {
     illustration: "Ilustrasi garis sebuah jalan dengan lima toko: kafe, warung, toko roti, toko kecil, dan barbershop.",
   },
   services: {
+    tryDemo: "Coba demonya",
     label: "Layanan",
     titleA: "Pilih dari hasil yang kamu mau,",
     titleB: "bukan dari istilah teknisnya.",
@@ -65,14 +68,16 @@ export const id = {
         body: "Sistem pesanan, booking, stok, atau dashboard (ringkasan usahamu) yang nyaman dipakai di HP, plus aplikasi kalau memang perlu.",
         link: "Lihat caranya",
         to: "plan",
+        demo: "system",
       },
       {
         title: "Kerja jalan sendiri",
         body: "Otomasi dan asisten WhatsApp yang mengerjakan tugas berulang, seperti mencatat pesanan dan menjawab pertanyaan yang sama.",
         link: "Lihat otomasi",
         to: "automation",
+        demo: "automation",
       },
-    ] satisfies { title: string; body: string; link: string; to: ServiceLink }[] as { title: string; body: string; link: string; to: ServiceLink }[],
+    ] satisfies { title: string; body: string; link: string; to: ServiceLink; demo?: ServiceDemo }[] as { title: string; body: string; link: string; to: ServiceLink; demo?: ServiceDemo }[],
   },
   why: {
     label: "Kenapa website",
