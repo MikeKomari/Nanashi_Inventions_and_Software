@@ -1,11 +1,12 @@
 // English is the default at "/", Indonesian lives under "/id" (B-09, W-10). Home, Inventions, each
-// invention, About, Privacy, Engineering (each article) and the press kit exist in both languages.
+// invention, About, Privacy, Engineering (each article), the press kit, Join us and the problem board exist in both
+// languages. Blueprints are English first (founder, 5 Dec 2026).
 import { abs } from "@/lib/site";
 
 export type Locale = "en" | "id";
 
 /** Paths that have an Indonesian version. */
-const LOCALIZED = /^\/(?:inventions(?:\/[^/]+)?|engineering(?:\/[^/]+)?|about|privacy|press)?$/;
+const LOCALIZED = /^\/(?:inventions(?:\/[^/]+)?|engineering(?:\/[^/]+)?|about|privacy|press|join(?:\/problems)?)?$/;
 
 export const isLocalized = (path: string) => LOCALIZED.test(path);
 

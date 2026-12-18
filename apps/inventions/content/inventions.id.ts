@@ -61,10 +61,10 @@ export const INVENTIONS_ID: Record<string, InventionText> = {
       },
     ],
     shows: [
-      "Dirilis dalam rilis-rilis kecil, masing-masing ditulis di changelog publiknya.",
+      "Berawal dari masalah pendirinya sendiri: tidak ada cara cepat untuk mencoba tampilan baru di situs sungguhan lebih dulu.",
+      "Blueprint-nya terbuka, dan setiap keputusan besar (sejauh ini 21) dicatat beserta alasannya.",
+      "Mengatakan di layar saat situs yang dibuat sepenuhnya dengan JavaScript tampil setengah kosong, bukan berpura-pura.",
       "Proyek tersimpan di browser kamu; akun bersifat opsional dan hanya menambah sinkronisasi.",
-      "Menilai setiap pasangan warna terhadap WCAG dan punya mode baca kontras tinggi.",
-      "Menyimpan catatan keputusan arsitektur, runbook, panduan mode kegagalan, dan postmortem.",
     ],
     changelog: [
       {
@@ -135,8 +135,6 @@ export const INVENTIONS_ID: Record<string, InventionText> = {
     shows: [
       "README-nya menandai dengan jelas layar mana yang sudah nyata dan mana yang masih memakai angka contoh.",
       "Kata tersimpan di IndexedDB di perangkatmu; tidak ada yang keluar sampai kamu memilih untuk masuk.",
-      "Tanpa API model: satu langkah salin dan tempel mengerjakan hal yang sama, tanpa ada yang terkirim diam-diam.",
-      "Domain, penyimpanan, dan layarnya diuji dengan unit test, dan keputusannya dicatat di spesifikasinya.",
     ],
     changelog: [
       {

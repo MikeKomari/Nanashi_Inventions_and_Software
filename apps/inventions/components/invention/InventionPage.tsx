@@ -7,6 +7,7 @@ import { inventionNumber, liveInventions, type LiveInvention } from "@/content/i
 import type { Copy } from "@/content/i18n/en";
 import { lp, type Locale } from "@/lib/i18n";
 import { getArticle, localArticle } from "@/content/engineering";
+import { getBlueprint } from "@/content/blueprints";
 import { Points } from "./Points";
 import { InspectorDemo } from "./InspectorDemo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -248,6 +249,22 @@ export function InventionPage({ t, inv }: { t: Copy; inv: LiveInvention }) {
             <Link href={lp(t.locale, `/engineering/${inv.engineering.slug}`)} className="iend-link">
               {engineeringTitle(inv.engineering, t.locale)}
             </Link>
+          </Reveal>
+        )}
+        {/* Blueprint (W-19): a link when it exists, a plain "coming" label otherwise, never a placeholder page.
+            Blueprints are English first, so both languages link to the same page. */}
+        {getBlueprint(inv.slug) ? (
+          <Reveal className="iend-card lift">
+            <p className="eyebrow">{c.blueprintLabel}</p>
+            <Link href={`/blueprints/${inv.slug}`} className="iend-link iend-next">
+              {t.blueprints.read}
+              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+            </Link>
+          </Reveal>
+        ) : (
+          <Reveal className="iend-card">
+            <p className="eyebrow">{c.blueprintLabel}</p>
+            <p className="iend-text">{t.blueprints.coming}</p>
           </Reveal>
         )}
         {next.slug !== inv.slug && (

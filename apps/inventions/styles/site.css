@@ -105,9 +105,19 @@ html[data-scrolled] .header-bar::before {
   opacity: 1;
   transform: none;
 }
-@media (max-width: 639px) {
+@media (max-width: 1023px) {
   .header-bar::before {
     border-radius: 18px;
+  }
+  /* Five page links (D-17) don't fit one row on small phones: the row scrolls sideways instead of
+     wrapping. The padding keeps focus rings from being clipped by the scroll box. */
+  .header-links {
+    scrollbar-width: none;
+    padding: 4px;
+    margin-inline: -4px;
+  }
+  .header-links::-webkit-scrollbar {
+    display: none;
   }
   /* Slim on phones once scrolled: logo and the gold button only. */
   html[data-scrolled] .header-links {
