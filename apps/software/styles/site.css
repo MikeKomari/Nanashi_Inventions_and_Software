@@ -267,3 +267,37 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+/* ── Otomasi "Coba sendiri" demos. transform and opacity only. ── */
+@media (prefers-reduced-motion: no-preference) {
+  .demo-row-in {
+    animation: demo-row-in 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .demo-toast-in {
+    animation: demo-toast-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes demo-row-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes demo-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-bar-in {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: demo-bar-in 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes demo-bar-in {
+    from {
+      transform: scaleY(0);
+    }
+  }
+}

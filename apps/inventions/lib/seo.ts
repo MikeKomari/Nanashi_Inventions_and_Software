@@ -12,7 +12,7 @@ export function organization() {
     alternateName: ["Nanashi", "Nanashi Lab"],
     url: abs("/"),
     logo: abs("/icon-512.png"), // raster: Google rich results want PNG/JPG, at least 112px
-    description: "An independent product lab. Its name comes from the Japanese nana hoshi, seven stars.",
+    description: "A product lab where real problems become real products. Its name comes from the Japanese nana hoshi, seven stars.",
     email: CONTACT.email,
     founder: { "@type": "Person", name: FOUNDER.name, url: FOUNDER.url },
     sameAs: [SOCIAL.github, SOCIAL.linkedin],
@@ -70,6 +70,24 @@ export function blogPosting(a: { title: string; description: string; date: strin
     url: abs(a.path),
     image: abs(`${a.path}/opengraph-image`),
     author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/** A blueprint page (B-12): an Article written by the founder, published by Nanashi Inventions. */
+export function article(a: { title: string; description: string; date: string; path: string; author: { name: string; url: string } }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    datePublished: a.date,
+    dateModified: a.date,
+    inLanguage: "en",
+    mainEntityOfPage: abs(a.path),
+    url: abs(a.path),
+    image: abs(`${a.path}/opengraph-image`),
+    author: { "@type": "Person", name: a.author.name, url: a.author.url },
     publisher: { "@id": ORG_ID },
   };
 }

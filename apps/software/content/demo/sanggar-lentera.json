@@ -1,0 +1,386 @@
+{
+  "template": "kelas",
+  "lang": "id",
+  "business": {
+    "name": "Sanggar Lentera",
+    "kind": "Kelas gambar & lukis",
+    "tagline": "Kelas menggambar dan melukis untuk anak dan dewasa di Bandung. Kelas kecil, bahan disediakan.",
+    "whatsapp": {
+      "number": "6282283058878",
+      "message": "Halo, saya coba tombol WhatsApp di demo Sanggar Lentera."
+    },
+    "address": {
+      "lines": [
+        "Jl. Kuas Tinta No. 12",
+        "Coblong, Bandung"
+      ],
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Coblong+Bandung"
+    },
+    "hours": [
+      {
+        "days": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "label": "Selasa – Jumat",
+        "opens": "15:00",
+        "closes": "21:00"
+      },
+      {
+        "days": [
+          6,
+          7
+        ],
+        "label": "Sabtu – Minggu",
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ]
+  },
+  "colors": {
+    "background": "#F6F1E6",
+    "text": "#1E2230",
+    "textMuted": "#565B6B",
+    "panel": "#FFFDF8",
+    "accent": "#1E2230",
+    "onAccent": "#F6F1E6",
+    "tomato": "#E86A4E",
+    "onTomato": "#1E2230",
+    "cobalt": "#2D4FB5",
+    "onCobalt": "#FFFFFF",
+    "sunflower": "#F4C430",
+    "onSunflower": "#1E2230"
+  },
+  "seo": {
+    "title": "Sanggar Lentera, kelas gambar dan lukis di Bandung",
+    "description": "Kelas menggambar dan melukis untuk anak dan dewasa di Bandung. Lihat jadwal mingguan, pilih paket, lalu daftar lewat WhatsApp."
+  },
+  "labels": {
+    "skipLink": "Langsung ke isi",
+    "nav": {
+      "schedule": "Jadwal",
+      "classes": "Kelas",
+      "packages": "Paket",
+      "signup": "Daftar"
+    },
+    "seeSchedule": "Lihat jadwal",
+    "signUp": "Daftar kelas",
+    "days": [
+      "Senin",
+      "Selasa",
+      "Rabu",
+      "Kamis",
+      "Jumat",
+      "Sabtu",
+      "Minggu"
+    ],
+    "daysShort": [
+      "Sen",
+      "Sel",
+      "Rab",
+      "Kam",
+      "Jum",
+      "Sab",
+      "Min"
+    ],
+    "pickSlot": "Pilih jadwal ini",
+    "noSlots": "Belum ada kelas hari ini.",
+    "minutes": "menit",
+    "teacher": "Pengajar",
+    "lesson": "Kelas",
+    "slot": "Jadwal",
+    "pickLessonFirst": "Pilih kelasnya dulu, jadwalnya muncul di sini.",
+    "package": "Paket",
+    "childAge": "Umur anak",
+    "childAgePlaceholder": "Contoh: 8 tahun",
+    "optional": "boleh kosong",
+    "send": "Daftar lewat WhatsApp",
+    "missing": "Lengkapi dulu kelas, jadwal, paket, dan nama.",
+    "confirmNote": "Tempat dikonfirmasi lewat WhatsApp. Belum perlu bayar sekarang.",
+    "hours": "Jam buka",
+    "openMap": "Buka di peta",
+    "whatsapp": "Tanya lewat WhatsApp"
+  },
+  "message": {
+    "intro": "Halo Sanggar Lentera, saya mau daftar kelas.",
+    "lesson": "Kelas",
+    "slot": "Jadwal",
+    "teacher": "Pengajar",
+    "package": "Paket",
+    "childAge": "Umur anak",
+    "outro": "Apakah masih ada tempat? Terima kasih."
+  },
+  "hero": {
+    "tag": "Kelas gambar & lukis · Bandung",
+    "title": "Belajar menggambar, satu halaman setiap minggu.",
+    "lead": "Kelas kecil untuk anak dan dewasa. Bahan disediakan, kamu cukup datang. Lihat jadwalnya, lalu pilih yang pas.",
+    "note": "belum pernah menggambar? justru pas.",
+    "photo": {
+      "src": "/demo/sanggar-lentera/palet-kuas.webp",
+      "alt": "Palet cat air dan banyak kuas di atas kertas bernoda cat"
+    }
+  },
+  "schedule": {
+    "tag": "Jadwal",
+    "title": "Jadwal minggu ini",
+    "intro": "Ketuk satu kelas untuk langsung mengisi formulir daftar.",
+    "slots": [
+      {
+        "id": "sel-1600",
+        "lesson": "gambar-anak",
+        "day": 2,
+        "start": "16:00",
+        "teacher": "sekar"
+      },
+      {
+        "id": "rab-1600",
+        "lesson": "lukis-anak",
+        "day": 3,
+        "start": "16:00",
+        "teacher": "laras"
+      },
+      {
+        "id": "kam-1900",
+        "lesson": "sketsa",
+        "day": 4,
+        "start": "19:00",
+        "teacher": "bayu"
+      },
+      {
+        "id": "jum-1600",
+        "lesson": "gambar-anak",
+        "day": 5,
+        "start": "16:00",
+        "teacher": "sekar"
+      },
+      {
+        "id": "sab-0900",
+        "lesson": "gambar-anak",
+        "day": 6,
+        "start": "09:00",
+        "teacher": "sekar"
+      },
+      {
+        "id": "sab-1030",
+        "lesson": "lukis-anak",
+        "day": 6,
+        "start": "10:30",
+        "teacher": "laras"
+      },
+      {
+        "id": "sab-1300",
+        "lesson": "akrilik",
+        "day": 6,
+        "start": "13:00",
+        "teacher": "bayu"
+      },
+      {
+        "id": "min-0900",
+        "lesson": "sketsa",
+        "day": 7,
+        "start": "09:00",
+        "teacher": "bayu"
+      },
+      {
+        "id": "min-1300",
+        "lesson": "akrilik",
+        "day": 7,
+        "start": "13:00",
+        "teacher": "laras"
+      }
+    ]
+  },
+  "lessons": {
+    "tag": "Kelas",
+    "title": "Empat kelas, dari krayon sampai kanvas",
+    "items": [
+      {
+        "id": "gambar-anak",
+        "name": "Menggambar ceria",
+        "audience": "Anak 6–9 tahun",
+        "forKids": true,
+        "level": "Pemula",
+        "description": "Bentuk, warna, dan cerita lewat krayon dan pensil warna.",
+        "minutes": 75,
+        "swatch": "tomato",
+        "photo": {
+          "src": "/demo/sanggar-lentera/gambar-krayon.webp",
+          "alt": "Gambar anak dengan krayon di atas kertas"
+        },
+        "note": "boleh berantakan!"
+      },
+      {
+        "id": "lukis-anak",
+        "name": "Cat air untuk anak",
+        "audience": "Anak 10–14 tahun",
+        "forKids": true,
+        "level": "Pemula–menengah",
+        "description": "Mencampur warna, gradasi, dan melukis pemandangan.",
+        "minutes": 90,
+        "swatch": "sunflower",
+        "photo": {
+          "src": "/demo/sanggar-lentera/cat-air.webp",
+          "alt": "Palet cat air dengan kuas"
+        }
+      },
+      {
+        "id": "sketsa",
+        "name": "Sketsa dasar",
+        "audience": "Remaja dan dewasa",
+        "level": "Pemula",
+        "description": "Garis, bayangan, dan perspektif dengan pensil dan tinta.",
+        "minutes": 120,
+        "swatch": "cobalt",
+        "photo": {
+          "src": "/demo/sanggar-lentera/alat-sketsa.webp",
+          "alt": "Pensil gambar, buku sketsa, dan tinta di meja"
+        }
+      },
+      {
+        "id": "akrilik",
+        "name": "Akrilik di kanvas",
+        "audience": "Dewasa",
+        "level": "Menengah",
+        "description": "Satu lukisan selesai dalam empat pertemuan.",
+        "minutes": 150,
+        "swatch": "tomato",
+        "photo": {
+          "src": "/demo/sanggar-lentera/kanvas-akrilik.webp",
+          "alt": "Kanvas kosong di atas easel dengan kuas dan palet"
+        },
+        "note": "pulang bawa lukisan sendiri"
+      }
+    ]
+  },
+  "packages": {
+    "tag": "Paket",
+    "title": "Pilih cara datangnya",
+    "intro": "Semua paket sudah termasuk bahan dan alat.",
+    "items": [
+      {
+        "id": "coba",
+        "name": "Satu sesi",
+        "price": 120000,
+        "unit": "per sesi",
+        "description": "Untuk mencoba dulu sebelum ikut rutin."
+      },
+      {
+        "id": "bulanan",
+        "name": "Bulanan",
+        "price": 400000,
+        "unit": "per bulan",
+        "description": "Empat pertemuan di jadwal yang sama setiap minggu."
+      },
+      {
+        "id": "empat-sesi",
+        "name": "Kartu 4 sesi",
+        "price": 440000,
+        "unit": "per 4 sesi",
+        "description": "Bebas pilih jadwal, dipakai dalam 6 minggu."
+      }
+    ]
+  },
+  "teachers": {
+    "tag": "Pengajar",
+    "title": "Yang menemani di kelas",
+    "items": [
+      {
+        "id": "laras",
+        "name": "Laras Wening",
+        "role": "Cat air dan akrilik",
+        "bio": "Ilustrator buku anak. Senang mengajar mencampur warna dari nol.",
+        "swatch": "cobalt"
+      },
+      {
+        "id": "bayu",
+        "name": "Bayu Anggara",
+        "role": "Sketsa dan akrilik",
+        "bio": "Arsitek yang tidak pernah berhenti menggambar di buku sketsa.",
+        "swatch": "tomato"
+      },
+      {
+        "id": "sekar",
+        "name": "Sekar Ayu",
+        "role": "Kelas anak",
+        "bio": "Guru seni SD. Sabar dengan krayon yang patah dan cerita panjang.",
+        "swatch": "sunflower"
+      }
+    ]
+  },
+  "bring": {
+    "tag": "Yang perlu dibawa",
+    "title": "Hampir tidak ada",
+    "note": "bahan & alat sudah kami siapkan",
+    "items": [
+      "Baju yang boleh kena cat",
+      "Botol minum",
+      "Buku sketsa sendiri, kalau punya",
+      "Semangat, itu saja"
+    ]
+  },
+  "faq": {
+    "tag": "Tanya jawab",
+    "title": "Yang sering ditanyakan",
+    "items": [
+      {
+        "q": "Kalau berhalangan datang?",
+        "a": "Kabari paling lambat sehari sebelumnya, sesinya bisa dipindah ke jadwal lain di minggu yang sama."
+      },
+      {
+        "q": "Orang tua boleh menunggu?",
+        "a": "Boleh, ada ruang tunggu. Untuk kelas anak 6–9 tahun, kami sarankan ditunggu."
+      },
+      {
+        "q": "Berapa orang dalam satu kelas?",
+        "a": "Paling banyak delapan orang, supaya semua sempat dibantu."
+      }
+    ]
+  },
+  "signup": {
+    "tag": "Daftar",
+    "title": "Daftar kelas",
+    "intro": "Pilih kelas, jadwal, dan paket. Kami konfirmasi tempatnya lewat WhatsApp.",
+    "fields": [
+      {
+        "type": "text",
+        "id": "nama",
+        "label": "Nama kamu",
+        "short": "Nama",
+        "placeholder": "Contoh: Rina"
+      },
+      {
+        "type": "chips",
+        "id": "pengalaman",
+        "label": "Pengalaman menggambar",
+        "short": "Pengalaman",
+        "options": [
+          "Belum pernah",
+          "Sesekali",
+          "Sudah rutin"
+        ]
+      },
+      {
+        "type": "textarea",
+        "id": "catatan",
+        "label": "Catatan",
+        "required": false,
+        "placeholder": "Contoh: anak saya kidal"
+      }
+    ]
+  },
+  "location": {
+    "tag": "Lokasi",
+    "title": "Studio kecil di Coblong",
+    "notes": [
+      "Lima menit jalan kaki dari jalan utama.",
+      "Parkir motor di depan, mobil di pinggir jalan."
+    ],
+    "photo": {
+      "src": "/demo/sanggar-lentera/studio.webp",
+      "alt": "Studio lukis yang terang dengan easel dan kursi"
+    }
+  },
+  "footer": {}
+}

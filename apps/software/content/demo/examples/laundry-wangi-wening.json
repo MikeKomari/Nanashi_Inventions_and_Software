@@ -1,0 +1,186 @@
+{
+  "template": "jasa",
+  "lang": "id",
+  "business": {
+    "name": "Laundry Wangi Wening",
+    "kind": "Laundry kiloan",
+    "tagline": "Cuci, setrika, dan antar-jemput di sekitar Malang.",
+    "whatsapp": {
+      "number": "6282283058878",
+      "message": "Halo, saya coba demo Laundry Wangi Wening."
+    },
+    "address": {
+      "lines": [
+        "Jl. Gunting Perak No. 12",
+        "Yogyakarta"
+      ],
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yogyakarta"
+    },
+    "timeZone": "Asia/Jakarta",
+    "hours": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "label": "Senin – Sabtu",
+        "opens": "07:00",
+        "closes": "20:00"
+      }
+    ]
+  },
+  "colors": {
+    "background": "#F3EEE4",
+    "text": "#14213D",
+    "textMuted": "#4A5468",
+    "panel": "#FCFAF6",
+    "accent": "#B3202A",
+    "onAccent": "#FFFFFF",
+    "band": "#14213D",
+    "onBand": "#F3EEE4"
+  },
+  "seo": {
+    "title": "Laundry Wangi Wening · Contoh isi laundry",
+    "description": "Contoh isi untuk template Jasa: laundry kiloan dengan antar-jemput."
+  },
+  "labels": {
+    "skipLink": "Langsung ke isi",
+    "nav": {
+      "services": "Harga",
+      "booking": "Booking",
+      "location": "Lokasi"
+    },
+    "bookShort": "Booking",
+    "book": "Booking jadwal",
+    "seeServices": "Lihat harga",
+    "openToday": "Buka hari ini",
+    "closedToday": "Tutup hari ini",
+    "opensLater": "Buka nanti",
+    "from": "mulai",
+    "minutes": "menit",
+    "address": "Alamat",
+    "hours": "Jam buka",
+    "openMap": "Buka di Google Maps",
+    "whatsapp": "Chat WhatsApp"
+  },
+  "hero": {
+    "tag": "Laundry · Malang",
+    "title": "Cucian beres, kamu tinggal santai.",
+    "lead": "Pilih layanan dan jamnya dari HP, kirim lewat WhatsApp, lalu datang sesuai jadwal. Kursimu sudah kami siapkan.",
+    "photo": {
+      "src": "/demo/cukur-cakra/kursi-cukur.webp",
+      "alt": "Kursi cukur kosong berlapis kain putih di depan cermin bulat"
+    }
+  },
+  "services": {
+    "tag": "Harga",
+    "title": "Harga per kilo, tanpa biaya tersembunyi.",
+    "categories": [
+      {
+        "id": "kiloan",
+        "name": "Kiloan",
+        "items": [
+          {
+            "id": "cuci-setrika",
+            "name": "Cuci + Setrika",
+            "price": 8000,
+            "unit": "per kg",
+            "description": "Selesai 2 hari."
+          },
+          {
+            "id": "kilat",
+            "name": "Kilat 6 Jam",
+            "price": 15000,
+            "unit": "per kg"
+          }
+        ]
+      },
+      {
+        "id": "satuan",
+        "name": "Satuan",
+        "items": [
+          {
+            "id": "bedcover",
+            "name": "Bed Cover",
+            "price": 35000,
+            "unit": "per lembar"
+          },
+          {
+            "id": "sepatu",
+            "name": "Cuci Sepatu",
+            "price": 40000,
+            "unit": "per pasang"
+          }
+        ]
+      }
+    ]
+  },
+  "booking": {
+    "tag": "Booking",
+    "title": "Kami jemput cucianmu.",
+    "intro": "Empat langkah singkat. Pesannya kami terima di WhatsApp, lalu kami balas untuk memastikan jadwalmu.",
+    "mode": "pickup",
+    "days": 7,
+    "stepMinutes": 30,
+    "steps": {
+      "service": "Pilih layanan",
+      "day": "Hari dijemput",
+      "time": "Jam dijemput",
+      "name": "Nama kamu",
+      "address": "Alamat penjemputan"
+    },
+    "namePlaceholder": "Contoh: Bima",
+    "noTimes": "Jam di hari ini sudah penuh. Coba pilih hari lain, ya.",
+    "submit": "Pesan jemput lewat WhatsApp",
+    "confirmNote": "Jadwal dikonfirmasi lewat WhatsApp.",
+    "missing": "Lengkapi dulu langkah yang bertanda merah, ya.",
+    "message": {
+      "intro": "Halo Laundry Wangi Wening, saya mau pesan jemput cucian.",
+      "service": "Layanan",
+      "day": "Hari",
+      "time": "Jam jemput",
+      "name": "Nama",
+      "address": "Alamat",
+      "outro": "Mohon konfirmasi, ya."
+    },
+    "windows": [
+      {
+        "from": "08:00",
+        "to": "11:00"
+      },
+      {
+        "from": "13:00",
+        "to": "16:00"
+      },
+      {
+        "from": "17:00",
+        "to": "19:00"
+      }
+    ],
+    "addressPlaceholder": "Jalan, nomor rumah, patokan"
+  },
+  "location": {
+    "tag": "Lokasi",
+    "title": "Mampir ke kursi kami.",
+    "notes": [
+      "Parkir motor di depan, muat sekitar 8 motor.",
+      "Senin libur. Booking tetap bisa dikirim, kami balas hari Selasa."
+    ]
+  },
+  "footer": {},
+  "pickup": {
+    "tag": "Antar-jemput",
+    "title": "Gratis jemput di area ini.",
+    "body": "Kurir kami menjemput dan mengantar cucianmu.",
+    "areas": [
+      "Lowokwaru",
+      "Klojen",
+      "Blimbing"
+    ],
+    "fee": "Gratis untuk minimal 5 kg"
+  }
+}

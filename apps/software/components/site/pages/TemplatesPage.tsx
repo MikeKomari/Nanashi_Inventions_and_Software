@@ -3,8 +3,8 @@ import { abs } from "@/lib/site";
 import { href } from "@/lib/i18n";
 import { breadcrumbs } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { TemplateGrid } from "../TemplateGrid";
-import { Band, Custom, Steps } from "../home/Sections";
+import { TemplateGroups } from "../TemplateGrid";
+import { Band, LaunchOfferLine, Plan, Steps } from "../home/Sections";
 import { PageIntro } from "./PageIntro";
 
 /** All templates, then how ordering works and the custom-design option (the grid's last tile links to it). */
@@ -14,11 +14,12 @@ export function TemplatesPage({ t }: { t: SiteCopy }) {
       <PageIntro a={t.templatePage.titleA} b={t.templatePage.titleB} intro={t.templatePage.intro} />
       <section className="pb-16 sm:pb-24" aria-label={t.nav.templates}>
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-          <TemplateGrid t={t} />
+          <TemplateGroups t={t} />
+          <LaunchOfferLine t={t} />
         </div>
       </section>
       <Steps t={t} />
-      <Custom t={t} />
+      <Plan t={t} />
       <Band t={t} />
       <JsonLd
         data={breadcrumbs([

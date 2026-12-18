@@ -1,0 +1,352 @@
+{
+  "template": "bakery",
+  "lang": "id",
+  "business": {
+    "name": "Dapur Ranum",
+    "kind": "Kue rumahan & katering",
+    "tagline": "Kue ulang tahun, kue harian, dan katering kecil dari dapur rumah di Semarang. Semua dibuat sesuai pesanan.",
+    "whatsapp": {
+      "number": "6282283058878",
+      "message": "Halo, saya coba tombol WhatsApp di demo Dapur Ranum."
+    },
+    "address": {
+      "lines": [
+        "Jl. Gula Kapas No. 5",
+        "Banyumanik, Semarang"
+      ],
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Banyumanik+Semarang"
+    },
+    "timeZone": "Asia/Jakarta",
+    "hours": [
+      {
+        "days": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "label": "Selasa – Minggu",
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ]
+  },
+  "colors": {
+    "background": "#FCE8EC",
+    "text": "#3A2219",
+    "textMuted": "#6B4A40",
+    "panel": "#FFF9F4",
+    "accent": "#A3324F",
+    "onAccent": "#FFFFFF",
+    "butter": "#F7D774",
+    "onButter": "#3A2219",
+    "cocoa": "#3A2219",
+    "onCocoa": "#FCE8EC"
+  },
+  "seo": {
+    "title": "Dapur Ranum, kue rumahan dan katering di Semarang",
+    "description": "Pesan kue ulang tahun, brownies, cheesecake, dan katering kecil dari Dapur Ranum, Semarang. Pilih tanggal, lalu kirim pesanan lewat WhatsApp."
+  },
+  "order": {
+    "leadDays": 2,
+    "dates": 7,
+    "delivery": true
+  },
+  "labels": {
+    "skipLink": "Langsung ke isi",
+    "nav": {
+      "products": "Produk",
+      "catering": "Katering",
+      "order": "Pesan"
+    },
+    "seeProducts": "Lihat produk",
+    "orderNow": "Atur pesanan",
+    "add": "Tambah",
+    "decrease": "Kurangi",
+    "increase": "Tambah satu",
+    "size": "Ukuran",
+    "leadTag": "Pesan H-{n}",
+    "perPax": "/ pax",
+    "minPax": "Minimal {n} pax",
+    "choosePackage": "Pilih paket",
+    "chosen": "Dipilih",
+    "itemCount": "{n} item",
+    "goToOrder": "Atur pesanan",
+    "orderTitle": "Pilih tanggal, lalu kirim",
+    "orderIntro": "Semua dibuat sesuai pesanan. Tanggal paling cepat menyesuaikan isi pesananmu.",
+    "empty": "Belum ada yang dipilih. Tambahkan kue atau paket katering dari daftar di atas.",
+    "pax": "pax",
+    "paxBelow": "{item}: minimal {n} pax",
+    "remove": "Hapus",
+    "total": "Total",
+    "date": "Tanggal ambil atau antar",
+    "earliest": "Paling cepat {date}.",
+    "earliestBecause": "{item} perlu dipesan H-{n}.",
+    "pickup": "Ambil sendiri",
+    "delivery": "Antar",
+    "deliveryArea": "Daerah",
+    "deliveryAreaPlaceholder": "Contoh: Tembalang",
+    "address": "Alamat lengkap",
+    "addressPlaceholder": "Nama jalan, nomor rumah, patokan",
+    "deliveryNote": "Ongkir dihitung lewat WhatsApp.",
+    "name": "Nama kamu",
+    "namePlaceholder": "Contoh: Dewi",
+    "note": "Catatan",
+    "notePlaceholder": "Contoh: tulisan di kue \"Selamat ulang tahun, Bima\"",
+    "send": "Kirim pesanan lewat WhatsApp",
+    "missing": "Lengkapi dulu: tanggal, nama, dan jumlah pax minimal.",
+    "confirmNote": "Pesanan dikonfirmasi lewat WhatsApp. Belum perlu bayar sekarang.",
+    "hours": "Jam buka",
+    "openMap": "Buka di peta",
+    "whatsapp": "Tanya lewat WhatsApp"
+  },
+  "message": {
+    "intro": "Halo Dapur Ranum, saya mau pesan:",
+    "total": "Total",
+    "date": "Tanggal",
+    "method": "Cara ambil",
+    "area": "Daerah",
+    "address": "Alamat",
+    "name": "Nama",
+    "note": "Catatan",
+    "outro": "Mohon dikonfirmasi, terima kasih."
+  },
+  "hero": {
+    "tag": "Kue rumahan · Semarang",
+    "title": "Kue untuk hari yang mau diingat.",
+    "lead": "Kue ulang tahun, kue harian, dan katering kecil. Semua dibuat sesuai pesanan, jadi pilih tanggalnya dulu.",
+    "photo": {
+      "src": "/demo/dapur-ranum/kue-buah.webp",
+      "alt": "Kue ulang tahun berhias buah segar dan angka tiga di atasnya"
+    }
+  },
+  "products": {
+    "tag": "Produk",
+    "title": "Pilih kuenya",
+    "intro": "Harga sudah termasuk kotak. Ukuran lain bisa ditanyakan lewat WhatsApp.",
+    "categories": [
+      {
+        "id": "kue-ulang-tahun",
+        "name": "Kue ulang tahun",
+        "items": [
+          {
+            "id": "kue-buah",
+            "name": "Kue buah segar",
+            "description": "Sponge vanila, krim susu, dan buah musiman di atasnya.",
+            "photo": {
+              "src": "/demo/dapur-ranum/kue-buah.webp",
+              "alt": "Kue bulat dengan buah segar di atasnya"
+            },
+            "sizes": [
+              {
+                "label": "16 cm",
+                "price": 185000
+              },
+              {
+                "label": "20 cm",
+                "price": 245000
+              },
+              {
+                "label": "24 cm",
+                "price": 320000
+              }
+            ]
+          },
+          {
+            "id": "kue-custom",
+            "name": "Kue custom",
+            "description": "Warna, tulisan, dan hiasan sesuai permintaan.",
+            "photo": {
+              "src": "/demo/dapur-ranum/kue-custom.webp",
+              "alt": "Kue putih dengan lelehan cokelat, stroberi, dan angka emas"
+            },
+            "sizes": [
+              {
+                "label": "16 cm",
+                "price": 275000
+              },
+              {
+                "label": "20 cm",
+                "price": 350000
+              }
+            ],
+            "leadDays": 3,
+            "note": "Kirim contoh gambar lewat WhatsApp setelah pesan."
+          }
+        ]
+      },
+      {
+        "id": "kue-harian",
+        "name": "Kue harian",
+        "items": [
+          {
+            "id": "brownies",
+            "name": "Brownies panggang",
+            "description": "Fudgy, atasnya retak tipis.",
+            "photo": {
+              "src": "/demo/dapur-ranum/brownies.webp",
+              "alt": "Brownies cokelat dipotong kotak"
+            },
+            "sizes": [
+              {
+                "label": "Loyang 20×20",
+                "price": 95000
+              },
+              {
+                "label": "Loyang 22×33",
+                "price": 165000
+              }
+            ]
+          },
+          {
+            "id": "cheesecake",
+            "name": "Cheesecake berry",
+            "description": "Lembut, dengan selai berry.",
+            "photo": {
+              "src": "/demo/dapur-ranum/cheesecake.webp",
+              "alt": "Sepotong cheesecake dengan selai berry dan buah"
+            },
+            "sizes": [
+              {
+                "label": "16 cm",
+                "price": 210000
+              }
+            ]
+          },
+          {
+            "id": "banana-bread",
+            "name": "Banana bread",
+            "description": "Pisang matang dan sedikit kayu manis.",
+            "photo": {
+              "src": "/demo/dapur-ranum/banana-bread.webp",
+              "alt": "Banana bread diiris di atas meja putih"
+            },
+            "sizes": [
+              {
+                "label": "1 loyang",
+                "price": 75000
+              }
+            ]
+          },
+          {
+            "id": "cinnamon-roll",
+            "name": "Cinnamon roll",
+            "description": "Roti gulung kayu manis dengan glaze.",
+            "photo": {
+              "src": "/demo/dapur-ranum/cinnamon-roll.webp",
+              "alt": "Cinnamon roll di atas piring"
+            },
+            "sizes": [
+              {
+                "label": "Isi 6",
+                "price": 90000
+              },
+              {
+                "label": "Isi 12",
+                "price": 170000
+              }
+            ]
+          },
+          {
+            "id": "kue-bintang",
+            "name": "Kue kering hias",
+            "description": "Kue jahe bentuk bintang dengan icing.",
+            "photo": {
+              "src": "/demo/dapur-ranum/kue-bintang.webp",
+              "alt": "Kue kering bentuk bintang dengan icing warna-warni"
+            },
+            "sizes": [
+              {
+                "label": "Toples 500 g",
+                "price": 120000
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "catering": {
+    "tag": "Katering",
+    "title": "Untuk arisan dan acara kantor",
+    "intro": "Harga per orang. Untuk acara di atas 100 pax, tanya dulu lewat WhatsApp.",
+    "items": [
+      {
+        "id": "snack-box",
+        "name": "Snack box",
+        "pricePerPax": 18000,
+        "minPax": 20,
+        "includes": [
+          "2 kue basah",
+          "1 kue kering",
+          "Air mineral gelas"
+        ],
+        "photo": {
+          "src": "/demo/dapur-ranum/snack-box.webp",
+          "alt": "Potongan kue basah di atas daun pisang"
+        }
+      },
+      {
+        "id": "nasi-kotak",
+        "name": "Nasi kotak",
+        "pricePerPax": 32000,
+        "minPax": 20,
+        "includes": [
+          "Nasi putih",
+          "Ayam bumbu, sayur, sambal",
+          "Kerupuk dan buah"
+        ],
+        "photo": {
+          "src": "/demo/dapur-ranum/nasi-kotak.webp",
+          "alt": "Nasi dengan lauk dan sayur di piring"
+        }
+      },
+      {
+        "id": "prasmanan",
+        "name": "Prasmanan kecil",
+        "pricePerPax": 55000,
+        "minPax": 30,
+        "includes": [
+          "Nasi dan 4 lauk",
+          "Sup atau soto",
+          "Puding dan buah",
+          "Alat makan dan meja saji"
+        ],
+        "photo": {
+          "src": "/demo/dapur-ranum/prasmanan.webp",
+          "alt": "Piring berisi nasi, lauk, dan kerupuk"
+        },
+        "leadDays": 5
+      }
+    ]
+  },
+  "steps": {
+    "tag": "Cara pesan",
+    "title": "Tiga langkah, tanpa ribet",
+    "items": [
+      {
+        "title": "Pilih kue atau paket",
+        "body": "Tambahkan yang kamu mau. Ukuran dan jumlah pax bisa diubah kapan saja."
+      },
+      {
+        "title": "Pilih tanggal",
+        "body": "Tanggal paling cepat menyesuaikan pesananmu. Kue custom perlu waktu lebih lama."
+      },
+      {
+        "title": "Kirim lewat WhatsApp",
+        "body": "Kami cek dan konfirmasi, lalu kirim cara bayar. Tidak ada pembayaran di halaman ini."
+      }
+    ]
+  },
+  "location": {
+    "tag": "Lokasi",
+    "title": "Ambil di dapur kami",
+    "notes": [
+      "Ambil pesanan sesuai jam yang disepakati.",
+      "Antar di Semarang, ongkir sesuai jarak."
+    ]
+  },
+  "footer": {}
+}

@@ -75,3 +75,67 @@ export function parseContent<S extends z.ZodType>(schema: S, data: unknown, file
   }
   return result.data;
 }
+
+/** Opening hours a page can compute with: day numbers (1 = Senin … 7 = Minggu) plus the label people read. */
+export const weeklyOpening = z
+  .strictObject({
+    /** e.g. [2, 3, 4, 5, 6, 7] for Selasa – Minggu. */
+    days: z.array(z.int().min(1, "days go from 1 (Senin) to 7 (Minggu)").max(7, "days go from 1 (Senin) to 7 (Minggu)")).min(1),
+    /** Shown as written, e.g. "Selasa – Minggu". */
+    label: text,
+    opens: time,
+    closes: time,
+  })
+  .refine((h) => h.closes > h.opens, { message: "closes must be later than opens (overnight hours are not supported yet)", path: ["closes"] });
+
+/** Hours for the whole week: each day may appear in one entry only. */
+export const weeklyHours = z
+  .array(weeklyOpening)
+  .min(1)
+  .superRefine((hours, ctx) => {
+    const seen = new Set<number>();
+    for (const [i, h] of hours.entries()) {
+      for (const d of h.days) {
+        if (seen.has(d)) ctx.addIssue({ code: "custom", path: [i, "days"], message: `day ${d} appears in more than one entry` });
+        seen.add(d);
+      }
+    }
+  });
+
+/** The business's time zone, so "today" and the free time slots match where the business is. */
+export const timeZone = z.enum(["Asia/Jakarta", "Asia/Makassar", "Asia/Jayapura"]).default("Asia/Jakarta");
+
+/** Lowercase words joined by "-", used for ids that link items together inside one content file. */
+export const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'must be lowercase words joined by "-", e.g. "potong-rapi"');
+
+/**
+ * One question in a form whose answers go to WhatsApp (quote request, sign-up). The content file decides
+ * the questions, so a printing shop and a contractor can ask different things with the same template.
+ */
+const fieldBase = {
+  id: slug,
+  label: text,
+  /** Shorter label for the WhatsApp message, e.g. "Layanan" for "Mau renovasi apa?". Defaults to the label. */
+  short: text.optional(),
+  required: z.boolean().default(true),
+  hint: text.optional(),
+};
+export const formField = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("text"), ...fieldBase, placeholder: text.optional() }),
+  z.strictObject({ type: z.literal("textarea"), ...fieldBase, placeholder: text.optional() }),
+  z.strictObject({ type: z.literal("number"), ...fieldBase, placeholder: text.optional(), unit: text.optional(), min: z.number().optional() }),
+  z.strictObject({ type: z.literal("select"), ...fieldBase, options: z.array(text).min(2, "a select needs at least 2 options") }),
+  z.strictObject({ type: z.literal("chips"), ...fieldBase, options: z.array(text).min(2, "chips need at least 2 options") }),
+]);
+
+/** Form fields with unique ids. */
+export const formFields = z
+  .array(formField)
+  .min(1)
+  .superRefine((fields, ctx) => {
+    const seen = new Set<string>();
+    for (const [i, f] of fields.entries()) {
+      if (seen.has(f.id)) ctx.addIssue({ code: "custom", path: [i, "id"], message: `field id "${f.id}" is used twice` });
+      seen.add(f.id);
+    }
+  });

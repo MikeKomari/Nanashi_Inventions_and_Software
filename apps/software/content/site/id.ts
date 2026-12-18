@@ -1,20 +1,34 @@
 // All Indonesian copy for the Nanashi Software site. Voice: "kamu", warm, polite, no jargon.
 // Any unavoidable technical word is explained in brackets. English (en.ts) mirrors this shape.
+import { TEMPLATES, templateCountWord, templateKinds } from "@/templates/registry";
+import { PRICES, TERMS, rupiah } from "./prices";
 
-export type FaqItem = { q: string; a: string; /** Answer waits on a parked business decision. */ todo?: string };
+export type FaqItem = {
+  q: string;
+  a: string;
+  /** Answer waits on a parked business decision. */
+  todo?: string;
+  /** Replaces `a` once prices are public (PRICES_VISIBLE in content/site/pricing.ts). */
+  priced?: string;
+};
+
+/** Where a service card links to: a page, or the planning section further down the home page. */
+export type ServiceLink = "templates" | "automation" | "plan";
+/** A second, small link on a service card: the order dashboard demo or the Otomasi "Coba sendiri" demos. */
+export type ServiceDemo = "system" | "automation";
 
 export const id = {
   locale: "id" as "id" | "en",
   meta: {
-    homeTitle: "Jasa Pembuatan Website untuk Kafe dan UMKM | Nanashi Software",
+    homeTitle: "Jasa Pembuatan Website dan Otomasi untuk UMKM | Nanashi Software",
     homeDescription:
-      "Nanashi Software membuat website untuk kafe, warung, dan UMKM. Pilih template, kirim info usahamu lewat WhatsApp, dan website-mu siap dibagikan ke pelanggan.",
-    templatesTitle: "Template Website untuk Kafe, Warung, dan UMKM | Nanashi Software",
+      "Jasa pembuatan website, sistem pesanan, dan otomasi untuk UMKM dan usaha di Indonesia. Mulai dari template siap pakai, atau dari rencana tertulis untuk kebutuhan khusus.",
+    templatesTitle: "Template Website untuk UMKM dan Usaha | Nanashi Software",
     templatesDescription:
-      "Lima template website untuk kafe, restoran, bakery, toko UMKM, dan usaha jasa. Coba demonya, lalu pesan lewat WhatsApp.",
+      `${templateCountWord("id")} template website untuk ${templateKinds("id")}. Coba demonya, pesan lewat WhatsApp.`,
     aboutTitle: "Tentang Nanashi Software",
     aboutDescription:
-      "Nanashi Software membuat website untuk kafe, warung, dan UMKM di Indonesia. Bagian dari Nanashi, didirikan oleh Michael Kimeison.",
+      "Nanashi Software membuat website, sistem pesanan, dan otomasi untuk usaha di Indonesia. Bagian dari Nanashi, didirikan oleh Michael Kimeison.",
   },
   nav: {
     home: "Beranda",
@@ -27,32 +41,60 @@ export const id = {
     homeAria: "Nanashi Software, beranda",
   },
   hero: {
-    titleA: "Website untuk kafe, warung, dan UMKM,",
-    titleB: "biar pelanggan gampang menemukanmu.",
-    lead: "Pilih template yang cocok, kirim info usahamu lewat WhatsApp, dan kami yang mengurus sisanya. Kamu tidak perlu paham teknologi.",
+    titleA: "Alat digital",
+    titleB: "untuk usahamu.",
+    lead: "Website, sistem pesanan, dan otomasi, dengan harga yang jelas sebelum mulai.",
     cta: "Chat lewat WhatsApp",
     ctaMessage: "Halo Nanashi Software, saya mau tanya soal website untuk usaha saya.",
     secondary: "Lihat template",
+    /** Replaces "Lihat template" once the pricing page is ready (PRICING_PAGE.ready). */
+    secondaryPricing: "Lihat harga",
     illustration: "Ilustrasi garis sebuah jalan dengan lima toko: kafe, warung, toko roti, toko kecil, dan barbershop.",
+  },
+  services: {
+    tryDemo: "Coba demonya",
+    label: "Layanan",
+    titleA: "Pilih dari hasil yang kamu mau,",
+    titleB: "bukan dari istilah teknisnya.",
+    items: [
+      {
+        title: "Ditemukan pelanggan",
+        body: "Website yang muncul di Google, lengkap dengan menu, harga, jam buka, dan lokasi usahamu.",
+        link: "Lihat template",
+        to: "templates",
+      },
+      {
+        title: "Terima pesanan",
+        body: "Sistem pesanan, booking, stok, atau dashboard (ringkasan usahamu) yang nyaman dipakai di HP, plus aplikasi kalau memang perlu.",
+        link: "Lihat caranya",
+        to: "plan",
+        demo: "system",
+      },
+      {
+        title: "Kerja jalan sendiri",
+        body: "Otomasi dan asisten WhatsApp yang mengerjakan tugas berulang, seperti mencatat pesanan dan menjawab pertanyaan yang sama.",
+        link: "Lihat otomasi",
+        to: "automation",
+        demo: "automation",
+      },
+    ] satisfies { title: string; body: string; link: string; to: ServiceLink; demo?: ServiceDemo }[] as { title: string; body: string; link: string; to: ServiceLink; demo?: ServiceDemo }[],
   },
   why: {
     label: "Kenapa website",
     titleA: "Instagram untuk cerita harian.",
     titleB: "Website untuk hal yang harus selalu benar.",
-    intro:
-      "Menu, harga, jam buka, dan lokasi usahamu ada di satu alamat yang rapi. Pelanggan tidak perlu menggulir postingan lama untuk mencarinya.",
     points: [
       {
         title: "Ditemukan di Google",
-        body: "Orang yang mencari kafe atau warung di sekitarnya bisa menemukan usahamu, walaupun belum mengikuti akunmu.",
+        body: "Orang yang mencari usaha sepertimu bisa menemukannya, walau belum mengikuti akunmu.",
       },
       {
-        title: "Menu selalu yang terbaru",
-        body: "Menu dan harga ada di satu halaman, jadi pelanggan melihat versi yang berlaku, bukan foto menu dari tahun lalu.",
+        title: "Info selalu yang terbaru",
+        body: "Menu, harga, dan jam buka ada di satu halaman yang selalu benar.",
       },
       {
         title: "Terlihat lebih terpercaya",
-        body: "Website dengan alamat sendiri membuat usahamu terlihat serius, terutama di mata pelanggan baru.",
+        body: "Alamat website sendiri membuat usahamu terlihat serius.",
       },
     ],
   },
@@ -68,25 +110,28 @@ export const id = {
     ask: "Tanya template ini",
     previewPending: "Pratinjau menyusul",
     previewAlt: (name: string) => `Tampilan halaman demo template ${name}`,
-    customTitle: "Belum ada yang pas?",
-    customBody: "Kami juga bisa membuat website dengan desain khusus untuk usahamu.",
-    customLink: "Lihat desain khusus",
+    seeAll: `Lihat semua ${TEMPLATES.length} template`,
+    seeAllBody: "Ada juga untuk restoran, bakery, toko, properti, kelas, dan profil pribadi.",
+    jumpTo: "Lompat ke",
+    customTitle: "Butuh desain sendiri?",
+    customBody: "Kita mulai dari rencana tertulis, lalu kami buat dari awal untuk usahamu.",
+    customLink: "Lihat caranya",
     orderMessage: (name: string) => `Halo Nanashi Software, saya tertarik dengan template ${name}.`,
     askMessage: (name: string) =>
       `Halo Nanashi Software, saya tertarik dengan template ${name}. Tolong kabari saya kalau sudah siap, ya.`,
   },
   templatePage: {
-    titleA: "Lima template,",
+    titleA: `${templateCountWord("id")} template,`,
     titleB: "satu untuk setiap jenis usaha.",
     intro:
-      "Buka demonya dan coba seperti pelangganmu nanti. Yang bertanda “Segera hadir” sedang kami buat; tanya lewat WhatsApp kalau kamu tertarik lebih dulu.",
+      "Buka demonya dan coba seperti pelangganmu nanti. Isi, warna, dan foto bisa disesuaikan dengan usahamu.",
   },
   about: {
     label: "Tentang",
-    titleA: "Kami membuat website",
-    titleB: "untuk usaha kecil di Indonesia.",
+    titleA: "Kami membuat alat digital",
+    titleB: "untuk usaha di Indonesia.",
     intro:
-      "Nanashi Software membantu kafe, warung, dan UMKM punya website yang rapi: menu, harga, jam buka, dan lokasi di satu alamat, plus tombol pesan lewat WhatsApp.",
+      "Nanashi Software membantu usaha di Indonesia ditemukan pelanggan, menerima pesanan, dan membuat pekerjaan berulang jalan sendiri: lewat website, sistem pesanan, dan otomasi.",
     valuesLabel: "Cara kami bekerja",
     valuesTitleA: "Sederhana untukmu,",
     valuesTitleB: "rapi di balik layar.",
@@ -110,7 +155,7 @@ export const id = {
       "Nanashi Software adalah bagian dari Nanashi, lab produk independen yang juga membuat produk digital seperti CHROMIQ dan LEXI. Pelajaran dari produk-produk itu ikut kami bawa ke setiap website.",
     partOfLink: "Lihat Nanashi Inventions",
     founderRole: "Founder",
-    founderBody: "Mendirikan Nanashi dan memimpin Nanashi Software.",
+    founderBody: "Mendirikan Nanashi dan mengerjakan sendiri setiap proyek Nanashi Software.",
     founderLink: "Kenali Michael",
   },
   steps: {
@@ -129,13 +174,16 @@ export const id = {
       },
     ],
   },
-  custom: {
-    label: "Desain khusus",
-    titleA: "Punya bayangan sendiri?",
-    titleB: "Kami bisa membuatnya dari awal.",
-    body: "Kalau belum ada template yang pas, ceritakan usaha dan keinginanmu. Kami buatkan website dengan desain khusus untuk usahamu.",
+  /** Replaces the old "Desain khusus" teaser: every custom job starts with a written plan (Sesi Blueprint).
+   *  No fee or monthly cap is shown yet: those numbers are on hold (Dec 2026). */
+  plan: {
+    label: "Sesi Blueprint",
+    titleA: "Butuh lebih dari template?",
+    titleB: "Kita mulai dari rencana.",
+    body: "Untuk website custom, sistem pesanan, aplikasi, atau asisten WhatsApp, kita mulai dengan Sesi Blueprint: rencana tertulis berisi apa yang dibuat, harganya, dan jadwalnya. Kamu tahu semuanya sebelum pekerjaan dimulai.",
+    solo: "Nanashi Software dikerjakan langsung oleh pendirinya, jadi jumlah proyek custom setiap bulan dibatasi.",
     cta: "Ceritakan kebutuhanmu",
-    ctaMessage: "Halo Nanashi Software, saya mau website dengan desain khusus untuk usaha saya.",
+    ctaMessage: "Halo Nanashi Software, saya mau mulai dengan Sesi Blueprint untuk kebutuhan usaha saya.",
   },
   faq: {
     label: "Pertanyaan",
@@ -146,11 +194,13 @@ export const id = {
         q: "Berapa biayanya?",
         a: "Daftar harga sedang kami siapkan. Untuk sekarang, tanyakan langsung lewat WhatsApp dan kami jelaskan biayanya untuk usahamu.",
         todo: "Pricing is parked (BP-04). Founder to confirm the answer.",
+        priced: `Website Siap Pakai ${rupiah(PRICES.siapPakai)}, sudah termasuk domain .com (alamat website kamu) dan hosting (tempat website disimpan) untuk tahun pertama. Website custom mulai ${rupiah(PRICES.custom)}, sistem web mulai ${rupiah(PRICES.sistemWeb)}, dan otomasi mulai ${rupiah(PRICES.otomasi)}. Pekerjaan custom selalu dimulai dengan Sesi Blueprint ${rupiah(PRICES.blueprint)}. Semua harga ada di halaman Harga.`,
       },
       {
         q: "Berapa lama sampai website-ku jadi?",
         a: "Tergantung template dan kelengkapan info usahamu. Tanyakan lewat WhatsApp, dan kami beri perkiraan setelah melihat kebutuhanmu.",
         todo: "No turnaround time decided. Founder to confirm.",
+        priced: `Website Siap Pakai tayang dalam ${TERMS.siapPakaiDays} hari kerja setelah semua info usahamu lengkap. Untuk pekerjaan custom, jadwal pastinya ditulis di Sesi Blueprint.`,
       },
       {
         q: "Apa saja yang perlu aku siapkan?",
@@ -164,6 +214,7 @@ export const id = {
         q: "Apakah sudah termasuk domain dan hosting?",
         a: "Domain (alamat website kamu) dan hosting (tempat website disimpan) sedang kami rapikan bersama daftar harga. Tanyakan lewat WhatsApp untuk kondisi saat ini.",
         todo: "Hosting and domain terms are parked (BP-04). Founder to confirm.",
+        priced: `Sudah, untuk Website Siap Pakai. Tahun pertama sudah termasuk domain .com dan hosting. Mulai tahun kedua biayanya ${rupiah(PRICES.siapPakaiRenewalYear)} per tahun, sudah termasuk domain, hosting, SSL (gembok keamanan), dan 1 perubahan isi kecil per bulan.`,
       },
       {
         q: "Bisakah menu atau harga diubah nanti?",
@@ -193,14 +244,12 @@ export const id = {
     titleSuffix: (name: string) => `Demo template ${name}`,
   },
   footer: {
-    tagline: "Website untuk kafe, warung, dan UMKM di Indonesia.",
-    partOf: "Bagian dari Nanashi, didirikan oleh",
+    tagline: "Alat digital untuk usaha di Indonesia: website, sistem, dan otomasi.",
+    partOf: "Bagian dari Nanashi. Didirikan oleh",
     pages: "Halaman",
     contact: "Kontak",
     inventions: "Nanashi Inventions",
-    /** "Dibuat oleh tim di balik CHROMIQ dan LEXI." The two names link to their Inventions pages. */
-    builtBy: "Dibuat oleh tim di balik",
-    builtByAnd: "dan",
+    copyright: "© 2026 Nanashi Software",
   },
 };
 

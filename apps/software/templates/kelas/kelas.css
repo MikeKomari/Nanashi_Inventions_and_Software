@@ -1,0 +1,165 @@
+/* 09 Kelas template: its own Tailwind build and theme, loaded only by the kelas demo route.
+   Look: a sketchbook. Warm paper with a faint dot grid, deep ink, three paint swatches (tomato, cobalt,
+   sunflower) as brushed blobs, strips of tape on cards, and handwritten notes in Caveat. */
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-kelas-bg: var(--kelas-background);
+  --color-kelas-text: var(--kelas-text);
+  --color-kelas-muted: var(--kelas-text-muted);
+  --color-kelas-panel: var(--kelas-panel);
+  --color-kelas-accent: var(--kelas-accent);
+  --color-kelas-on-accent: var(--kelas-on-accent);
+  --color-kelas-tomato: var(--kelas-tomato);
+  --color-kelas-on-tomato: var(--kelas-on-tomato);
+  --color-kelas-cobalt: var(--kelas-cobalt);
+  --color-kelas-on-cobalt: var(--kelas-on-cobalt);
+  --color-kelas-sunflower: var(--kelas-sunflower);
+  --color-kelas-on-sunflower: var(--kelas-on-sunflower);
+
+  --font-kelas: var(--kelas-font);
+  --font-kelas-hand: var(--kelas-font-hand);
+
+  --radius-kelas: 14px;
+}
+
+:root {
+  --kelas-font: var(--font-space-grotesk), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --kelas-font-hand: var(--font-caveat), "Comic Sans MS", cursive;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--kelas-background);
+    background-image: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--kelas-text) 12%, transparent) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--kelas-text);
+    font-family: var(--kelas-font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  h3 {
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--kelas-cobalt);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* A brushed paint blob behind a word or number. */
+@utility kelas-blob {
+  border-radius: 46% 54% 42% 58% / 58% 44% 56% 42%;
+}
+
+/* A strip of masking tape holding a card to the page. */
+@utility kelas-tape {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    width: 84px;
+    height: 22px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: color-mix(in srgb, var(--kelas-sunflower) 55%, transparent);
+    z-index: 1;
+  }
+}
+
+/* Spiral binding along the top of the hero page. */
+@utility kelas-spiral {
+  background-image: radial-gradient(circle at 50% 50%, var(--kelas-background) 5px, color-mix(in srgb, var(--kelas-text) 70%, transparent) 5.5px 7px, transparent 7.5px);
+  background-size: 28px 18px;
+  background-repeat: repeat-x;
+}
+
+@utility kelas-scroll-x {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  html.js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: kelas-show 0s 3s forwards;
+  }
+  @keyframes kelas-show {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .kelas-rise {
+    animation: kelas-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 100ms);
+  }
+  @keyframes kelas-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .kelas-press {
+    transition: transform 120ms ease-out;
+  }
+  .kelas-press:active {
+    transform: scale(0.96);
+  }
+  .kelas-fade {
+    animation: kelas-fade 260ms ease-out both;
+  }
+  @keyframes kelas-fade {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  /* A filled slot flashes once so people see the form changed. */
+  .kelas-flash {
+    animation: kelas-flash 900ms ease-out;
+  }
+  @keyframes kelas-flash {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--kelas-cobalt) 60%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 14px transparent;
+    }
+  }
+}

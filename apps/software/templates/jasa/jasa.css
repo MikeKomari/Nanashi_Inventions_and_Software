@@ -1,0 +1,157 @@
+/* 05 Jasa template: its own Tailwind build and theme, loaded only by the jasa demo route.
+   Look: an appointment ticket. Paper background, ink text, one signal colour, a drawn barber-pole stripe,
+   and ticket cards with punched notches. Colours come from the content file as --jasa-* variables. */
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-jasa-bg: var(--jasa-background);
+  --color-jasa-text: var(--jasa-text);
+  --color-jasa-muted: var(--jasa-text-muted);
+  --color-jasa-panel: var(--jasa-panel);
+  --color-jasa-accent: var(--jasa-accent);
+  --color-jasa-on-accent: var(--jasa-on-accent);
+  --color-jasa-band: var(--jasa-band);
+  --color-jasa-on-band: var(--jasa-on-band);
+
+  --font-jasa: var(--jasa-font);
+
+  --radius-jasa: 14px;
+}
+
+:root {
+  --jasa-font: var(--font-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--jasa-background);
+    color: var(--jasa-text);
+    font-family: var(--jasa-font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--jasa-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Wide caps for small labels and the wordmark. */
+@utility jasa-wide {
+  font-stretch: 125%;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* The barber-pole stripe, drawn: accent, paper and ink bands at 45°. */
+@utility jasa-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--jasa-accent) 0 10px,
+    var(--jasa-panel) 10px 20px,
+    var(--jasa-band) 20px 30px,
+    var(--jasa-panel) 30px 40px
+  );
+}
+
+/* A ticket card: punched half-circle notches on both sides at --notch from the top. */
+@utility jasa-ticket {
+  --notch-r: 11px;
+  background: var(--jasa-panel);
+  border-radius: var(--radius-jasa);
+  -webkit-mask:
+    radial-gradient(circle var(--notch-r) at 0 var(--notch, 72px), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch-r) at 100% var(--notch, 72px), #0000 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch-r) at 0 var(--notch, 72px), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch-r) at 100% var(--notch, 72px), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+@utility jasa-scroll-x {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* Gentle motion: transform and opacity only, nothing at all under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  html.js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: jasa-show 0s 3s forwards;
+  }
+  @keyframes jasa-show {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .jasa-rise {
+    animation: jasa-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 100ms);
+  }
+  @keyframes jasa-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  /* A picked chip settles in with a small press. */
+  .jasa-pick:active {
+    transform: scale(0.97);
+  }
+  .jasa-pick {
+    transition:
+      transform 120ms ease-out,
+      background-color 150ms ease-out,
+      color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+  @media (hover: hover) {
+    .jasa-lift {
+      transition: transform 200ms ease-out;
+    }
+    .jasa-lift:hover {
+      transform: translateY(-2px);
+    }
+  }
+}

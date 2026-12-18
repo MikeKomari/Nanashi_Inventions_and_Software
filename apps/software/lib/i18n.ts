@@ -15,6 +15,9 @@ export const ROUTES: Record<PageKey, Record<Locale, string>> = {
   showcase: { id: "/karya", en: "/en/work" },
 };
 
+/** Anchor of the planning (Sesi Blueprint) section on the home page. */
+export const PLAN_ANCHOR = "rencana";
+
 export const href = (page: PageKey, locale: Locale) => ROUTES[page][locale];
 
 /** The same page in the other language; falls back to that language's home. */

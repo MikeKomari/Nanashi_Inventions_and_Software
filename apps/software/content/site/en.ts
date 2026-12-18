@@ -1,19 +1,21 @@
 // English copy for the Nanashi Software site. Mirrors id.ts exactly (same shape, checked by SiteCopy).
 // Voice: "you" and "we", warm and plain, no jargon. Template demos stay Indonesian (they are Indonesian businesses).
-import type { FaqItem, SiteCopy } from "./id";
+import type { FaqItem, ServiceDemo, ServiceLink, SiteCopy } from "./id";
+import { TEMPLATES, templateCountWord, templateKinds } from "@/templates/registry";
+import { PRICES, TERMS, rupiah } from "./prices";
 
 export const en: SiteCopy = {
   locale: "en",
   meta: {
-    homeTitle: "Websites for Cafés and Small Businesses in Indonesia | Nanashi Software",
+    homeTitle: "Websites, Ordering Systems and Automation in Indonesia | Nanashi Software",
     homeDescription:
-      "Nanashi Software makes websites for cafés, warungs and small businesses. Pick a template, send your business details on WhatsApp, and your website is ready to share with customers.",
-    templatesTitle: "Website Templates for Cafés, Warungs and Small Businesses | Nanashi Software",
+      "Websites, ordering systems and automation for small and growing businesses in Indonesia. Start with a ready template, or with a written plan for something made just for you.",
+    templatesTitle: "Website Templates for Small Businesses | Nanashi Software",
     templatesDescription:
-      "Five website templates for cafés, restaurants, bakeries, small shops and service businesses. Try the demos, then order on WhatsApp.",
+      `${templateCountWord("en")} website templates for ${templateKinds("en")}. Try a demo, order on WhatsApp.`,
     aboutTitle: "About Nanashi Software",
     aboutDescription:
-      "Nanashi Software makes websites for cafés, warungs and small businesses in Indonesia. Part of Nanashi, founded by Michael Kimeison.",
+      "Nanashi Software makes websites, ordering systems and automation for businesses in Indonesia. Part of Nanashi, founded by Michael Kimeison.",
   },
   nav: {
     home: "Home",
@@ -26,32 +28,59 @@ export const en: SiteCopy = {
     homeAria: "Nanashi Software, home",
   },
   hero: {
-    titleA: "Websites for cafés, warungs and small businesses,",
-    titleB: "so customers find you easily.",
-    lead: "Pick a template that fits, send your business details on WhatsApp, and we handle the rest. No tech skills needed.",
+    titleA: "Digital tools",
+    titleB: "for your business.",
+    lead: "Websites, ordering systems and automation, with clear prices before you start.",
     cta: "Chat on WhatsApp",
     ctaMessage: "Hi Nanashi Software, I'd like to ask about a website for my business.",
     secondary: "See the templates",
+    secondaryPricing: "See prices",
     illustration: "Line drawing of a street with five shops: a café, a warung, a bakery, a small shop and a barbershop.",
+  },
+  services: {
+    tryDemo: "Try the demo",
+    label: "Services",
+    titleA: "Choose by the result you want,",
+    titleB: "not by the technical terms.",
+    items: [
+      {
+        title: "Get found by customers",
+        body: "A website that shows up on Google, with your menu, prices, opening hours and location.",
+        link: "See the templates",
+        to: "templates",
+      },
+      {
+        title: "Take orders",
+        body: "Ordering, booking, stock or a dashboard (a summary of your business) that is comfortable on a phone, plus an app if you really need one.",
+        link: "See how it starts",
+        to: "plan",
+        demo: "system",
+      },
+      {
+        title: "Work that runs itself",
+        body: "Automation and a WhatsApp assistant that take over repetitive tasks, like recording orders and answering the same questions.",
+        link: "See automation",
+        to: "automation",
+        demo: "automation",
+      },
+    ] satisfies { title: string; body: string; link: string; to: ServiceLink; demo?: ServiceDemo }[] as { title: string; body: string; link: string; to: ServiceLink; demo?: ServiceDemo }[],
   },
   why: {
     label: "Why a website",
     titleA: "Instagram for daily stories.",
     titleB: "A website for what must always be right.",
-    intro:
-      "Your menu, prices, opening hours and location in one tidy address. Customers don't have to scroll through old posts to find them.",
     points: [
       {
         title: "Found on Google",
-        body: "People looking for a café or warung nearby can find your business, even if they don't follow your account yet.",
+        body: "People looking for a business like yours can find it, even if they don't follow your account yet.",
       },
       {
-        title: "The menu is always current",
-        body: "Menu and prices live on one page, so customers see what's valid today, not a menu photo from last year.",
+        title: "Always up to date",
+        body: "Menu, prices and opening hours on one page that is always right.",
       },
       {
         title: "Looks more trustworthy",
-        body: "A website with its own address makes your business look serious, especially to new customers.",
+        body: "A website with its own address makes your business look serious.",
       },
     ],
   },
@@ -67,25 +96,28 @@ export const en: SiteCopy = {
     ask: "Ask about this template",
     previewPending: "Preview coming",
     previewAlt: (name: string) => `The ${name} template's demo page`,
-    customTitle: "Nothing quite right?",
-    customBody: "We can also make a website with a custom design for your business.",
-    customLink: "See custom design",
+    seeAll: `See all ${TEMPLATES.length} templates`,
+    seeAllBody: "There are more for restaurants, bakeries, shops, property, classes and personal profiles.",
+    jumpTo: "Jump to",
+    customTitle: "Need your own design?",
+    customBody: "We start with a written plan, then build it from scratch for your business.",
+    customLink: "See how it starts",
     orderMessage: (name: string) => `Hi Nanashi Software, I'm interested in the ${name} template.`,
     askMessage: (name: string) =>
       `Hi Nanashi Software, I'm interested in the ${name} template. Please let me know when it's ready.`,
   },
   templatePage: {
-    titleA: "Five templates,",
+    titleA: `${templateCountWord("en")} templates,`,
     titleB: "one for each kind of business.",
     intro:
-      "Open a demo and try it the way your customers will. The ones marked “Coming soon” are being made; ask on WhatsApp if you'd like one early.",
+      "Open a demo and try it the way your customers will. Text, colours and photos are changed to fit your business.",
   },
   about: {
     label: "About",
-    titleA: "We make websites",
-    titleB: "for small businesses in Indonesia.",
+    titleA: "We make digital tools",
+    titleB: "for businesses in Indonesia.",
     intro:
-      "Nanashi Software helps cafés, warungs and small businesses get a tidy website: menu, prices, opening hours and location at one address, plus a WhatsApp order button.",
+      "Nanashi Software helps businesses in Indonesia get found by customers, take orders, and let repetitive work run by itself: with websites, ordering systems and automation.",
     valuesLabel: "How we work",
     valuesTitleA: "Simple for you,",
     valuesTitleB: "tidy behind the scenes.",
@@ -109,7 +141,7 @@ export const en: SiteCopy = {
       "Nanashi Software is part of Nanashi, an independent product lab that also makes digital products such as CHROMIQ and LEXI. What we learn building those goes into every website.",
     partOfLink: "See Nanashi Inventions",
     founderRole: "Founder",
-    founderBody: "Founded Nanashi and leads Nanashi Software.",
+    founderBody: "Founded Nanashi and personally builds every Nanashi Software project.",
     founderLink: "Meet Michael",
   },
   steps: {
@@ -128,13 +160,14 @@ export const en: SiteCopy = {
       },
     ],
   },
-  custom: {
-    label: "Custom design",
-    titleA: "Have your own idea?",
-    titleB: "We can build it from scratch.",
-    body: "If no template fits, tell us about your business and what you want. We'll make a website with a design made for you.",
+  plan: {
+    label: "Blueprint session",
+    titleA: "Need more than a template?",
+    titleB: "We start with a plan.",
+    body: "For a custom website, an ordering system, an app or a WhatsApp assistant, we start with a Blueprint session: a written plan of what gets built, what it costs and when it's ready. You know all of it before any work starts.",
+    solo: "Nanashi Software is built personally by its founder, so the number of custom projects each month is limited.",
     cta: "Tell us what you need",
-    ctaMessage: "Hi Nanashi Software, I'd like a website with a custom design for my business.",
+    ctaMessage: "Hi Nanashi Software, I'd like to start with a Blueprint session for my business.",
   },
   faq: {
     label: "Questions",
@@ -145,11 +178,13 @@ export const en: SiteCopy = {
         q: "How much does it cost?",
         a: "We're preparing a price list. For now, ask us on WhatsApp and we'll explain the cost for your business.",
         todo: "Pricing is parked (BP-04). Founder to confirm the answer.",
+        priced: `A Ready-made Website is ${rupiah(PRICES.siapPakai)}, including a .com domain (your website's address) and hosting (where the website is stored) for the first year. Custom websites start at ${rupiah(PRICES.custom)}, web systems at ${rupiah(PRICES.sistemWeb)} and automation at ${rupiah(PRICES.otomasi)}. Custom work always starts with a ${rupiah(PRICES.blueprint)} Blueprint Session. Every price is on the Pricing page.`,
       },
       {
         q: "How long until my website is ready?",
         a: "It depends on the template and how complete your business details are. Ask on WhatsApp and we'll give an estimate once we see what you need.",
         todo: "No turnaround time decided. Founder to confirm.",
+        priced: `A Ready-made Website goes live within ${TERMS.siapPakaiDays} working days once we have all your business details. For custom work, the exact schedule is written in the Blueprint Session.`,
       },
       {
         q: "What do I need to prepare?",
@@ -163,6 +198,7 @@ export const en: SiteCopy = {
         q: "Are the domain and hosting included?",
         a: "The domain (your website's address) and hosting (where the website is stored) are being finalised together with the price list. Ask on WhatsApp for the current terms.",
         todo: "Hosting and domain terms are parked (BP-04). Founder to confirm.",
+        priced: `Yes, for a Ready-made Website. The first year includes a .com domain and hosting. From the second year it is ${rupiah(PRICES.siapPakaiRenewalYear)} a year, covering the domain, hosting, SSL (the security padlock) and 1 small content change a month.`,
       },
       {
         q: "Can I change the menu or prices later?",
@@ -190,12 +226,11 @@ export const en: SiteCopy = {
     titleSuffix: (name: string) => `${name} template demo`,
   },
   footer: {
-    tagline: "Websites for cafés, warungs and small businesses in Indonesia.",
-    partOf: "Part of Nanashi, founded by",
+    tagline: "Digital tools for businesses in Indonesia: websites, systems and automation.",
+    partOf: "Part of Nanashi. Founded by",
     pages: "Pages",
     contact: "Contact",
     inventions: "Nanashi Inventions",
-    builtBy: "Built by the team behind",
-    builtByAnd: "and",
+    copyright: "© 2026 Nanashi Software",
   },
 };

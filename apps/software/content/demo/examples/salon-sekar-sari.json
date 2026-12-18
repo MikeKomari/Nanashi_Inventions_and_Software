@@ -1,0 +1,147 @@
+{
+  "template": "jasa",
+  "lang": "id",
+  "business": {
+    "name": "Salon Sekar Sari",
+    "kind": "Salon wanita",
+    "tagline": "Salon kecil di Denpasar.",
+    "whatsapp": {
+      "number": "6282283058878",
+      "message": "Halo, saya coba tombol WhatsApp di demo Cukur Cakra."
+    },
+    "address": {
+      "lines": [
+        "Jl. Gunting Perak No. 12",
+        "Yogyakarta"
+      ],
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yogyakarta"
+    },
+    "timeZone": "Asia/Makassar",
+    "hours": [
+      {
+        "days": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "label": "Selasa – Sabtu",
+        "opens": "10:00",
+        "closes": "21:00"
+      },
+      {
+        "days": [
+          7
+        ],
+        "label": "Minggu",
+        "opens": "11:00",
+        "closes": "18:00"
+      }
+    ]
+  },
+  "colors": {
+    "background": "#F3EEE4",
+    "text": "#14213D",
+    "textMuted": "#4A5468",
+    "panel": "#FCFAF6",
+    "accent": "#B3202A",
+    "onAccent": "#FFFFFF",
+    "band": "#14213D",
+    "onBand": "#F3EEE4"
+  },
+  "seo": {
+    "title": "Salon Sekar Sari · Contoh isi salon",
+    "description": "Contoh isi untuk template Jasa: salon dengan booking per jam."
+  },
+  "labels": {
+    "skipLink": "Langsung ke isi",
+    "nav": {
+      "services": "Harga",
+      "booking": "Booking",
+      "location": "Lokasi"
+    },
+    "bookShort": "Booking",
+    "book": "Booking jadwal",
+    "seeServices": "Lihat harga",
+    "openToday": "Buka hari ini",
+    "closedToday": "Tutup hari ini",
+    "opensLater": "Buka nanti",
+    "from": "mulai",
+    "minutes": "menit",
+    "address": "Alamat",
+    "hours": "Jam buka",
+    "openMap": "Buka di Google Maps",
+    "whatsapp": "Chat WhatsApp"
+  },
+  "hero": {
+    "tag": "Barbershop · Yogyakarta",
+    "title": "Rapi tanpa antre lama.",
+    "lead": "Pilih layanan dan jamnya dari HP, kirim lewat WhatsApp, lalu datang sesuai jadwal. Kursimu sudah kami siapkan.",
+    "photo": {
+      "src": "/demo/cukur-cakra/kursi-cukur.webp",
+      "alt": "Kursi cukur kosong berlapis kain putih di depan cermin bulat"
+    }
+  },
+  "services": {
+    "tag": "Layanan",
+    "title": "Perawatan rambut dan wajah.",
+    "categories": [
+      {
+        "id": "rambut",
+        "name": "Rambut",
+        "items": [
+          {
+            "id": "gunting",
+            "name": "Gunting & Blow",
+            "price": 85000,
+            "minutes": 60
+          },
+          {
+            "id": "smoothing",
+            "name": "Smoothing",
+            "price": 350000,
+            "priceFrom": true,
+            "minutes": 180
+          }
+        ]
+      }
+    ]
+  },
+  "booking": {
+    "tag": "Booking",
+    "title": "Pilih jam, langsung datang.",
+    "intro": "Empat langkah singkat. Pesannya kami terima di WhatsApp, lalu kami balas untuk memastikan jadwalmu.",
+    "mode": "slot",
+    "days": 7,
+    "stepMinutes": 60,
+    "steps": {
+      "service": "Pilih layanan",
+      "day": "Pilih hari",
+      "time": "Pilih jam",
+      "name": "Nama kamu"
+    },
+    "namePlaceholder": "Contoh: Bima",
+    "noTimes": "Jam di hari ini sudah penuh. Coba pilih hari lain, ya.",
+    "submit": "Booking lewat WhatsApp",
+    "confirmNote": "Jadwal dikonfirmasi lewat WhatsApp.",
+    "missing": "Lengkapi dulu langkah yang bertanda merah, ya.",
+    "message": {
+      "intro": "Halo Cukur Cakra, saya mau booking.",
+      "service": "Layanan",
+      "day": "Hari",
+      "time": "Jam",
+      "name": "Nama",
+      "outro": "Mohon konfirmasi jadwalnya, ya. Terima kasih."
+    }
+  },
+  "location": {
+    "tag": "Lokasi",
+    "title": "Mampir ke kursi kami.",
+    "notes": [
+      "Parkir motor di depan, muat sekitar 8 motor.",
+      "Senin libur. Booking tetap bisa dikirim, kami balas hari Selasa."
+    ]
+  },
+  "footer": {}
+}

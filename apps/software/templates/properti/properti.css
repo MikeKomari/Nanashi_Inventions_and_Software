@@ -1,0 +1,136 @@
+/* 08 Properti template: its own Tailwind build and theme, loaded only by the properti demo routes.
+   Look: calm and map-like. Sand paper, deep green, brass prices in a serif, faint contour lines like a
+   survey map, and photo-first listing cards. Colours come from --properti-* variables. */
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-properti-bg: var(--properti-background);
+  --color-properti-text: var(--properti-text);
+  --color-properti-muted: var(--properti-text-muted);
+  --color-properti-panel: var(--properti-panel);
+  --color-properti-accent: var(--properti-accent);
+  --color-properti-on-accent: var(--properti-on-accent);
+  --color-properti-price: var(--properti-price);
+
+  --font-properti-serif: var(--properti-font-serif);
+  --font-properti: var(--properti-font);
+
+  --radius-properti: 20px;
+}
+
+:root {
+  --properti-font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --properti-font: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background-color: var(--properti-background);
+    color: var(--properti-text);
+    font-family: var(--properti-font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2 {
+    font-family: var(--properti-font-serif);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  h3 {
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--properti-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Faint contour lines, like a survey map. Drawn once as an SVG in the CSS, no image request. */
+@utility properti-contours {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400' fill='none' stroke='%23000' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M-20 320c80-40 120-120 220-110s140 90 240 60 120-110 200-120'/%3E%3Cpath d='M-20 280c90-40 130-110 220-100s150 80 230 50 120-100 210-110'/%3E%3Cpath d='M-20 240c90-40 140-95 225-88s150 70 220 42 120-90 215-100'/%3E%3Cpath d='M-20 200c100-40 140-80 230-75s140 60 210 35 120-80 220-90'/%3E%3Cpath d='M-20 160c100-35 150-65 235-62s130 50 200 28 130-70 225-80'/%3E%3Cpath d='M-20 120c110-30 160-50 240-48s120 40 190 22 140-60 230-70'/%3E%3Cpath d='M-20 80c120-25 170-38 245-36s110 30 180 16 150-50 235-60'/%3E%3C/svg%3E");
+  background-size: 600px 400px;
+}
+
+@utility properti-scroll-x {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  & > * {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    transition:
+      opacity 600ms ease-out,
+      transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  html.js [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: properti-show 0s 3s forwards;
+  }
+  @keyframes properti-show {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .properti-rise {
+    animation: properti-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 100ms);
+  }
+  @keyframes properti-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+  .properti-fade {
+    animation: properti-fade 280ms ease-out both;
+  }
+  @keyframes properti-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (hover: hover) {
+    .properti-card img {
+      transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .properti-card:hover img {
+      transform: scale(1.03);
+    }
+    .properti-lift {
+      transition: transform 200ms ease-out;
+    }
+    .properti-lift:hover {
+      transform: translateY(-2px);
+    }
+  }
+}

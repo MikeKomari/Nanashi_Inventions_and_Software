@@ -1,0 +1,60 @@
+{/* From nanashi-branding/blueprints/chromiq.md, word for word. Approved fixes (founder, 5 Dec 2026):
+    the Build part links to the published Engineering article instead of "(coming soon)", and the
+    closing line links to the problem board. The title, one line, status and the "written after the
+    build" note are in content/blueprints/index.ts. The Result table is JSX: plain MDX has no tables. */}
+
+## 1. Problem
+
+Changing how a website looks is guesswork. You pick a new colour, font or spacing, edit the code, reload, and only then find out whether it works, or whether the text is still readable. There was no quick way to try a look on a real site first.
+
+**Who has it:** frontend developers redesigning a site or building a design system.\
+**How we know:** so far, one person: the founder, who kept hitting it. No user research yet. That is the honest starting point.
+
+## 2. Idea
+
+A workbench where you tune a design live and see it everywhere at once: colours, type, spacing, corners and motion, on six sample pages, in light and dark, on desktop and phone. Paste a link and you can restyle a real website the same way. When it looks right, export it as code your project already uses (CSS, Tailwind, shadcn/ui, design tokens).
+
+**What we chose not to build:**
+
+- Not a drawing tool like Figma. Chromiq edits a design *system*, not single screens.
+- It never changes the live website. It shows a safe copy.
+- No sign-up needed. Your work stays in your browser; accounts are only for syncing between devices.
+
+## 3. Design
+
+A calm workspace: a tool rail on the left, the live preview in the middle, settings on the right. It opens in a low-glare **Comfort** mode, with a **High contrast** switch for anyone who needs it. Every colour pair is checked for readability, and failing pairs can be fixed in one click. Animations switch off for visitors who ask their device for less motion.
+
+## 4. Build
+
+**The hard part: showing someone else's website safely.** When you paste a link, Chromiq's server fetches the page, checks every address along the way so it can't be tricked into reaching private networks, removes all scripts, and shows the copy in a locked frame.
+
+- **Trade-off accepted:** sites built entirely with JavaScript show up partly empty. Chromiq says so on screen rather than pretending. We shipped the honest limitation instead of waiting for a perfect version.
+- **Tested against attack:** 135 test cases for the address checks; 24 out of 24 known script-injection attempts did nothing.
+- **Tested against failure:** on 5 Nov 2026 we broke Chromiq's database on purpose. Your local work and exports kept working, but signing in took 29 seconds to fail. That fix is still open.
+
+Every major decision (21 so far) is written down with its reason.\
+**Go deeper:** Engineering article: [*How Chromiq loads other people's websites safely*](/engineering/chromiq-url-inspector).
+
+## 5. Launch
+
+**Not launched yet.** The plan: a short promo video on Instagram and TikTok, this page on Nanashi Inventions, and the Engineering article for developers. Chromiq is the first Nanashi product to be promoted.
+
+## 6. Result
+
+<table className="bp-table">
+  <tbody>
+    <tr><th scope="row">Users</th><td><strong>Not yet</strong></td></tr>
+    <tr><th scope="row">Revenue</th><td>None (free)</td></tr>
+    <tr><th scope="row">Live since</th><td>Online; public launch not yet</td></tr>
+  </tbody>
+</table>
+
+**What we learned so far:**
+
+1. **Ship the honest version.** Labelling a limitation beat hiding it or waiting.
+2. **Break it on purpose.** A planned outage found a 29-second wait that code review missed.
+3. **Write the blueprint first.** Chromiq's decisions were written down after the build, from old notes. Some reasons were lost. From the next invention on, the blueprint comes before the code.
+
+---
+
+*Part of the Nanashi Inventions museum. Have a problem worth inventing for? Send it to the [problem board](/join/problems).*
